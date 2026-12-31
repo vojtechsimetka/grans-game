@@ -153,11 +153,12 @@
   /* Everything is sized in rem, so this makes the whole game larger */
   html {
     font-size: 112.5%;
+    /* Safari heeds this only here, not on the body: without it a page that fits still bounces */
+    overscroll-behavior: none;
   }
 
   body {
     @apply bg-background text-foreground font-sans;
-    overscroll-behavior: none;
   }
 }
 
