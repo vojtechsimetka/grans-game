@@ -10,5 +10,5 @@ import type { PageLoad } from './$types'
 export const load: PageLoad = ({ params }) => {
   const level = Number(params.level)
   const exists = progressStore.boards.levels[level - 1] !== undefined
-  if (!exists || !isUnlocked(progressStore.progress, level)) redirect(307, resolve('/garden'))
+  if (!exists || !isUnlocked(progressStore.progress, level)) redirect(307, resolve('/topics'))
 }

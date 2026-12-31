@@ -8,9 +8,15 @@
   import { type SupportedLocale, supportedLocales } from '$lib/locales'
   import storageKeys from '$lib/storage-keys'
   import { progressStore } from '$lib/stores/progress.svelte'
+  import { soundStore } from '$lib/stores/sound.svelte'
   import { themeStore } from '$lib/stores/theme.svelte'
 
   const language = $derived(supportedLocales.find((item) => item === $locale) ?? 'cs')
+
+  function setSound(next: 'on' | 'off') {
+    soundStore.on = next === 'on'
+    soundStore.play('word')
+  }
 
   function setLanguage(next: SupportedLocale) {
     locale.set(next)
@@ -43,6 +49,15 @@
     ]}
     value={language}
     onchange={setLanguage}
+  />
+  <Choice
+    label={$_('settings.sound')}
+    items={[
+      { value: 'on', label: $_('settings.sound-on') },
+      { value: 'off', label: $_('settings.sound-off') },
+    ]}
+    value={soundStore.on ? 'on' : 'off'}
+    onchange={setSound}
   />
   <Choice
     label={$_('settings.theme')}

@@ -5,6 +5,7 @@ const PREFIX = `grans-game${import.meta.env.VITE_BASE_URL ?? ''}:`
 export default {
   LOCALE: `${PREFIX}locale`,
   THEME: `${PREFIX}theme`,
+  SOUND: `${PREFIX}sound`,
   DICTIONARY: `${PREFIX}dictionary`,
   PROGRESS: `${PREFIX}progress`,
 }

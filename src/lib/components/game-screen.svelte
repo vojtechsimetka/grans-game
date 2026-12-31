@@ -10,8 +10,9 @@
   import { withBoardStore } from '$lib/engine/game-board.svelte'
   import { rotateBoard } from '$lib/engine/grid'
   import { MAX_STARS, STAR_TARGETS, starsFor } from '$lib/engine/scoring'
-  import { getLevel, hintReward } from '$lib/progress'
+  import { getLevel, hintReward, placeOf } from '$lib/progress'
   import { progressStore } from '$lib/stores/progress.svelte'
+  import { soundStore } from '$lib/stores/sound.svelte'
   import type { Board } from '$lib/types'
   import { displayWord } from '$lib/utils'
 
@@ -24,9 +25,8 @@
 
   interface Props {
     board: Board
-    /** The garden level being played, from 1; free play has none */
+    /** The level being played, from 1; free play has none */
     level?: number
-    area?: number
     back: string
     /** Where to go when finished: the next level or another board */
     next: string
@@ -64,15 +64,33 @@
 
   progressStore.topUpHints()
 
+  let picked = 0
+  $effect(() => {
+    const count = game.selectedCells.length
+    if (count > 0 && count !== picked) soundStore.letter(count)
+    picked = count
+  })
+
   function onword() {
-    if (game.result?.kind !== 'new') return
+    if (!game.result) return
+    if (game.result.kind !== 'new') {
+      soundStore.play('miss')
+      return
+    }
     progressStore.recordWord(level, game.result.word, stars)
     const before = celebrated
     celebrated = stars
     newStar = stars > before
     earnedHints = level === undefined ? 0 : hintReward(before, stars)
-    // Only the last star interrupts the game, as it finishes the level
-    if (newStar && stars === MAX_STARS) dialog?.showModal()
+    if (!newStar) {
+      soundStore.play(game.result.hidden ? 'hidden' : 'word')
+    } else if (stars < MAX_STARS) {
+      soundStore.play('star')
+    } else {
+      // Only the last star interrupts the game, as it finishes the level
+      soundStore.play('bloom')
+      dialog?.showModal()
+    }
   }
 
   function submit() {
@@ -84,12 +102,14 @@
     if (!hintable || progressStore.progress.hints === 0) return
     revealed[hintable] = (revealed[hintable] ?? 0) + 1
     progressStore.recordHint(level, hintable)
+    soundStore.play('hint')
   }
 </script>
 
 {#snippet title()}
-  {#if level !== undefined && props.area !== undefined}
-    <AreaName area={props.area} /> · {level}
+  {#if level !== undefined}
+    {@const { area, position } = placeOf(level)}
+    <AreaName {area} /> · {position}
   {:else}
     {$_('home.free-play')}
   {/if}

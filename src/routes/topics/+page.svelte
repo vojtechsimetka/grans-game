@@ -10,19 +10,19 @@
   import PageHeader from '$lib/components/page-header.svelte'
   import Stars from '$lib/components/stars.svelte'
   import { Button } from '$lib/components/ui/button'
-  import { LEVELS_PER_AREA, getLevel, isUnlocked } from '$lib/progress'
+  import { LEVELS_PER_AREA, getLevel, isUnlocked, levelAt, placeOf } from '$lib/progress'
   import { progressStore } from '$lib/stores/progress.svelte'
 
   const progress = $derived(progressStore.progress)
   const areas = $derived(
     Array.from({ length: progressStore.boards.levels.length / LEVELS_PER_AREA }, (_, area) => ({
       area,
-      levels: Array.from({ length: LEVELS_PER_AREA }, (_, i) => area * LEVELS_PER_AREA + i + 1),
+      levels: Array.from({ length: LEVELS_PER_AREA }, (_, i) => levelAt(area, i + 1)),
     })),
   )
 </script>
 
-{#snippet title()}{$_('home.garden')}{/snippet}
+{#snippet title()}{$_('home.topics')}{/snippet}
 
 <main class="mx-auto flex max-w-xl flex-col gap-5 p-3 pb-10">
   <PageHeader back={resolve('/')} {title} />
@@ -42,7 +42,7 @@
             <Flower {stars} {level} locked={!unlocked} class="size-16" />
             <span class="flex items-center gap-1">
               {#if !unlocked}<Lock class="size-4" />{/if}
-              {level}
+              {placeOf(level).position}
             </span>
             <Stars count={stars} />
           </Button>

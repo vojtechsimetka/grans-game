@@ -2,7 +2,7 @@
   import { _ } from 'svelte-i18n'
 
   interface Props {
-    /** Position of the area in the garden, from 0 */
+    /** The area, from 0 */
     area: number
   }
   let { area }: Props = $props()
