@@ -1,1 +1,0 @@
-var e=class{seed;constructor(e=0){this.seed=e}next(){this.seed=this.seed+0x9e3779b9|0;let e=this.seed^this.seed>>>16;return e=Math.imul(e,569420461),e^=e>>>15,e=Math.imul(e,0x735a2d97),((e^=e>>>15)>>>0)/4294967296}};function t(){return String(Math.floor(Math.random()*1e6))}export{t as n,e as t};
