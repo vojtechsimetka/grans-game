@@ -49,10 +49,20 @@ Fix one with an update or under `overrides` in `pnpm-workspace.yaml`. Both read 
 
 The hidden words are hand-picked in `scripts/themes.ts` and the flowers in `src/lib/data/flowers.ts`. After changing them run
 `pnpm generate-boards`, which lays the words out on boards and finds everything else that can be
-spelled there. A board whose hidden words did not change stays as it is. On a changed one players keep their
+spelled there. A board whose hidden words did not change keeps its letters. On a changed one players keep their
 stars, but lose words it no longer has. Progress is saved under the number of the level, so add new
 areas at the end.
 
-The words come from the Hunspell dictionaries `dictionary-cs` (GPL-2.0) and `dictionary-de` (GPL-2.0
-or GPL-3.0), including inflected forms, and from [wordnik/wordlist](https://github.com/wordnik/wordlist)
-for English.
+A new version of a word list only changes which words the boards accept, never their letters.
+
+## Word lists
+
+| Language | Source                                                                               | License |
+| -------- | ------------------------------------------------------------------------------------ | ------- |
+| Czech    | [Czech CC0 dictionaries](https://gitlab.com/strepon/czech-cc0-dictionaries)          | CC0 1.0 |
+| German   | [enz/german-wordlist](https://github.com/enz/german-wordlist)                        | CC0 1.0 |
+| English  | [wordnik/wordlist](https://github.com/wordnik/wordlist), in `scripts/wordlist-en.ts` | MIT     |
+
+`scripts/word-lists.ts` downloads the Czech and German lists at a pinned commit and adds everyday
+Czech words that are missing. The words end up in the published game, so do not add a list under the
+GPL or a non-commercial license. The game ships the notices in `static/licenses.txt`.

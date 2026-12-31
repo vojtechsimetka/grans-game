@@ -1,14 +1,13 @@
 // Builds src/lib/data/boards.<dictionary>.json: `pnpm generate-boards`.
-// A board whose hidden words did not change is kept as it is, so saved games stay valid. Delete the
-// JSON files to build everything anew.
+// A board whose hidden words did not change keeps its letters, so saved games stay valid; only its
+// list of words is found anew. Delete the JSON files to build everything from scratch.
 import * as fs from 'fs'
 
 import { CELL_COUNT, NEIGHBORS } from '../src/lib/engine/grid'
 import { Random } from '../src/lib/engine/utils'
 import { type Board, type Boards, type DictionaryId, dictionaryIds } from '../src/lib/types'
-import { expandDictionary } from './hunspell'
 import { themes } from './themes'
-import wordlistEn from './wordlist-en'
+import { readWords } from './word-lists'
 
 const OUTPUT_DIR = 'src/lib/data'
 const FREE_BOARDS = 80
@@ -16,19 +15,6 @@ const LAYOUTS = 12
 const FILLS = 8
 const MIN_LENGTH = 3
 const MAX_LENGTH = 12
-
-function readDictionary(id: DictionaryId): Set<string> {
-  if (id === 'en') {
-    return new Set(wordlistEn.filter((w) => w.length >= MIN_LENGTH && w.length <= MAX_LENGTH))
-  }
-  const read = (extension: string) =>
-    fs.readFileSync(`node_modules/dictionary-${id}/index.${extension}`, 'utf8')
-  return expandDictionary(read('aff'), read('dic'), {
-    capitalised: id === 'de',
-    minLength: MIN_LENGTH,
-    maxLength: MAX_LENGTH,
-  })
-}
 
 function shuffle<T>(items: readonly T[], random: Random): T[] {
   const result = [...items]
@@ -109,6 +95,11 @@ function buildBoard(theme: string[], sorted: string[], letters: string, random: 
   return best
 }
 
+/** The same letters with the words of the current dictionary */
+function refresh(kept: Board, sorted: string[]): Board {
+  return { ...kept, words: solve(kept.board, sorted) }
+}
+
 function readBoards(id: DictionaryId): Boards {
   const file = `${OUTPUT_DIR}/boards.${id}.json`
   return fs.existsSync(file)
@@ -121,7 +112,7 @@ for (const id of dictionaryIds) {
   const random = new Random(1)
   const levelThemes = themes[id].flat()
   const pool = levelThemes.flat()
-  const dictionary = readDictionary(id)
+  const dictionary = await readWords(id, MIN_LENGTH, MAX_LENGTH)
   for (const word of pool) {
     if (!dictionary.has(word)) console.warn(`${id}: "${word}" is not in the dictionary, added`)
     dictionary.add(word)
@@ -132,10 +123,12 @@ for (const id of dictionaryIds) {
 
   const levels = levelThemes.map((theme, i) => {
     const kept = before.levels[i]
-    return kept?.theme.join() === theme.join() ? kept : buildBoard(theme, sorted, letters, random)
+    return kept?.theme.join() === theme.join()
+      ? refresh(kept, sorted)
+      : buildBoard(theme, sorted, letters, random)
   })
   const free = Array.from({ length: FREE_BOARDS }, (_, i) => {
-    if (before.free[i]) return before.free[i]
+    if (before.free[i]) return refresh(before.free[i], sorted)
     const theme: string[] = []
     for (const word of shuffle(pool, random)) {
       const length = theme.join('').length + word.length
