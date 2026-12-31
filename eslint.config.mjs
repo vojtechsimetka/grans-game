@@ -69,6 +69,14 @@ export default typescriptEslint.config(
     },
   },
   {
+    // The audit workflows run these with Node alone, which resolves no import without its extension
+    files: [
+      'scripts/{check-audit-diff,read-audit-state,report-audit-drift}.ts',
+      'scripts/dependency-audit.test.ts',
+    ],
+    rules: { 'no-restricted-syntax': 'off' },
+  },
+  {
     ignores: [
       '**/.svelte-kit',
       '**/build',

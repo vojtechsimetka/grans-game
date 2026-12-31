@@ -9,3 +9,10 @@ autoInstallPeers: false
 allowBuilds:
   esbuild: true
   es5-ext: false
+
+# Fixed releases for advisories the packages in between have not picked up. The daily audit
+# (.github/workflows/audit-drift.yaml) reports new ones. One that cannot be fixed goes under
+# `auditConfig.ignoreGhsas`, one `- GHSA-…` entry per line, with the reason it is harmless here.
+overrides:
+  # Only the command line tool of svelte-i18n uses it, which this project does not run.
+  svelte-i18n>esbuild: 0.28.2

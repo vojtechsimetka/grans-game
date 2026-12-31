@@ -36,6 +36,15 @@ GitHub Pages serves the `gh-pages` branch at <https://slovolam.simetka.cz/>:
 
 A preview has saved progress of its own and never touches that of the real game.
 
+## Dangerous dependency versions
+
+- every day `audit-drift.yaml` runs `pnpm audit` on `main` and keeps one issue, "Dependency audit:
+  advisories to review", in step with it: opened, updated and closed on its own
+- `audit-pr.yaml` fails a pull request that adds a version with a known vulnerability
+
+Fix one with an update or under `overrides` in `pnpm-workspace.yaml`. Both read only the lockfile;
+`node scripts/report-audit-drift.ts --dry-run` shows the report without touching the issue.
+
 ## Levels
 
 The hidden words are hand-picked in `scripts/themes.ts` and the flowers in `src/lib/data/flowers.ts`. After changing them run

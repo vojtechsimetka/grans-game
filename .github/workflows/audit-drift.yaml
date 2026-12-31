@@ -1,0 +1,56 @@
+name: Dependency audit drift
+
+# Audits `main` on a clock and keeps one issue ("Dependency audit: advisories
+# to review") in step with it: opened when an advisory is reported and not on
+# `auditConfig.ignoreGhsas`, or listed there and not reported; updated with a
+# comment when that changes; closed when the two match. The advisory database
+# changes without a commit here, so this is where its drift shows. It stops
+# nothing: the game keeps deploying.
+#
+# It also runs when the lockfile or the workspace file changes on main, so a
+# fix that lands closes the issue without waiting a day. A manual run audits
+# `main` as well, whichever branch it is started from: the issue is about
+# `main`, and a branch that fixes an advisory must not close it before it
+# merges.
+on:
+  schedule:
+    - cron: '23 5 * * *'
+  push:
+    branches:
+      - main
+    paths:
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+# Two runs must not both open the issue.
+concurrency:
+  group: audit-drift
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: main
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+        with:
+          run_install: false
+
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: 24
+
+      # No install: the audit reads the lockfile.
+      - name: Report drift into the tracking issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/report-audit-drift.ts

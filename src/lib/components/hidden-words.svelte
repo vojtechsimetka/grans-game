@@ -24,8 +24,10 @@
           class={[
             'flex h-7 w-5 items-center justify-center rounded-sm text-lg font-bold',
             done ? 'bg-primary text-primary-foreground' : 'bg-card text-card-foreground',
-          ]}>{done || i < (revealed[word] ?? 0) ? displayWord(letter) : ''}</span
+          ]}
         >
+          {done || i < (revealed[word] ?? 0) ? displayWord(letter) : ''}
+        </span>
       {/each}
     </div>
   {/each}
