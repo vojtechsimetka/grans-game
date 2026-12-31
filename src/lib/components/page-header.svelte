@@ -13,7 +13,7 @@
   let { back, title }: Props = $props()
 </script>
 
-<header class="flex items-center gap-3 py-1">
+<header class="flex items-center gap-3 pt-[calc(0.25rem+var(--status-blur))] pb-1">
   <Button
     href={back}
     variant="outline"

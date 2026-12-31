@@ -134,7 +134,7 @@
   >
     <div class="flex items-center gap-2">
       <div class="min-w-0 flex-1"><PageHeader back={props.back} {title} /></div>
-      <Stars count={stars} class="hidden short:block" />
+      <Stars count={stars} class="mt-(--status-blur) hidden short:block" />
     </div>
     <div class="flex items-stretch gap-4 wide:min-h-0 wide:flex-1 wide:flex-col">
       <FlowerWindow
