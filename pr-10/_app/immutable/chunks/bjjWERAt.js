@@ -1,1 +1,0 @@
-var e=`grans-game/grans-game/pr-10:`,t={LOCALE:`${e}locale`,THEME:`${e}theme`,SOUND:`${e}sound`,TUTORIAL:`${e}tutorial`,DICTIONARY:`${e}dictionary`,PROGRESS:`${e}progress`};export{t};
