@@ -55,7 +55,9 @@
     "earned-hints": "{count, plural, one {Získáváte # nápovědu.} few {Získáváte # nápovědy.} other {Získáváte # nápověd.}}",
     "new-star": "Nová hvězda!",
     "saved": "Vzkaz najdete v herbáři",
-    "word-count": "Slova"
+    "word-count": "Slova",
+    "longest-word": "Nejdelší slovo!",
+    "found-summary": "Našli jste {count, plural, one {# slovo} few {# slova} other {# slov}}, nejdelší je {word}."
   },
   "awards": {
     "words-found": "Nalezená slova",
@@ -133,5 +135,14 @@
     "locked": "Otevře se, až předchozí květina získá hvězdu",
     "ready": "Můžete začít",
     "growing": "Ještě roste"
+  },
+  "stats": {
+    "title": "Statistika desky",
+    "count": "{count} z {total}",
+    "longest": "Vaše nejdelší slovo",
+    "longest-found": "Nejdelší slovo na desce!",
+    "letters": "{count} z {total} písmen",
+    "length": "{count, plural, few {# písmena} other {# písmen}}",
+    "or-more": "{count} a více písmen"
   }
 }
