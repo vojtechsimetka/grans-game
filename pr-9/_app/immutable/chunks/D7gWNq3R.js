@@ -1,0 +1,1 @@
+import{B as e,K as t,nt as n,q as r}from"./qsoJ8I0p.js";import"./DYrviY11.js";import{n as i,t as a}from"./CtNoGGFz.js";import{t as o}from"./C9ndfPEV.js";function s(){let s=r(n(localStorage.getItem(o.SOUND)!==`off`));return{get on(){return e(s)},set on(e){t(s,e,!0),localStorage.setItem(o.SOUND,e?`on`:`off`)},play(t){e(s)&&i(t)},letter(t){e(s)&&a(t)}}}var c=s();export{c as t};
