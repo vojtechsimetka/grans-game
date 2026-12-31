@@ -11,6 +11,8 @@ flowers.
 - Four calm pieces of music, silent until turned up in the settings. They are written as notes in
   `src/lib/songs.ts` and played by the browser, so there are no audio files
 - Progress is saved in the browser (localStorage), there is no server and no account
+- Opens without a connection once it was loaded (`src/service-worker`). A new version is downloaded in
+  the background and shows up after the game is closed and opened again
 
 ## Development
 

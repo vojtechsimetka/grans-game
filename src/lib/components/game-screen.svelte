@@ -49,7 +49,9 @@
   const place = level === undefined ? undefined : placeOf(level)
   const tint = tintOf(place?.area ?? 0)
   // Free play grows a flower too, the same one whenever the board comes up
-  const flower = level ?? board.words.length
+  const flower = untrack(
+    () => level ?? progressStore.levels[board.words.length % progressStore.levels.length],
+  )
 
   // Every visit shows the board turned another way, so a known one looks fresh
   const letters = rotateBoard(board.board, Math.floor(Math.random() * 6))
@@ -132,7 +134,7 @@
   >
     <div class="flex items-center gap-2">
       <div class="min-w-0 flex-1"><PageHeader back={props.back} {title} /></div>
-      <Stars count={stars} class="hidden short:block" />
+      <Stars count={stars} class="mt-(--status-blur) hidden short:block" />
     </div>
     <div class="flex items-stretch gap-4 wide:min-h-0 wide:flex-1 wide:flex-col">
       <FlowerWindow

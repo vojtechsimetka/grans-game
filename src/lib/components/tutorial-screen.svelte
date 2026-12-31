@@ -100,7 +100,7 @@
     <main
       class="flex min-h-0 flex-1 flex-col items-center justify-between gap-3 p-4 pt-6 text-center"
     >
-      <Flower stars={MAX_STARS} level={1} class="blossom min-h-0 flex-1" />
+      <Flower stars={MAX_STARS} level={101} class="blossom min-h-0 flex-1" />
       <Stars count={MAX_STARS} class="size-9" />
       <h2 class="font-display text-[2.6rem] leading-none font-extrabold">{$_('tutorial.done')}</h2>
       <p>{$_('tutorial.time')}</p>

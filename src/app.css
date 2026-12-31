@@ -134,6 +134,21 @@
     linear-gradient(135deg, var(--tint) 50%, transparent 50%) -7px 0 / 14px 14px repeat-y;
 }
 
+/*
+ * Opened from the Home Screen of an iPhone, the game reaches up to the status bar, under which iOS
+ * blurs what is on the page. This much more room keeps the headers out of it.
+ */
+:root {
+  --status-blur: 0rem;
+}
+@supports (-webkit-touch-callout: none) {
+  @media (display-mode: standalone) {
+    :root {
+      --status-blur: 1rem;
+    }
+  }
+}
+
 @layer base {
   /* Everything is sized in rem, so this makes the whole game larger */
   html {

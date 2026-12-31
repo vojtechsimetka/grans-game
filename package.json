@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "generate-boards": "tsx scripts/generate-boards",
     "test": "vitest run",
-    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json && tsc --noEmit -p src/service-worker",
     "check:all": "pnpm lint && pnpm check && pnpm knip && pnpm check-locales && pnpm check-versions",
     "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
     "check-locales": "tsx scripts/check-locales",
