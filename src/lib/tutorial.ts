@@ -11,20 +11,20 @@ interface Lesson {
 
 export interface Tutorial {
   board: string[]
-  tap: Lesson
-  drag: Lesson
+  first: Lesson
+  second: Lesson
   hidden: Lesson
 }
 
-const TAP = [3, 4, 5]
-const DRAG = [12, 13, 14]
+const FIRST = [3, 4, 5]
+const SECOND = [12, 13, 14]
 const HIDDEN = [8, 9, 10, 6]
 
 /** Puts the words on their cells and fills the other ones, row by row */
-function tutorial(tap: string, drag: string, hidden: string, others: string): Tutorial {
+function tutorial(first: string, second: string, hidden: string, others: string): Tutorial {
   const lessons = [
-    { word: tap, cells: TAP },
-    { word: drag, cells: DRAG },
+    { word: first, cells: FIRST },
+    { word: second, cells: SECOND },
     { word: hidden, cells: HIDDEN },
   ]
   const rest = [...others]
@@ -32,7 +32,7 @@ function tutorial(tap: string, drag: string, hidden: string, others: string): Tu
     const lesson = lessons.find(({ cells }) => cells.includes(cell))
     return lesson ? lesson.word[lesson.cells.indexOf(cell)] : (rest.shift() ?? '')
   })
-  return { board, tap: lessons[0], drag: lessons[1], hidden: lessons[2] }
+  return { board, first: lessons[0], second: lessons[1], hidden: lessons[2] }
 }
 
 export const tutorials: Record<SupportedLocale, Tutorial> = {
