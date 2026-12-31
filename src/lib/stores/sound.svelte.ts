@@ -1,25 +1,27 @@
 import { browser } from '$app/env'
 
+import { readVolume } from '#lib/audio.ts'
 import { type Sound, playLetter, playSound } from '#lib/sounds.ts'
 import storageKeys from '#lib/storage-keys.ts'
 
 function withSoundStore() {
-  let on = $state(!browser || localStorage.getItem(storageKeys.SOUND) !== 'off')
+  let volume = $state(readVolume(browser ? localStorage.getItem(storageKeys.SOUND) : null))
 
   return {
-    get on() {
-      return on
+    /** From 0, which is silent, to 100 */
+    get volume() {
+      return volume
     },
-    set on(next: boolean) {
-      on = next
-      localStorage.setItem(storageKeys.SOUND, next ? 'on' : 'off')
+    set volume(next: number) {
+      volume = next
+      localStorage.setItem(storageKeys.SOUND, String(next))
     },
     play(sound: Sound) {
-      if (on) playSound(sound)
+      if (volume > 0) playSound(sound, volume)
     },
     /** The letter that is the `position`th of the word, from 1 */
     letter(position: number) {
-      if (on) playLetter(position)
+      if (volume > 0) playLetter(position, volume)
     },
   }
 }

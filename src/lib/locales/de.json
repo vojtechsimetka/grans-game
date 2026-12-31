@@ -92,9 +92,14 @@
     "light": "hell",
     "dark": "dunkel",
     "system": "wie das Gerät",
-    "sound": "Töne",
-    "sound-on": "an",
-    "sound-off": "aus"
+    "sound": "Lautstärke der Töne",
+    "music": "Musik",
+    "music-all": "alle Stücke",
+    "music-meadow": "Blumenwiese",
+    "music-river": "Stiller Fluss",
+    "music-garden": "Abendgarten",
+    "music-stars": "Sternenhimmel",
+    "music-volume": "Lautstärke der Musik"
   },
   "tutorial": {
     "title": "Probespiel",

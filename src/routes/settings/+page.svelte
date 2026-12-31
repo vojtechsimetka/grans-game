@@ -5,15 +5,12 @@
 
   import Choice from '#lib/components/choice.svelte'
   import PageHeader from '#lib/components/page-header.svelte'
+  import Volume from '#lib/components/volume.svelte'
   import { type SupportedLocale, language } from '#lib/locales/index.ts'
   import storageKeys from '#lib/storage-keys.ts'
+  import { musicStore } from '#lib/stores/music.svelte.ts'
   import { soundStore } from '#lib/stores/sound.svelte.ts'
   import { themeStore } from '#lib/stores/theme.svelte.ts'
-
-  function setSound(next: 'on' | 'off') {
-    soundStore.on = next === 'on'
-    soundStore.play('word')
-  }
 
   function setLanguage(next: SupportedLocale) {
     locale.set(next)
@@ -36,14 +33,28 @@
     value={$language}
     onchange={setLanguage}
   />
-  <Choice
+  <Volume
     label={$_('settings.sound')}
+    value={soundStore.volume}
+    oninput={(next) => (soundStore.volume = next)}
+    onchange={() => soundStore.play('word')}
+  />
+  <Choice
+    label={$_('settings.music')}
     items={[
-      { value: 'on', label: $_('settings.sound-on') },
-      { value: 'off', label: $_('settings.sound-off') },
+      { value: 'all', label: $_('settings.music-all') },
+      { value: 'meadow', label: $_('settings.music-meadow') },
+      { value: 'river', label: $_('settings.music-river') },
+      { value: 'garden', label: $_('settings.music-garden') },
+      { value: 'stars', label: $_('settings.music-stars') },
     ]}
-    value={soundStore.on ? 'on' : 'off'}
-    onchange={setSound}
+    value={musicStore.choice}
+    onchange={(next) => (musicStore.choice = next)}
+  />
+  <Volume
+    label={$_('settings.music-volume')}
+    value={musicStore.volume}
+    oninput={(next) => (musicStore.volume = next)}
   />
   <Choice
     label={$_('settings.theme')}

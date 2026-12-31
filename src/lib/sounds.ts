@@ -1,3 +1,5 @@
+import { gainOf, runningAudio } from '#lib/audio.ts'
+
 /** Notes of a sound: frequency in Hz, start and length in seconds, and loudness from 0 to 1 */
 interface Note {
   pitch: number
@@ -34,25 +36,17 @@ const tunes = {
 
 export type Sound = keyof typeof tunes
 
-let context: AudioContext | undefined
-
-/** Browsers allow sound only after a click or tap, so call this from one */
-export function unlockSound() {
-  context ??= new AudioContext()
-  // Phones also stop the sound when the game was in the background
-  if (context.state !== 'running') void context.resume()
-}
-
-function playNotes(notes: Note[]) {
-  // Notes would pile up and play all at once later
-  if (context?.state !== 'running') return
+/** `level` is the volume the player chose, from 0 to 100 */
+function playNotes(notes: Note[], level: number) {
+  const context = runningAudio()
+  if (!context) return
   for (const { pitch, at, length, volume } of notes) {
     const start = context.currentTime + at
     const tone = new OscillatorNode(context, { type: 'triangle', frequency: pitch })
     const gain = new GainNode(context, { gain: 0 })
     // Struck like a wooden bar: loud at once, then fading
     gain.gain.setValueAtTime(0, start)
-    gain.gain.linearRampToValueAtTime(volume * 0.4, start + 0.008)
+    gain.gain.linearRampToValueAtTime(volume * 0.4 * gainOf(level), start + 0.008)
     gain.gain.exponentialRampToValueAtTime(0.0001, start + length)
     tone.connect(gain).connect(context.destination)
     tone.start(start)
@@ -60,11 +54,11 @@ function playNotes(notes: Note[]) {
   }
 }
 
-export function playSound(sound: Sound) {
-  playNotes(tunes[sound])
+export function playSound(sound: Sound, level: number) {
+  playNotes(tunes[sound], level)
 }
 
 /** The tone of a letter; it rises as the word gets longer */
-export function playLetter(position: number) {
-  playNotes([{ pitch: step(position + 2), at: 0, length: 0.18, volume: 0.35 }])
+export function playLetter(position: number, level: number) {
+  playNotes([{ pitch: step(position + 2), at: 0, length: 0.18, volume: 0.35 }], level)
 }
