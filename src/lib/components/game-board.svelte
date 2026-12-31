@@ -136,8 +136,10 @@
         cell.checked || cell.correct || cell.wrong || cell.alreadyFound
           ? 'fill-cell-foreground'
           : 'fill-card-foreground',
-      ]}>{displayWord(cell.value)}</text
+      ]}
     >
+      {displayWord(cell.value)}
+    </text>
   {/each}
 </svg>
 

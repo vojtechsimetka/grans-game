@@ -60,15 +60,15 @@
       </span>
     </Button>
   {/if}
-  <Button size="xl" variant="secondary" href={resolve('/topics')}
-    ><LayoutGrid />{$_('home.topics')}</Button
-  >
+  <Button size="xl" variant="secondary" href={resolve('/topics')}>
+    <LayoutGrid />{$_('home.topics')}
+  </Button>
   <Button size="xl" variant="secondary" href={freePlay}><Shuffle />{$_('home.free-play')}</Button>
-  <Button size="xl" variant="secondary" href={resolve('/awards')}
-    ><Award />{$_('home.awards')}</Button
-  >
+  <Button size="xl" variant="secondary" href={resolve('/awards')}>
+    <Award />{$_('home.awards')}
+  </Button>
   <Button size="xl" variant="ghost" href={resolve('/help')}><CircleHelp />{$_('home.help')}</Button>
-  <Button size="xl" variant="ghost" href={resolve('/settings')}
-    ><Settings />{$_('home.settings')}</Button
-  >
+  <Button size="xl" variant="ghost" href={resolve('/settings')}>
+    <Settings />{$_('home.settings')}
+  </Button>
 </main>
