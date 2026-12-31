@@ -1,10 +1,11 @@
-# Babiččina hra
+# Slovolam
 
 A calm word game for grandma. Letters lie on a board of 19 hexagons; words are found by tapping or
 dragging over letters that touch. There is no timer. Every level grows a flower, and the more words
-are found, the more it blooms.
+are found, the more it blooms. In full bloom it tells its message, as in the old language of
+flowers.
 
-- 40 levels in eight areas, each with hidden theme words, plus free play
+- 80 levels in sixteen areas, each with hidden theme words, plus free play
 - Words in Czech, German or English, each with a garden of its own; the interface speaks all three
 - Progress is saved in the browser (localStorage), there is no server and no account
 
@@ -36,9 +37,11 @@ A preview has saved progress of its own and never touches that of the real game.
 
 ## Levels
 
-The hidden words are hand-picked in `scripts/themes.ts`. After changing them run
+The hidden words are hand-picked in `scripts/themes.ts` and the flowers in `src/lib/data/flowers.ts`. After changing them run
 `pnpm generate-boards`, which lays the words out on boards and finds everything else that can be
-spelled there. Saved levels keep their stars, but words a new board no longer has are dropped.
+spelled there. A board whose hidden words did not change stays as it is. On a changed one players keep their
+stars, but lose words it no longer has. Progress is saved under the number of the level, so add new
+areas at the end.
 
 The words come from the Hunspell dictionaries `dictionary-cs` (GPL-2.0) and `dictionary-de` (GPL-2.0
 or GPL-3.0), including inflected forms, and from [wordnik/wordlist](https://github.com/wordnik/wordlist)

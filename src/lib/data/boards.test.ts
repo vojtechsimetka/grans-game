@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest'
 
 import { CELL_COUNT, NEIGHBORS } from '$lib/engine/grid'
-import { MAX_STARS, scoreWords, starTargets, starsFor } from '$lib/engine/scoring'
+import { MAX_STARS, scoreWords, starsFor } from '$lib/engine/scoring'
+import { LEVELS_PER_AREA } from '$lib/progress'
 import { dictionaryIds } from '$lib/types'
 
 import { boards } from './boards'
+import { flowers } from './flowers'
 
 function canSpell(board: string[], word: string): boolean {
   function step(cell: number, position: number, used: number[]): boolean {
@@ -22,8 +24,10 @@ it('has neighbours that are mutual', () => {
 describe.each(dictionaryIds)('%s boards', (id) => {
   const { levels, free } = boards[id]
 
-  it('has eight areas of five levels', () => {
-    expect(levels.length).toBe(40)
+  it('has sixteen areas of five levels, each with a flower of its own', () => {
+    expect(levels.length).toBe(16 * LEVELS_PER_AREA)
+    expect(flowers.length).toBe(levels.length)
+    expect(new Set(flowers.map((flower) => flower.text[id].name)).size).toBe(levels.length)
   })
 
   it('spells every listed word', () => {
@@ -34,12 +38,10 @@ describe.each(dictionaryIds)('%s boards', (id) => {
     }
   })
 
-  it('gives three stars for the hidden words, and also without them', () => {
+  it('gives three stars even without the hidden words', () => {
     for (const { theme, words } of [...levels, ...free]) {
-      const targets = starTargets(theme)
-      expect(starsFor(scoreWords(theme, theme), targets)).toBe(MAX_STARS)
       const others = words.filter((word) => !theme.includes(word))
-      expect(starsFor(scoreWords(others, theme), targets)).toBe(MAX_STARS)
+      expect(starsFor(scoreWords(others, theme))).toBe(MAX_STARS)
     }
   })
 })

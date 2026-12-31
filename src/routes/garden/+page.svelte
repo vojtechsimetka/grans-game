@@ -39,7 +39,7 @@
             href={unlocked ? resolve('/play/[level]', { level: String(level) }) : undefined}
             disabled={!unlocked}
           >
-            <Flower {stars} variety={level} locked={!unlocked} class="size-16" />
+            <Flower {stars} {level} locked={!unlocked} class="size-16" />
             <span class="flex items-center gap-1">
               {#if !unlocked}<Lock class="size-4" />{/if}
               {level}

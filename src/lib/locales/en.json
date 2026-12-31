@@ -1,12 +1,16 @@
 {
-  "common": { "title": "Gran's game", "back": "Back" },
+  "common": {
+    "title": "Slovolam",
+    "back": "Back"
+  },
   "home": {
     "play": "Play – flower {level}",
     "garden": "My garden",
     "free-play": "Free play",
     "awards": "Awards",
     "help": "How to play",
-    "settings": "Settings"
+    "settings": "Settings",
+    "subtitle": "Connect letters, find words"
   },
   "area": {
     "garden": "Garden",
@@ -16,7 +20,15 @@
     "forest": "Forest",
     "weather": "Weather",
     "family": "Family and holidays",
-    "travel": "Travel"
+    "travel": "Travel",
+    "herbs": "Herbs",
+    "produce": "Fruit and vegetables",
+    "fairy-tales": "Fairy tales",
+    "music": "Music and dance",
+    "crafts": "Crafts",
+    "sewing": "Sewing and clothes",
+    "farm": "On the farm",
+    "old-times": "In the old days"
   },
   "game": {
     "hint": "Hint",
@@ -33,12 +45,10 @@
     "submit": "Done",
     "next": "Next",
     "keep-playing": "Keep playing here",
-    "level-done": "Well done!",
     "all-stars": "Wonderful, three stars!",
-    "can-continue": "You grew a new flower. More words will make it bloom even more.",
-    "full-bloom": "The flower is in full bloom.",
     "free-done": "You are doing great.",
-    "earned-hints": "{count, plural, one {You get # hint.} other {You get # hints.}}"
+    "earned-hints": "{count, plural, one {You get # hint.} other {You get # hints.}}",
+    "new-star": "A new star!"
   },
   "awards": {
     "words-found": "Words found",
@@ -50,14 +60,16 @@
     "words": "Find {count} words",
     "long-word": "Find a word of {count} letters or more",
     "blooms": "Have {count} flowers with three stars",
-    "all-blooms": "The whole garden in full bloom"
+    "all-blooms": "The whole garden in full bloom",
+    "messages": "Messages from flowers",
+    "no-messages": "A flower with three stars tells you its message. You will find it here."
   },
   "help": {
     "goal": "Look for words in letters that touch. Each cell can be used once in a word.",
     "tap": "Tap the letters one after another and then press Done.",
     "drag": "Or slide your finger across the whole word and let go.",
-    "hidden": "The empty boxes at the top are hidden words. They score double, but every other word counts too.",
-    "stars": "Points earn stars. The first star already grows a flower and opens the next one.",
+    "hidden": "The empty boxes at the top are hidden words. They score double, but are often not enough for three stars. Look for all the other words too.",
+    "stars": "Points earn stars. The first star already grows a flower and opens the next one. With three stars the flower tells you its message.",
     "hints": "When you are stuck, press Hint. It uncovers one letter of a hidden word. You have at least five hints every day.",
     "time": "There is no rush. The game has no clock, and an unfinished flower will wait for you."
   },

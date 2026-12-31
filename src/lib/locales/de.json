@@ -1,12 +1,16 @@
 {
-  "common": { "title": "Omas Spiel", "back": "Zurück" },
+  "common": {
+    "title": "Slovolam",
+    "back": "Zurück"
+  },
   "home": {
     "play": "Spielen – {level}. Blume",
     "garden": "Mein Garten",
     "free-play": "Freies Spiel",
     "awards": "Erfolge",
     "help": "So wird gespielt",
-    "settings": "Einstellungen"
+    "settings": "Einstellungen",
+    "subtitle": "Buchstaben verbinden, Wörter finden"
   },
   "area": {
     "garden": "Garten",
@@ -16,7 +20,15 @@
     "forest": "Wald",
     "weather": "Wetter",
     "family": "Familie und Feste",
-    "travel": "Reisen"
+    "travel": "Reisen",
+    "herbs": "Kräuter",
+    "produce": "Obst und Gemüse",
+    "fairy-tales": "Märchen",
+    "music": "Musik und Tanz",
+    "crafts": "Handwerk",
+    "sewing": "Nähen und Kleidung",
+    "farm": "Auf dem Bauernhof",
+    "old-times": "In alten Zeiten"
   },
   "game": {
     "hint": "Tipp",
@@ -33,12 +45,10 @@
     "submit": "Fertig",
     "next": "Weiter",
     "keep-playing": "Hier weiterspielen",
-    "level-done": "Sehr gut!",
     "all-stars": "Wunderbar, drei Sterne!",
-    "can-continue": "Eine neue Blume ist gewachsen. Mit weiteren Wörtern blüht sie noch mehr auf.",
-    "full-bloom": "Die Blume steht in voller Blüte.",
     "free-done": "Das läuft ja prima.",
-    "earned-hints": "{count, plural, one {Sie bekommen # Tipp.} other {Sie bekommen # Tipps.}}"
+    "earned-hints": "{count, plural, one {Sie bekommen # Tipp.} other {Sie bekommen # Tipps.}}",
+    "new-star": "Ein neuer Stern!"
   },
   "awards": {
     "words-found": "Gefundene Wörter",
@@ -50,14 +60,16 @@
     "words": "{count} Wörter finden",
     "long-word": "Ein Wort mit {count} oder mehr Buchstaben finden",
     "blooms": "{count} Blumen mit drei Sternen haben",
-    "all-blooms": "Der ganze Garten in voller Blüte"
+    "all-blooms": "Der ganze Garten in voller Blüte",
+    "messages": "Botschaften der Blumen",
+    "no-messages": "Eine Blume mit drei Sternen verrät Ihnen ihre Botschaft. Sie finden sie dann hier."
   },
   "help": {
     "goal": "Suchen Sie Wörter aus benachbarten Buchstaben. Jedes Feld darf in einem Wort einmal vorkommen.",
     "tap": "Tippen Sie die Buchstaben nacheinander an und drücken Sie dann Fertig.",
     "drag": "Oder fahren Sie mit dem Finger über das ganze Wort und lassen Sie los.",
-    "hidden": "Die leeren Kästchen oben sind geheime Wörter. Sie zählen doppelt, aber auch alle anderen Wörter bringen Punkte.",
-    "stars": "Für Punkte gibt es Sterne. Schon mit dem ersten Stern wächst eine Blume und die nächste wird frei.",
+    "hidden": "Die leeren Kästchen oben sind geheime Wörter. Sie zählen doppelt, reichen aber oft nicht für drei Sterne. Suchen Sie auch alle anderen Wörter.",
+    "stars": "Für Punkte gibt es Sterne. Schon mit dem ersten Stern wächst eine Blume und die nächste wird frei. Mit drei Sternen verrät die Blume ihre Botschaft.",
     "hints": "Wenn Sie nicht weiterwissen, drücken Sie Tipp. Er zeigt einen Buchstaben eines geheimen Wortes. Jeden Tag haben Sie mindestens fünf Tipps.",
     "time": "Es gibt keine Eile. Das Spiel hat keine Uhr und eine angefangene Blume wartet auf Sie."
   },

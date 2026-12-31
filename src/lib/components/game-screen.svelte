@@ -8,13 +8,14 @@
 
   import { Button } from '$lib/components/ui/button'
   import { withBoardStore } from '$lib/engine/game-board.svelte'
-  import { MAX_STARS, starTargets, starsFor } from '$lib/engine/scoring'
+  import { MAX_STARS, STAR_TARGETS, starsFor } from '$lib/engine/scoring'
   import { getLevel, hintReward } from '$lib/progress'
   import { progressStore } from '$lib/stores/progress.svelte'
   import type { Board } from '$lib/types'
   import { displayWord } from '$lib/utils'
 
   import AreaName from './area-name.svelte'
+  import FlowerText from './flower-text.svelte'
   import Flower from './flower.svelte'
   import GameBoard from './game-board.svelte'
   import PageHeader from './page-header.svelte'
@@ -42,10 +43,9 @@
     // Skip words that a newer version of the board no longer has
     foundWords: saved?.found.filter((word) => board.words.includes(word)),
   })
-  const targets = starTargets(board.theme)
   const revealed = $state<Record<string, number>>({ ...saved?.revealed })
-  const stars = $derived(Math.max(starsFor(game.score, targets), saved?.stars ?? 0))
-  const percent = $derived(Math.min(100, (game.score / targets[MAX_STARS - 1]) * 100))
+  const stars = $derived(Math.max(starsFor(game.score), saved?.stars ?? 0))
+  const percent = $derived(Math.min(100, (game.score / STAR_TARGETS[MAX_STARS - 1]) * 100))
   const word = $derived(game.selectedCells.map((cell) => cell.value).join(''))
   const hintable = $derived(
     board.theme.find(
@@ -55,6 +55,8 @@
 
   let celebrated = untrack(() => stars)
   let earnedHints = $state(0)
+  /** The last word earned a star, announced above the board until the next word */
+  let newStar = $state(false)
   let dialog = $state<HTMLDialogElement>()
 
   progressStore.topUpHints()
@@ -64,11 +66,10 @@
     progressStore.recordWord(level, game.result.word, stars)
     const before = celebrated
     celebrated = stars
-    // The first star opens the next level and the third finishes this one
-    if ((before === 0 && stars > 0) || (before < MAX_STARS && stars === MAX_STARS)) {
-      earnedHints = level === undefined ? 0 : hintReward(before, stars)
-      dialog?.showModal()
-    }
+    newStar = stars > before
+    earnedHints = level === undefined ? 0 : hintReward(before, stars)
+    // Only the last star interrupts the game, as it finishes the level
+    if (newStar && stars === MAX_STARS) dialog?.showModal()
   }
 
   function submit() {
@@ -109,13 +110,13 @@
     <div class="bg-muted border-border h-full overflow-hidden rounded-full border">
       <div class="bg-star h-full transition-[width] duration-500" style:width={`${percent}%`}></div>
     </div>
-    {#each targets as target, i (i)}
+    {#each STAR_TARGETS as target, i (i)}
       <Star
         class={[
           'absolute top-1/2 size-8 -translate-1/2',
           stars > i ? 'fill-star text-foreground' : 'fill-background text-muted-foreground',
         ]}
-        style={`left: ${(target / targets[MAX_STARS - 1]) * 100}%`}
+        style={`left: ${(target / STAR_TARGETS[MAX_STARS - 1]) * 100}%`}
         strokeWidth={1.5}
       />
     {/each}
@@ -149,6 +150,13 @@
       {$_('game.apart')}
     {:else if word}
       <span class="text-3xl tracking-wider">{displayWord(word)}</span>
+    {:else if game.result?.kind === 'new' && newStar}
+      <span class="text-primary">
+        {$_('game.new-star')}
+        {#if earnedHints > 0}
+          {$_('game.earned-hints', { values: { count: earnedHints } })}
+        {/if}
+      </span>
     {:else if game.result?.kind === 'new'}
       {#if game.result.hidden}
         {$_('game.hidden-found', { values: { points: game.result.points } })}
@@ -198,19 +206,23 @@
 >
   <div class="flex flex-col items-center gap-4">
     {#key stars}
-      <Flower {stars} variety={level ?? board.words.length} class="grow size-40" />
+      <Flower {stars} level={level ?? board.words.length} class="grow size-40" />
     {/key}
     <Stars count={stars} class="size-10" />
     <h2 id="celebration-title" class="text-2xl font-bold">
-      {#if stars === MAX_STARS}{$_('game.all-stars')}{:else}{$_('game.level-done')}{/if}
+      {$_('game.all-stars')}
     </h2>
+    {#if level !== undefined}
+      <p class="text-primary text-xl font-bold"><FlowerText {level} show="name" /></p>
+      <blockquote
+        class="bg-secondary text-secondary-foreground rounded-lg px-4 py-3 text-xl italic"
+      >
+        <FlowerText {level} show="message" />
+      </blockquote>
+    {/if}
     <p class="text-lg">
       {#if level === undefined}
         {$_('game.free-done')}
-      {:else if stars === MAX_STARS}
-        {$_('game.full-bloom')}
-      {:else}
-        {$_('game.can-continue')}
       {/if}
       {#if earnedHints > 0}
         {$_('game.earned-hints', { values: { count: earnedHints } })}

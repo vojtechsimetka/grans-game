@@ -1,12 +1,16 @@
 {
-  "common": { "title": "Babiččina hra", "back": "Zpět" },
+  "common": {
+    "title": "Slovolam",
+    "back": "Zpět"
+  },
   "home": {
     "play": "Hrát – {level}. květina",
     "garden": "Moje zahrada",
     "free-play": "Volná hra",
     "awards": "Úspěchy",
     "help": "Jak se hraje",
-    "settings": "Nastavení"
+    "settings": "Nastavení",
+    "subtitle": "Spojuj písmena, hledej slova"
   },
   "area": {
     "garden": "Zahrada",
@@ -16,7 +20,15 @@
     "forest": "Les",
     "weather": "Počasí",
     "family": "Rodina a svátky",
-    "travel": "Cesty"
+    "travel": "Cesty",
+    "herbs": "Bylinky",
+    "produce": "Ovoce a zelenina",
+    "fairy-tales": "Pohádky",
+    "music": "Hudba a tanec",
+    "crafts": "Řemesla",
+    "sewing": "Šití a oblečení",
+    "farm": "Na statku",
+    "old-times": "Za starých časů"
   },
   "game": {
     "hint": "Rada",
@@ -33,12 +45,10 @@
     "submit": "Hotovo",
     "next": "Další",
     "keep-playing": "Hrát dál tady",
-    "level-done": "Výborně!",
     "all-stars": "Nádhera, tři hvězdy!",
-    "can-continue": "Vyrostla vám nová květina. S dalšími slovy rozkvete ještě víc.",
-    "full-bloom": "Květina je v plném květu.",
     "free-done": "Krásně se vám daří.",
-    "earned-hints": "{count, plural, one {Získáváte # radu.} few {Získáváte # rady.} other {Získáváte # rad.}}"
+    "earned-hints": "{count, plural, one {Získáváte # radu.} few {Získáváte # rady.} other {Získáváte # rad.}}",
+    "new-star": "Nová hvězda!"
   },
   "awards": {
     "words-found": "Nalezená slova",
@@ -50,14 +60,16 @@
     "words": "Najít {count} slov",
     "long-word": "Najít slovo se {count} a více písmeny",
     "blooms": "Mít {count} květin se třemi hvězdami",
-    "all-blooms": "Celá zahrada v plném květu"
+    "all-blooms": "Celá zahrada v plném květu",
+    "messages": "Vzkazy květin",
+    "no-messages": "Květina se třemi hvězdami vám prozradí svůj vzkaz. Najdete ho pak tady."
   },
   "help": {
     "goal": "Hledejte slova v sousedících písmenech. Každé písmeno na desce lze ve slově použít jednou.",
     "tap": "Ťukejte na písmena jedno po druhém a nakonec stiskněte Hotovo.",
     "drag": "Nebo přejeďte prstem přes celé slovo a pusťte.",
-    "hidden": "Prázdná políčka nahoře jsou tajná slova. Mají dvojnásobek bodů, ale počítají se i všechna ostatní slova.",
-    "stars": "Za body získáváte hvězdy. Už s první hvězdou vyroste květina a otevře se další.",
+    "hidden": "Prázdná políčka nahoře jsou tajná slova. Mají dvojnásobek bodů, ale samy na tři hvězdy často nestačí. Hledejte i všechna ostatní slova.",
+    "stars": "Za body získáváte hvězdy. Už s první hvězdou vyroste květina a otevře se další. Se třemi hvězdami vám květina prozradí svůj vzkaz.",
     "hints": "Když si nevíte rady, stiskněte Rada. Odkryje jedno písmeno tajného slova. Každý den máte aspoň pět rad.",
     "time": "Není kam spěchat. Hra nemá časomíru a rozehraná květina na vás počká."
   },
