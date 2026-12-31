@@ -4,7 +4,7 @@
 
   import ArrowLeft from '@lucide/svelte/icons/arrow-left'
 
-  import { Button } from '$lib/components/ui/button'
+  import { Button } from '#lib/components/ui/button/index.ts'
 
   interface Props {
     back: string

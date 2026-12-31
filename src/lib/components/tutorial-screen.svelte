@@ -7,14 +7,14 @@
 
   import { resolve } from '$app/paths'
 
-  import { Button } from '$lib/components/ui/button'
-  import { withBoardStore } from '$lib/engine/game-board.svelte'
-  import { MAX_STARS } from '$lib/engine/scoring'
-  import { nextLevel } from '$lib/progress'
-  import { progressStore } from '$lib/stores/progress.svelte'
-  import { soundStore } from '$lib/stores/sound.svelte'
-  import { type Tutorial, endTutorial } from '$lib/tutorial'
-  import { displayWord } from '$lib/utils'
+  import { Button } from '#lib/components/ui/button/index.ts'
+  import { withBoardStore } from '#lib/engine/game-board.svelte.ts'
+  import { MAX_STARS } from '#lib/engine/scoring.ts'
+  import { nextLevel } from '#lib/progress.ts'
+  import { progressStore } from '#lib/stores/progress.svelte.ts'
+  import { soundStore } from '#lib/stores/sound.svelte.ts'
+  import { type Tutorial, endTutorial } from '#lib/tutorial.ts'
+  import { displayWord } from '#lib/utils.ts'
 
   import Flower from './flower.svelte'
   import GameBoard from './game-board.svelte'

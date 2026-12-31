@@ -2,8 +2,8 @@ import { redirect } from '@sveltejs/kit'
 
 import { resolve } from '$app/paths'
 
-import { isUnlocked } from '$lib/progress'
-import { progressStore } from '$lib/stores/progress.svelte'
+import { isUnlocked } from '#lib/progress.ts'
+import { progressStore } from '#lib/stores/progress.svelte.ts'
 
 import type { PageLoad } from './$types'
 

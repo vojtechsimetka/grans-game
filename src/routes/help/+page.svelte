@@ -5,8 +5,8 @@
 
   import { resolve } from '$app/paths'
 
-  import PageHeader from '$lib/components/page-header.svelte'
-  import { Button } from '$lib/components/ui/button'
+  import PageHeader from '#lib/components/page-header.svelte'
+  import { Button } from '#lib/components/ui/button/index.ts'
 
   const steps = $derived([
     $_('help.goal'),

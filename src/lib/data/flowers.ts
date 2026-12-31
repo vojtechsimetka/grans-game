@@ -1,4 +1,4 @@
-import type { SupportedLocale } from '$lib/locales'
+import type { SupportedLocale } from '#lib/locales/index.ts'
 
 export type FlowerForm =
   | 'daisy'

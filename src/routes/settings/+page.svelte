@@ -3,13 +3,13 @@
 
   import { resolve } from '$app/paths'
 
-  import Choice from '$lib/components/choice.svelte'
-  import PageHeader from '$lib/components/page-header.svelte'
-  import { type SupportedLocale, supportedLocales } from '$lib/locales'
-  import storageKeys from '$lib/storage-keys'
-  import { progressStore } from '$lib/stores/progress.svelte'
-  import { soundStore } from '$lib/stores/sound.svelte'
-  import { themeStore } from '$lib/stores/theme.svelte'
+  import Choice from '#lib/components/choice.svelte'
+  import PageHeader from '#lib/components/page-header.svelte'
+  import { type SupportedLocale, supportedLocales } from '#lib/locales/index.ts'
+  import storageKeys from '#lib/storage-keys.ts'
+  import { progressStore } from '#lib/stores/progress.svelte.ts'
+  import { soundStore } from '#lib/stores/sound.svelte.ts'
+  import { themeStore } from '#lib/stores/theme.svelte.ts'
 
   const language = $derived(supportedLocales.find((item) => item === $locale) ?? 'cs')
 

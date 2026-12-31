@@ -1,4 +1,4 @@
-import type { Boards, DictionaryId } from '$lib/types'
+import type { Boards, DictionaryId } from '#lib/types.ts'
 
 import cs from './boards.cs.json'
 import de from './boards.de.json'

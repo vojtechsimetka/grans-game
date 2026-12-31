@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
 
-import { CELL_COUNT, NEIGHBORS } from '$lib/engine/grid'
-import { MAX_STARS, scoreWords, starsFor } from '$lib/engine/scoring'
-import { LEVELS_PER_AREA } from '$lib/progress'
-import { dictionaryIds } from '$lib/types'
+import { CELL_COUNT, NEIGHBORS } from '#lib/engine/grid.ts'
+import { MAX_STARS, scoreWords, starsFor } from '#lib/engine/scoring.ts'
+import { LEVELS_PER_AREA } from '#lib/progress.ts'
+import { dictionaryIds } from '#lib/types.ts'
 
 import { boards } from './boards'
 import { flowers } from './flowers'

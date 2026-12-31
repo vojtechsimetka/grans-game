@@ -1,4 +1,4 @@
-import { CELL_COUNT } from '$lib/engine/grid'
+import { CELL_COUNT } from '#lib/engine/grid.ts'
 
 const HALF_WIDTH = 30
 const RADIUS = HALF_WIDTH / Math.cos(Math.PI / 6)

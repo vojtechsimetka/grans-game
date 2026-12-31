@@ -1,7 +1,7 @@
 <script lang="ts">
-  import type { BoardStore } from '$lib/engine/game-board.svelte'
-  import { soundStore } from '$lib/stores/sound.svelte'
-  import { displayWord } from '$lib/utils'
+  import type { BoardStore } from '#lib/engine/game-board.svelte.ts'
+  import { soundStore } from '#lib/stores/sound.svelte.ts'
+  import { displayWord } from '#lib/utils.ts'
 
   import { VIEW_HEIGHT, VIEW_WIDTH, cellAt, centers, paths } from './cells'
 

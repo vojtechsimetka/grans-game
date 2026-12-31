@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-import { MAX_STARS } from '$lib/engine/scoring'
+import { MAX_STARS } from '#lib/engine/scoring.ts'
 
 export const DAILY_HINTS = 5
 export const LEVELS_PER_AREA = 5

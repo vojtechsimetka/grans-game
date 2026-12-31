@@ -10,7 +10,6 @@ export default defineConfig({
     tailwindcss(),
     sveltekit({
       preprocess: vitePreprocess(),
-      alias: { $lib: 'src/lib' },
       // GitHub Pages cannot route /play/3 to the app, least of all in a pull request preview, so
       // the route goes after the `#`. This also turns server rendering off, which could not know
       // the progress and the settings kept in localStorage.

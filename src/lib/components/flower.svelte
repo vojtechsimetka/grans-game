@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { flowerOf } from '$lib/data/flowers'
-  import { cn } from '$lib/utils'
+  import { flowerOf } from '#lib/data/flowers.ts'
+  import { cn } from '#lib/utils.ts'
 
   import FlowerHead from './flower-head.svelte'
 

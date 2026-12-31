@@ -1,4 +1,4 @@
-import type { Cell } from '$lib/types'
+import type { Cell } from '#lib/types.ts'
 
 import { CELL_COUNT, NEIGHBORS } from './grid'
 import { MIN_WORD_LENGTH, scoreWords, wordPoints } from './scoring'
