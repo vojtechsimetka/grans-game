@@ -1,4 +1,4 @@
-import{$ as e,B as t,D as n,G as r,K as i,Q as a,R as o,T as s,W as c,X as l,_ as u,at as d,it as f,k as p,nt as m,o as h,ot as g}from"../chunks/CWAXaJFR.js";g();var _=`260460
+import{$ as e,B as t,D as n,G as r,K as i,R as a,T as o,W as s,Z as c,_ as l,at as u,et as d,k as f,o as p,ot as m,rt as h,st as g}from"../chunks/pFw45wSB.js";g();var _=`260460
 AACR
 ABB
 ABC
@@ -260459,5 +260459,5 @@ zživotnění/SN
 žďáření/SN
 žňový/YRN
 žžonka/ZQ
-`,v=p(`<div> </div>`),y=p(`<div><p> </p> <p> </p> Pocet slov podle delky: <!></div>`);function b(p,g){d(g,!1);let b=_.split(`
-`).filter(e=>!/^(\s|\p{Lu}|\p{N})/u.test(e)).map(e=>e.replace(/\/.*$/,``)).filter(e=>e.length>=3&&e.length<=19),x=c({});b.forEach(e=>{let n=e.length;t(x)[n]||r(x,t(x)[n]=0),r(x,t(x)[n]++)});let S=c(``);b.forEach(e=>{e.length>t(S).length&&i(S,e)}),h();var C=y(),w=l(C),T=a(w),E=e(w,2),D=a(E),O=e(E,2);u(O,1,()=>Object.keys(t(x)),e=>e,(e,r)=>{var i=v(),c=a(i);o(()=>s(c,`- ${t(r)??``}: ${t(x)[t(r)]??``}`)),n(e,i)}),m(C),o(()=>{s(T,`Nejdelsi slovo: ${t(S)??``} (${t(S).length??``} znaku)`),s(D,`Celkovy pocet slov ${b.length??``}`)}),n(p,C),f()}export{b as component};
+`,v=f(`<div> </div>`),y=f(`<div><p> </p> <p> </p> Pocet slov podle delky: <!></div>`);function b(f,g){m(g,!1);let b=_.split(`
+`).filter(e=>!/^(\s|\p{Lu}|\p{N})/u.test(e)).map(e=>e.replace(/\/.*$/,``)).filter(e=>e.length>=3&&e.length<=19),x=s({});b.forEach(e=>{let n=e.length;t(x)[n]||r(x,t(x)[n]=0),r(x,t(x)[n]++)});let S=s(``);b.forEach(e=>{e.length>t(S).length&&i(S,e)}),p();var C=y(),w=c(C),T=e(w),E=d(w,2),D=e(E),O=d(E,2);l(O,1,()=>Object.keys(t(x)),e=>e,(r,i)=>{var s=v(),c=e(s);a(()=>o(c,`- ${t(i)??``}: ${t(x)[t(i)]??``}`)),n(r,s)}),h(C),a(()=>{o(T,`Nejdelsi slovo: ${t(S)??``} (${t(S).length??``} znaku)`),o(D,`Celkovy pocet slov ${b.length??``}`)}),n(f,C),u()}export{b as component};
