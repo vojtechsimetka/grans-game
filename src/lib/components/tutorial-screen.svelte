@@ -74,7 +74,7 @@
 {#snippet title()}{$_('tutorial.title')}{/snippet}
 
 <div class={['mx-auto flex h-dvh max-w-xl flex-col text-lg', tintOf(0)]}>
-  <div class="bg-tint px-4 pt-2 pb-3">
+  <div class="bg-tint px-4 pt-2 pb-3 short:pt-0">
     <PageHeader back={props.back} {title} />
     <p
       class="min-h-32 text-xl leading-snug short:min-h-26 short:text-lg"

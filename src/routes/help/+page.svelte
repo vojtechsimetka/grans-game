@@ -77,7 +77,7 @@
 
 <main
   class={[
-    'mx-auto flex max-w-xl flex-col gap-3.5 p-3 pb-10 text-lg wide:max-w-6xl wide:p-8',
+    'mx-auto flex max-w-xl flex-col gap-3.5 px-4 pt-2 pb-10 text-lg short:pt-0 wide:max-w-6xl wide:p-8',
     tintOf(0),
   ]}
 >

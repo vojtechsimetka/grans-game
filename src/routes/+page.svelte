@@ -32,7 +32,7 @@
 </script>
 
 <main
-  class="mx-auto flex h-dvh min-h-170 short:min-h-148 max-w-xl flex-col gap-3 p-4 pt-[calc(1rem+var(--status-blur))] text-lg wide:grid wide:max-w-6xl wide:grid-cols-2 wide:grid-rows-[auto_auto_1fr_auto] wide:gap-x-12 wide:gap-y-6 wide:p-10"
+  class="mx-auto flex h-dvh min-h-170 short:min-h-147 max-w-xl flex-col gap-3 p-4 pt-[calc(1rem+var(--status-blur))] text-lg wide:grid wide:max-w-6xl wide:grid-cols-2 wide:grid-rows-[auto_auto_1fr_auto] wide:gap-x-12 wide:gap-y-6 wide:p-10"
 >
   <h1
     class="font-display text-center text-5xl font-extrabold tracking-tight wide:col-start-2 wide:text-left wide:text-8xl"

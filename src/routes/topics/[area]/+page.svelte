@@ -31,7 +31,9 @@
 {#snippet title()}<AreaName {area} />{/snippet}
 
 <main class={['bg-tint min-h-dvh', tintOf(area)]}>
-  <div class="mx-auto flex max-w-xl flex-col gap-3 p-3 pb-8 wide:max-w-6xl wide:gap-6 wide:p-8">
+  <div
+    class="mx-auto flex max-w-xl flex-col gap-3 px-4 pt-2 pb-8 short:pt-0 wide:max-w-6xl wide:gap-6 wide:p-8"
+  >
     <PageHeader back={resolve('/topics')} {title} />
     <ol class="flex flex-col gap-3 wide:grid wide:grid-cols-2 wide:gap-5">
       {#each levels as { level, stars, started, unlocked } (level)}

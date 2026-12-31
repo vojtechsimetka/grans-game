@@ -20,7 +20,7 @@
 
 {#snippet title()}{$_('home.settings')}{/snippet}
 
-<main class="mx-auto flex max-w-xl flex-col gap-8 p-4 pb-10 pt-2">
+<main class="mx-auto flex max-w-xl flex-col gap-8 px-4 pt-2 pb-10 short:pt-0">
   <PageHeader back={resolve('/')} {title} />
   <!-- Languages go by their own name, so that everyone can find theirs -->
   <Choice

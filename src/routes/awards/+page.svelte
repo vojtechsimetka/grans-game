@@ -53,7 +53,9 @@
 
 <!-- An album page: dark in either theme, so that the flowers stand out -->
 <main class="dark bg-ink text-foreground min-h-dvh text-lg">
-  <div class="mx-auto flex max-w-xl flex-col gap-6 p-3 pb-10 wide:max-w-6xl wide:p-8">
+  <div
+    class="mx-auto flex max-w-xl flex-col gap-6 px-4 pt-2 pb-10 short:pt-0 wide:max-w-6xl wide:p-8"
+  >
     <PageHeader back={resolve('/')} {title} />
 
     <dl class="flex flex-wrap gap-x-4 gap-y-3 px-1.5">

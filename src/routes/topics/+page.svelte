@@ -30,7 +30,9 @@
 
 {#snippet title()}{$_('home.topics')}{/snippet}
 
-<main class="mx-auto flex max-w-xl flex-col gap-4 p-3 pb-10 wide:max-w-6xl wide:gap-6 wide:p-8">
+<main
+  class="mx-auto flex max-w-xl flex-col gap-4 px-4 pt-2 pb-10 short:pt-0 wide:max-w-6xl wide:gap-6 wide:p-8"
+>
   <PageHeader back={resolve('/')} {title} />
   <ul class="grid grid-cols-2 gap-x-3.5 gap-y-4 wide:grid-cols-5 wide:gap-5">
     {#each areas as { area, best, total, grown } (area)}
