@@ -2,8 +2,8 @@
 <script lang="ts">
   import { _ } from 'svelte-i18n'
 
-  import { Button } from '$lib/components/ui/button'
-  import { progressStore } from '$lib/stores/progress.svelte'
+  import { Button } from '#lib/components/ui/button/index.ts'
+  import { progressStore } from '#lib/stores/progress.svelte.ts'
 
   const dictionaries = $derived([
     { id: 'cs' as const, label: $_('words.czech') },
@@ -17,7 +17,7 @@
 
 <div role="group" aria-label={$_('settings.dictionary')} class="grid grid-cols-2 gap-2">
   {#each dictionaries as { id, label } (id)}
-    {@const chosen = progressStore.dictionary === id}
+    {const chosen = $derived(progressStore.dictionary === id)}
     <Button
       size="xl"
       variant={chosen ? 'secondary' : 'outline'}

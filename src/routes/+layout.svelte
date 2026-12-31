@@ -2,8 +2,8 @@
   import { onMount } from 'svelte'
   import { _, locale } from 'svelte-i18n'
 
-  import { unlockSound } from '$lib/sounds'
-  import { themeStore } from '$lib/stores/theme.svelte'
+  import { unlockSound } from '#lib/sounds.ts'
+  import { themeStore } from '#lib/stores/theme.svelte.ts'
 
   import '../app.css'
 

@@ -1,8 +1,8 @@
 <script lang="ts">
   import { locale } from 'svelte-i18n'
 
-  import { flowerOf } from '$lib/data/flowers'
-  import { supportedLocales } from '$lib/locales'
+  import { flowerOf } from '#lib/data/flowers.ts'
+  import { supportedLocales } from '#lib/locales/index.ts'
 
   interface Props {
     /** The level the flower belongs to, from 1 */

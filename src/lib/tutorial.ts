@@ -1,7 +1,7 @@
 import { browser } from '$app/env'
 
-import type { SupportedLocale } from '$lib/locales'
-import storageKeys from '$lib/storage-keys'
+import type { SupportedLocale } from '#lib/locales/index.ts'
+import storageKeys from '#lib/storage-keys.ts'
 
 interface Lesson {
   word: string

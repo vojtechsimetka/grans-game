@@ -1,8 +1,8 @@
 <script lang="ts">
   import { resolve } from '$app/paths'
 
-  import GameScreen from '$lib/components/game-screen.svelte'
-  import { progressStore } from '$lib/stores/progress.svelte'
+  import GameScreen from '#lib/components/game-screen.svelte'
+  import { progressStore } from '#lib/stores/progress.svelte.ts'
 
   import type { PageProps } from './$types'
 

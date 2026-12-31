@@ -11,14 +11,14 @@
 
   import { resolve } from '$app/paths'
 
-  import AreaName from '$lib/components/area-name.svelte'
-  import Flower from '$lib/components/flower.svelte'
-  import { Button } from '$lib/components/ui/button'
-  import WordSwitch from '$lib/components/word-switch.svelte'
-  import { nextLevel, placeOf } from '$lib/progress'
-  import { randomSeed } from '$lib/random-seed'
-  import { progressStore } from '$lib/stores/progress.svelte'
-  import { isTutorialOver } from '$lib/tutorial'
+  import AreaName from '#lib/components/area-name.svelte'
+  import Flower from '#lib/components/flower.svelte'
+  import { Button } from '#lib/components/ui/button/index.ts'
+  import WordSwitch from '#lib/components/word-switch.svelte'
+  import { nextLevel, placeOf } from '#lib/progress.ts'
+  import { randomSeed } from '#lib/random-seed.ts'
+  import { progressStore } from '#lib/stores/progress.svelte.ts'
+  import { isTutorialOver } from '#lib/tutorial.ts'
 
   const level = $derived(nextLevel(progressStore.progress, progressStore.boards.levels.length))
   // Players who have found a word already know how
@@ -46,7 +46,7 @@
     </Button>
   {/if}
   {#if level !== undefined}
-    {@const { area, position } = placeOf(level)}
+    {const { area, position } = $derived(placeOf(level))}
     <Button
       size="xl"
       variant={isNew ? 'secondary' : 'default'}

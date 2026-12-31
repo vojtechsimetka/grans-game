@@ -6,9 +6,11 @@ import eslintPluginSvelte from 'eslint-plugin-svelte'
 import globals from 'globals'
 import typescriptEslint from 'typescript-eslint'
 
+// `#lib/` is resolved from package.json, which takes the full file name
 const restrictedImportSyntax = [
   {
-    selector: 'ImportDeclaration[source.value=/^.*\\/.*\\.(?!(svelte|svg|json|css)$)\\w+$/]',
+    selector:
+      'ImportDeclaration[source.value=/^(?!#lib\\/).*\\/.*\\.(?!(svelte|svg|json|css)$)\\w+$/]',
     message:
       'Unnecessary file extension in import. Only .svelte, .svg, .json, and .css extensions are allowed.',
   },

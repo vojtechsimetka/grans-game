@@ -5,15 +5,15 @@
 
   import { resolve } from '$app/paths'
 
-  import AreaName from '$lib/components/area-name.svelte'
-  import FlowerText from '$lib/components/flower-text.svelte'
-  import Flower from '$lib/components/flower.svelte'
-  import PageHeader from '$lib/components/page-header.svelte'
-  import WordSwitch from '$lib/components/word-switch.svelte'
-  import { MAX_STARS } from '$lib/engine/scoring'
-  import { LEVELS_PER_AREA, getLevel, isAreaDone } from '$lib/progress'
-  import { progressStore } from '$lib/stores/progress.svelte'
-  import { displayWord } from '$lib/utils'
+  import AreaName from '#lib/components/area-name.svelte'
+  import FlowerText from '#lib/components/flower-text.svelte'
+  import Flower from '#lib/components/flower.svelte'
+  import PageHeader from '#lib/components/page-header.svelte'
+  import WordSwitch from '#lib/components/word-switch.svelte'
+  import { MAX_STARS } from '#lib/engine/scoring.ts'
+  import { LEVELS_PER_AREA, getLevel, isAreaDone } from '#lib/progress.ts'
+  import { progressStore } from '#lib/stores/progress.svelte.ts'
+  import { displayWord } from '#lib/utils.ts'
 
   const WORD_GOALS = [10, 100, 500, 1000]
   const LONG_WORD = 7
@@ -97,7 +97,7 @@
     <h2 class="mb-2 px-1 text-lg font-bold">{$_('awards.bouquets')}</h2>
     <ul class="grid grid-cols-2 gap-2 sm:grid-cols-4">
       {#each { length: levelCount / LEVELS_PER_AREA }, area}
-        {@const done = isAreaDone(progress, area)}
+        {const done = $derived(isAreaDone(progress, area))}
         <li class="bg-card flex flex-col items-center gap-1 rounded-lg p-3 text-center">
           <div class={['flex h-16 w-24 justify-center', !done && 'opacity-25 grayscale']}>
             <Flower stars={2} level={area * LEVELS_PER_AREA + 1} class="-mr-6" />

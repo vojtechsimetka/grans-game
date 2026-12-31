@@ -1,10 +1,10 @@
 <script lang="ts">
   import { resolve } from '$app/paths'
 
-  import GameScreen from '$lib/components/game-screen.svelte'
-  import { Random } from '$lib/engine/utils'
-  import { randomSeed } from '$lib/random-seed'
-  import { progressStore } from '$lib/stores/progress.svelte'
+  import GameScreen from '#lib/components/game-screen.svelte'
+  import { Random } from '#lib/engine/utils.ts'
+  import { randomSeed } from '#lib/random-seed.ts'
+  import { progressStore } from '#lib/stores/progress.svelte.ts'
 
   import type { PageProps } from './$types'
 

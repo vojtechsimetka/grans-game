@@ -21,10 +21,7 @@
   })
 
   // Find the longest word
-  let longest = ''
-  words.forEach((item) => {
-    if (item.length > longest.length) longest = item
-  })
+  const longest = words.reduce((best, item) => (item.length > best.length ? item : best), '')
 </script>
 
 <div>

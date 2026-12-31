@@ -5,14 +5,14 @@
 
   import { resolve } from '$app/paths'
 
-  import AreaName from '$lib/components/area-name.svelte'
-  import Flower from '$lib/components/flower.svelte'
-  import PageHeader from '$lib/components/page-header.svelte'
-  import Stars from '$lib/components/stars.svelte'
-  import { Button } from '$lib/components/ui/button'
-  import WordSwitch from '$lib/components/word-switch.svelte'
-  import { LEVELS_PER_AREA, getLevel, isUnlocked, levelAt, placeOf } from '$lib/progress'
-  import { progressStore } from '$lib/stores/progress.svelte'
+  import AreaName from '#lib/components/area-name.svelte'
+  import Flower from '#lib/components/flower.svelte'
+  import PageHeader from '#lib/components/page-header.svelte'
+  import Stars from '#lib/components/stars.svelte'
+  import { Button } from '#lib/components/ui/button/index.ts'
+  import WordSwitch from '#lib/components/word-switch.svelte'
+  import { LEVELS_PER_AREA, getLevel, isUnlocked, levelAt, placeOf } from '#lib/progress.ts'
+  import { progressStore } from '#lib/stores/progress.svelte.ts'
 
   const progress = $derived(progressStore.progress)
   const areas = $derived(
@@ -33,8 +33,8 @@
       <h2 class="mb-2 px-1 text-lg font-bold"><AreaName {area} /></h2>
       <div class="grid grid-cols-3 gap-2 sm:grid-cols-5">
         {#each levels as level (level)}
-          {@const unlocked = isUnlocked(progress, level)}
-          {@const { stars } = getLevel(progress, level)}
+          {const unlocked = $derived(isUnlocked(progress, level))}
+          {const { stars } = $derived(getLevel(progress, level))}
           <Button
             variant="outline"
             class="bg-card h-auto flex-col gap-1 py-2 text-lg font-bold disabled:opacity-80"

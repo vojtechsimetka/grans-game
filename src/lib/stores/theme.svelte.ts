@@ -1,6 +1,6 @@
 import { browser } from '$app/env'
 
-import storageKeys from '$lib/storage-keys'
+import storageKeys from '#lib/storage-keys.ts'
 
 export const themeModes = ['light', 'dark', 'system'] as const
 export type ThemeMode = (typeof themeModes)[number]

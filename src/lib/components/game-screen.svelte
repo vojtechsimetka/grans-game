@@ -6,15 +6,15 @@
   import Lightbulb from '@lucide/svelte/icons/lightbulb'
   import Star from '@lucide/svelte/icons/star'
 
-  import { Button } from '$lib/components/ui/button'
-  import { withBoardStore } from '$lib/engine/game-board.svelte'
-  import { rotateBoard } from '$lib/engine/grid'
-  import { MAX_STARS, STAR_TARGETS, starsFor } from '$lib/engine/scoring'
-  import { getLevel, hintReward, placeOf } from '$lib/progress'
-  import { progressStore } from '$lib/stores/progress.svelte'
-  import { soundStore } from '$lib/stores/sound.svelte'
-  import type { Board } from '$lib/types'
-  import { displayWord } from '$lib/utils'
+  import { Button } from '#lib/components/ui/button/index.ts'
+  import { withBoardStore } from '#lib/engine/game-board.svelte.ts'
+  import { rotateBoard } from '#lib/engine/grid.ts'
+  import { MAX_STARS, STAR_TARGETS, starsFor } from '#lib/engine/scoring.ts'
+  import { getLevel, hintReward, placeOf } from '#lib/progress.ts'
+  import { progressStore } from '#lib/stores/progress.svelte.ts'
+  import { soundStore } from '#lib/stores/sound.svelte.ts'
+  import type { Board } from '#lib/types.ts'
+  import { displayWord } from '#lib/utils.ts'
 
   import AreaName from './area-name.svelte'
   import FlowerText from './flower-text.svelte'
@@ -102,7 +102,7 @@
 
 {#snippet title()}
   {#if level !== undefined}
-    {@const { area, position } = placeOf(level)}
+    {const { area, position } = $derived(placeOf(level))}
     <AreaName {area} /> · {position}
   {:else}
     {$_('home.free-play')}

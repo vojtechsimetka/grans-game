@@ -1,7 +1,7 @@
 <script lang="ts" generics="T extends string">
   import Check from '@lucide/svelte/icons/check'
 
-  import { Button } from '$lib/components/ui/button'
+  import { Button } from '#lib/components/ui/button/index.ts'
 
   interface Props {
     label: string

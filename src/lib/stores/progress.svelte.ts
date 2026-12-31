@@ -2,7 +2,7 @@ import { z } from 'zod'
 
 import { browser } from '$app/env'
 
-import { boards } from '$lib/data/boards'
+import { boards } from '#lib/data/boards.ts'
 import {
   type Progress,
   countWord,
@@ -11,9 +11,9 @@ import {
   recordHint,
   recordWord,
   topUpHints,
-} from '$lib/progress'
-import storageKeys from '$lib/storage-keys'
-import { type DictionaryId, dictionaryIds } from '$lib/types'
+} from '#lib/progress.ts'
+import storageKeys from '#lib/storage-keys.ts'
+import { type DictionaryId, dictionaryIds } from '#lib/types.ts'
 
 const DEFAULT_DICTIONARY: DictionaryId = 'cs'
 

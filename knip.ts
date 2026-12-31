@@ -7,7 +7,6 @@ const config: KnipConfig = {
   project: ['src/**/*!', 'scripts/**'],
   paths: {
     '$app/*': ['node_modules/@sveltejs/kit/src/runtime/app/*'],
-    '$lib/*': ['src/lib/*'],
   },
   // scripts/generate-boards.ts reads its files by path
   ignoreDependencies: ['dictionary-de'],

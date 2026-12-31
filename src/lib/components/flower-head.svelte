@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { FlowerKind } from '$lib/data/flowers'
+  import type { FlowerKind } from '#lib/data/flowers.ts'
 
   interface Props {
     kind: FlowerKind

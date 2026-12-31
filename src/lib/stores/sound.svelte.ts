@@ -1,7 +1,7 @@
 import { browser } from '$app/env'
 
-import { type Sound, playLetter, playSound } from '$lib/sounds'
-import storageKeys from '$lib/storage-keys'
+import { type Sound, playLetter, playSound } from '#lib/sounds.ts'
+import storageKeys from '#lib/storage-keys.ts'
 
 function withSoundStore() {
   let on = $state(!browser || localStorage.getItem(storageKeys.SOUND) !== 'off')

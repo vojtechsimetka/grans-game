@@ -1,7 +1,7 @@
 <script lang="ts">
   import { _ } from 'svelte-i18n'
 
-  import { displayWord } from '$lib/utils'
+  import { displayWord } from '#lib/utils.ts'
 
   interface Props {
     words: string[]
@@ -17,7 +17,7 @@
   class="flex flex-wrap justify-center gap-x-4 gap-y-1.5"
 >
   {#each words as word (word)}
-    {@const done = found.includes(word)}
+    {const done = $derived(found.includes(word))}
     <div class="flex gap-0.5" data-testid="hidden-word">
       {#each word as letter, i (i)}
         <span

@@ -1,8 +1,8 @@
 <script lang="ts">
   import Star from '@lucide/svelte/icons/star'
 
-  import { MAX_STARS } from '$lib/engine/scoring'
-  import { cn } from '$lib/utils'
+  import { MAX_STARS } from '#lib/engine/scoring.ts'
+  import { cn } from '#lib/utils.ts'
 
   interface Props {
     count: number
