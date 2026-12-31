@@ -6,10 +6,10 @@
   import { resolve } from '$app/paths'
 
   import AreaName from '#lib/components/area-name.svelte'
+  import Button from '#lib/components/button.svelte'
   import Flower from '#lib/components/flower.svelte'
   import PageHeader from '#lib/components/page-header.svelte'
   import Stars from '#lib/components/stars.svelte'
-  import { Button } from '#lib/components/ui/button/index.ts'
   import WordSwitch from '#lib/components/word-switch.svelte'
   import { LEVELS_PER_AREA, getLevel, isUnlocked, levelAt, placeOf } from '#lib/progress.ts'
   import { progressStore } from '#lib/stores/progress.svelte.ts'

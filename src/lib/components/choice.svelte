@@ -1,7 +1,7 @@
 <script lang="ts" generics="T extends string">
   import Check from '@lucide/svelte/icons/check'
 
-  import { Button } from '#lib/components/ui/button/index.ts'
+  import Button from '#lib/components/button.svelte'
 
   interface Props {
     label: string
@@ -19,7 +19,6 @@
   <div class="grid gap-2 sm:grid-cols-3">
     {#each items as item (item.value)}
       <Button
-        size="xl"
         variant={item.value === value ? 'default' : 'secondary'}
         aria-pressed={item.value === value}
         onclick={() => onchange(item.value)}

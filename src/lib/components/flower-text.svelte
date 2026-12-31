@@ -1,8 +1,6 @@
 <script lang="ts">
-  import { locale } from 'svelte-i18n'
-
   import { flowerOf } from '#lib/data/flowers.ts'
-  import { supportedLocales } from '#lib/locales/index.ts'
+  import { language } from '#lib/locales/index.ts'
 
   interface Props {
     /** The level the flower belongs to, from 1 */
@@ -11,8 +9,6 @@
     show: 'name' | 'message'
   }
   let { level, show }: Props = $props()
-
-  const language = $derived(supportedLocales.find((item) => item === $locale) ?? 'cs')
 </script>
 
-{flowerOf(level).text[language][show]}
+{flowerOf(level).text[$language][show]}

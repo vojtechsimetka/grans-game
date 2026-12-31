@@ -41,6 +41,7 @@ export function withBoardStore(letters: string[], words: string[], options: Opti
   const foundWords = $state<string[]>([...(options.foundWords ?? [])])
   let selected = $state<number[]>([])
   let result = $state<Result>()
+  const selectedWord = $derived(selected.map((index) => cells[index].value).join(''))
   const score = $derived(scoreWords(foundWords, theme))
 
   let dragged = false
@@ -79,7 +80,7 @@ export function withBoardStore(letters: string[], words: string[], options: Opti
 
   function finalizeSelection() {
     if (selected.length === 0) return
-    const word = selected.map((index) => cells[index].value).join('')
+    const word = selectedWord
     let mark: 'correct' | 'wrong' | 'alreadyFound' | undefined
 
     if (word.length < MIN_WORD_LENGTH) {
@@ -131,6 +132,10 @@ export function withBoardStore(letters: string[], words: string[], options: Opti
     },
     get selectedCells() {
       return selected.map((index) => cells[index])
+    },
+    /** The word being entered; empty when there is none */
+    get word() {
+      return selectedWord
     },
     get score() {
       return score

@@ -5,13 +5,11 @@
 
   import Choice from '#lib/components/choice.svelte'
   import PageHeader from '#lib/components/page-header.svelte'
-  import { type SupportedLocale, supportedLocales } from '#lib/locales/index.ts'
+  import { type SupportedLocale, language } from '#lib/locales/index.ts'
   import storageKeys from '#lib/storage-keys.ts'
   import { progressStore } from '#lib/stores/progress.svelte.ts'
   import { soundStore } from '#lib/stores/sound.svelte.ts'
   import { themeStore } from '#lib/stores/theme.svelte.ts'
-
-  const language = $derived(supportedLocales.find((item) => item === $locale) ?? 'cs')
 
   function setSound(next: 'on' | 'off') {
     soundStore.on = next === 'on'
@@ -47,7 +45,7 @@
       { value: 'de', label: 'Deutsch' },
       { value: 'en', label: 'English' },
     ]}
-    value={language}
+    value={$language}
     onchange={setLanguage}
   />
   <Choice
