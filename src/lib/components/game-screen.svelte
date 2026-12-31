@@ -3,6 +3,7 @@
   import { _ } from 'svelte-i18n'
 
   import ArrowRight from '@lucide/svelte/icons/arrow-right'
+  import ChartBar from '@lucide/svelte/icons/chart-bar'
   import Lightbulb from '@lucide/svelte/icons/lightbulb'
 
   import { resolve } from '$app/paths'
@@ -11,6 +12,7 @@
   import { withBoardStore } from '#lib/engine/game-board.svelte.ts'
   import { rotateBoard } from '#lib/engine/grid.ts'
   import { MAX_STARS, STAR_TARGETS, starsFor } from '#lib/engine/scoring.ts'
+  import { boardStats } from '#lib/engine/stats.ts'
   import { getLevel, hintReward, placeOf } from '#lib/progress.ts'
   import { progressStore } from '#lib/stores/progress.svelte.ts'
   import { soundStore } from '#lib/stores/sound.svelte.ts'
@@ -18,6 +20,7 @@
   import { displayWord, tintOf } from '#lib/utils.ts'
 
   import AreaName from './area-name.svelte'
+  import BoardStats from './board-stats.svelte'
   import FlowerText from './flower-text.svelte'
   import FlowerWindow from './flower-window.svelte'
   import Flower from './flower.svelte'
@@ -58,6 +61,7 @@
   const revealed = $state<Record<string, number>>({ ...saved?.revealed })
   const stars = $derived(Math.max(starsFor(game.score), saved?.stars ?? 0))
   const percent = $derived(Math.min(100, (game.score / STAR_TARGETS[MAX_STARS - 1]) * 100))
+  const stats = $derived(boardStats(board.words, game.foundWords))
   const hintable = $derived(
     board.theme.find(
       (item) => !game.foundWords.includes(item) && (revealed[item] ?? 0) < item.length,
@@ -74,7 +78,11 @@
   let earnedHints = $state(0)
   /** The last word earned a star, announced above the board until the next word */
   let newStar = $state(false)
+  let hadLongest = untrack(() => stats.longestFound)
+  /** The last word is the first of the longest ones on the board */
+  let newLongest = $state(false)
   let dialog = $state<HTMLDialogElement>()
+  let statsDialog = $state<BoardStats>()
 
   progressStore.topUpHints()
 
@@ -88,9 +96,11 @@
     const before = celebrated
     celebrated = stars
     newStar = stars > before
+    newLongest = stats.longestFound && !hadLongest
+    hadLongest = stats.longestFound
     earnedHints = level === undefined ? 0 : hintReward(before, stars)
     if (!newStar) {
-      soundStore.play(game.result.hidden ? 'hidden' : 'word')
+      soundStore.play(game.result.hidden || newLongest ? 'hidden' : 'word')
     } else if (stars < MAX_STARS) {
       soundStore.play('star')
     } else {
@@ -159,6 +169,7 @@
         <span class="text-4xl tracking-wider wide:text-5xl">{displayWord(game.word)}</span>
       {:else if game.result?.kind === 'new' && newStar}
         {$_('game.new-star')}
+        {#if newLongest}{$_('game.longest-word')}{/if}
         {#if earnedHints > 0}
           {$_('game.earned-hints', { values: { count: earnedHints } })}
         {/if}
@@ -170,6 +181,7 @@
             values: { word: displayWord(game.result.word), points: game.result.points },
           })}
         {/if}
+        {#if newLongest}{$_('game.longest-word')}{/if}
       {:else if game.result?.kind === 'found'}
         {$_('game.already-found', { values: { word: displayWord(game.result.word) } })}
       {:else if game.result?.kind === 'unknown'}
@@ -184,9 +196,15 @@
     </div>
 
     <div class="flex h-12 shrink-0 items-center gap-2 short:h-11">
-      <span class="font-bold whitespace-nowrap">
+      <button
+        type="button"
+        class="focus-visible:outline-ring flex h-full shrink-0 cursor-pointer items-center gap-1.5 rounded-lg font-bold whitespace-nowrap underline underline-offset-4 focus-visible:outline-4"
+        aria-haspopup="dialog"
+        onclick={() => statsDialog?.open()}
+      >
+        <ChartBar class="size-6" aria-hidden="true" />
         {$_('game.word-count')}: {game.foundWords.length}
-      </span>
+      </button>
       <ul
         class="flex flex-1 [scrollbar-width:none] gap-2 overflow-x-auto"
         aria-label={$_('game.found-words')}
@@ -233,7 +251,7 @@
     class="mx-auto flex min-h-full max-w-md flex-col items-center justify-between gap-3 text-center text-lg short:gap-2 wide:max-w-5xl wide:flex-row wide:gap-12 wide:text-left"
   >
     <div
-      class="relative flex aspect-square w-[min(100%,36dvh)] short:w-[28dvh] items-end justify-center wide:w-1/2"
+      class="relative flex aspect-square w-[min(100%,32dvh)] short:w-[28dvh] items-end justify-center wide:w-1/2"
     >
       <svg viewBox="0 0 360 360" class="fill-tint-pale absolute inset-0" aria-hidden="true">
         <path d={SCALLOP} />
@@ -263,6 +281,16 @@
           {$_('game.earned-hints', { values: { count: earnedHints } })}
         {/if}
       </p>
+      <button
+        type="button"
+        class="cursor-pointer leading-snug font-bold underline underline-offset-4 wide:text-left"
+        aria-haspopup="dialog"
+        onclick={() => statsDialog?.open()}
+      >
+        {$_('game.found-summary', {
+          values: { count: stats.found, word: displayWord(stats.longest) },
+        })}
+      </button>
       {#if level !== undefined}
         <a class="font-bold underline underline-offset-4" href={resolve('/awards')}>
           {$_('game.saved')}
@@ -277,3 +305,5 @@
     </div>
   </div>
 </dialog>
+
+<BoardStats bind:this={statsDialog} {stats} />

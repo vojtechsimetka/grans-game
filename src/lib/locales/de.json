@@ -55,7 +55,9 @@
     "earned-hints": "{count, plural, one {Sie bekommen # Tipp.} other {Sie bekommen # Tipps.}}",
     "new-star": "Ein neuer Stern!",
     "saved": "Die Botschaft finden Sie im Herbarium",
-    "word-count": "Wörter"
+    "word-count": "Wörter",
+    "longest-word": "Das längste Wort!",
+    "found-summary": "Sie haben {count, plural, one {# Wort} other {# Wörter}} gefunden, das längste ist {word}."
   },
   "awards": {
     "words-found": "Gefundene Wörter",
@@ -133,5 +135,14 @@
     "locked": "Öffnet sich, wenn die vorige Blume einen Stern hat",
     "ready": "Sie können beginnen",
     "growing": "Wächst noch"
+  },
+  "stats": {
+    "title": "Statistik des Bretts",
+    "count": "{count} von {total}",
+    "longest": "Ihr längstes Wort",
+    "longest-found": "Das längste Wort auf dem Brett!",
+    "letters": "{count} von {total} Buchstaben",
+    "length": "{count} Buchstaben",
+    "or-more": "{count} oder mehr Buchstaben"
   }
 }

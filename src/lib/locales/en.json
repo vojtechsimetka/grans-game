@@ -55,7 +55,9 @@
     "earned-hints": "{count, plural, one {You get # hint.} other {You get # hints.}}",
     "new-star": "A new star!",
     "saved": "Find the message in your herbarium",
-    "word-count": "Words"
+    "word-count": "Words",
+    "longest-word": "The longest word!",
+    "found-summary": "You found {count, plural, one {# word} other {# words}}, the longest is {word}."
   },
   "awards": {
     "words-found": "Words found",
@@ -133,5 +135,14 @@
     "locked": "Opens when the flower before it has a star",
     "ready": "Ready to start",
     "growing": "Still growing"
+  },
+  "stats": {
+    "title": "Board statistics",
+    "count": "{count} of {total}",
+    "longest": "Your longest word",
+    "longest-found": "The longest word on the board!",
+    "letters": "{count} of {total} letters",
+    "length": "{count} letters",
+    "or-more": "{count} letters or more"
   }
 }
