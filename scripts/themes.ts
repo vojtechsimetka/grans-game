@@ -1,8 +1,9 @@
 import type { DictionaryId } from '../src/lib/types'
 
 /**
- * The hidden words of every level: eight areas of five levels, in the order they are played.
+ * The hidden words of every level: areas of five levels, in the order they are played.
  * They are hand-picked everyday words, because hints reveal them and the stars are set by them.
+ * New areas go to the end: progress is saved under the number of the level.
  * All words of a level have to fit on 19 cells, where words may share letters.
  */
 export const themes: Record<DictionaryId, string[][][]> = {
@@ -71,6 +72,70 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['moře', 'pláž', 'ostrov'],
       ['dovolená', 'výlet', 'batoh'],
     ],
+    // Bylinky
+    [
+      ['máta', 'lípa', 'čaj'],
+      ['kopřiva', 'šípek'],
+      ['heřmánek', 'bylina'],
+      ['meduňka', 'šalvěj'],
+      ['levandule', 'tymián'],
+    ],
+    // Ovoce a zelenina
+    [
+      ['hruška', 'meloun'],
+      ['okurka', 'rajče', 'hrách'],
+      ['švestka', 'malina'],
+      ['meruňka', 'brambora'],
+      ['třešně', 'jablko', 'česnek'],
+    ],
+    // Pohádky
+    [
+      ['drak', 'čert', 'víla'],
+      ['princ', 'král', 'kouzlo'],
+      ['princezna', 'hrad'],
+      ['popelka', 'vodník', 'meč'],
+      ['ježibaba', 'perník', 'vlk'],
+    ],
+    // Hudba a tanec
+    [
+      ['píseň', 'buben', 'tón'],
+      ['housle', 'polka'],
+      ['valčík', 'kytara', 'zpěv'],
+      ['klavír', 'tanec', 'flétna'],
+      ['harmonika', 'kapela'],
+    ],
+    // Řemesla
+    [
+      ['kovář', 'pekař'],
+      ['švec', 'kladivo', 'pila'],
+      ['truhlář', 'hřebík'],
+      ['řezník', 'krejčí', 'mlýn'],
+      ['hodinář', 'zedník', 'komín'],
+    ],
+    // Šití a oblečení
+    [
+      ['jehla', 'nit', 'šaty'],
+      ['knoflík', 'sukně'],
+      ['zástěra', 'nůžky'],
+      ['čepice', 'kabát', 'šála'],
+      ['svetr', 'látka', 'rukavice'],
+    ],
+    // Na statku
+    [
+      ['seno', 'kůň', 'vůz'],
+      ['stodola', 'traktor'],
+      ['prase', 'telátko', 'ovce'],
+      ['pšenice', 'kachna', 'pole'],
+      ['žebřiňák', 'kohout'],
+    ],
+    // Za starých časů
+    [
+      ['truhla', 'pero', 'dopis'],
+      ['kolovrat', 'svíce'],
+      ['petrolejka', 'kočár'],
+      ['kalamář', 'almara', 'kamna'],
+      ['fotografie', 'kronika'],
+    ],
   ],
   de: [
     [
@@ -129,6 +194,62 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['meer', 'strand', 'insel'],
       ['urlaub', 'ausflug', 'berg'],
     ],
+    [
+      ['minze', 'salbei'],
+      ['kamille', 'tee'],
+      ['lavendel', 'dill'],
+      ['thymian', 'basilikum'],
+      ['petersilie', 'kümmel'],
+    ],
+    [
+      ['birne', 'apfel'],
+      ['gurke', 'pflaume'],
+      ['tomate', 'erbse', 'kohl'],
+      ['himbeere', 'melone'],
+      ['erdbeere', 'zwiebel'],
+    ],
+    [
+      ['fee', 'hexe', 'prinz'],
+      ['drache', 'könig'],
+      ['schloss', 'krone', 'wolf'],
+      ['prinzessin', 'zwerg'],
+      ['zauberer', 'frosch', 'turm'],
+    ],
+    [
+      ['lied', 'geige', 'tanz'],
+      ['trommel', 'flöte'],
+      ['walzer', 'gitarre'],
+      ['klavier', 'polka', 'chor'],
+      ['trompete', 'kapelle'],
+    ],
+    [
+      ['säge', 'hammer'],
+      ['schmied', 'bäcker'],
+      ['tischler', 'zange'],
+      ['müller', 'nagel', 'leiter'],
+      ['schneider', 'maurer'],
+    ],
+    [
+      ['nadel', 'faden', 'hut'],
+      ['knopf', 'schere', 'rock'],
+      ['schürze', 'kleid'],
+      ['mütze', 'mantel', 'schal'],
+      ['pullover', 'handschuh'],
+    ],
+    [
+      ['heu', 'pferd', 'stall'],
+      ['traktor', 'scheune'],
+      ['schwein', 'kalb', 'schaf'],
+      ['weizen', 'ente', 'feld'],
+      ['hahn', 'wagen', 'bauer'],
+    ],
+    [
+      ['truhe', 'feder', 'brief'],
+      ['spinnrad', 'laterne'],
+      ['kutsche', 'ofen', 'tinte'],
+      ['fotografie', 'chronik'],
+      ['taschenuhr', 'spitze'],
+    ],
   ],
   en: [
     [
@@ -186,6 +307,62 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['station', 'luggage'],
       ['sea', 'beach', 'island'],
       ['holiday', 'mountain'],
+    ],
+    [
+      ['mint', 'sage', 'tea'],
+      ['thyme', 'parsley'],
+      ['lavender', 'dill'],
+      ['camomile', 'basil'],
+      ['rosemary', 'nettle'],
+    ],
+    [
+      ['pear', 'apple', 'plum'],
+      ['potato', 'lemon'],
+      ['cucumber', 'onion'],
+      ['raspberry', 'peas'],
+      ['tomato', 'cabbage'],
+    ],
+    [
+      ['witch', 'king', 'elf'],
+      ['dragon', 'castle'],
+      ['princess', 'crown'],
+      ['wizard', 'giant', 'sword'],
+      ['mermaid', 'unicorn'],
+    ],
+    [
+      ['song', 'drum', 'harp'],
+      ['violin', 'melody'],
+      ['piano', 'waltz', 'flute'],
+      ['guitar', 'choir', 'polka'],
+      ['trumpet', 'accordion'],
+    ],
+    [
+      ['baker', 'nail', 'saw'],
+      ['hammer', 'miller'],
+      ['cobbler', 'anvil'],
+      ['tailor', 'potter', 'mason'],
+      ['carpenter', 'ladder'],
+    ],
+    [
+      ['needle', 'hat'],
+      ['button', 'skirt'],
+      ['scissors', 'wool'],
+      ['apron', 'jacket', 'scarf'],
+      ['sweater', 'thimble'],
+    ],
+    [
+      ['hay', 'horse', 'barn'],
+      ['tractor', 'lamb'],
+      ['piglet', 'wheat', 'duck'],
+      ['farmer', 'stable', 'field'],
+      ['scarecrow', 'rooster'],
+    ],
+    [
+      ['letter', 'quill'],
+      ['lantern', 'chest'],
+      ['carriage', 'ink'],
+      ['typewriter', 'lace'],
+      ['photograph', 'diary'],
     ],
   ],
 }

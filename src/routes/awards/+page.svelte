@@ -6,10 +6,11 @@
   import { resolve } from '$app/paths'
 
   import AreaName from '$lib/components/area-name.svelte'
+  import FlowerText from '$lib/components/flower-text.svelte'
   import Flower from '$lib/components/flower.svelte'
   import PageHeader from '$lib/components/page-header.svelte'
   import { MAX_STARS } from '$lib/engine/scoring'
-  import { LEVELS_PER_AREA, isAreaDone } from '$lib/progress'
+  import { LEVELS_PER_AREA, getLevel, isAreaDone } from '$lib/progress'
   import { progressStore } from '$lib/stores/progress.svelte'
   import { displayWord } from '$lib/utils'
 
@@ -21,7 +22,12 @@
   const levelCount = $derived(progressStore.boards.levels.length)
   const levels = $derived(Object.values(progress.levels))
   const stars = $derived(levels.reduce((sum, level) => sum + level.stars, 0))
-  const blooms = $derived(levels.filter((level) => level.stars === MAX_STARS).length)
+  const bloomed = $derived(
+    Array.from({ length: levelCount }, (_, i) => i + 1).filter(
+      (level) => getLevel(progress, level).stars === MAX_STARS,
+    ),
+  )
+  const blooms = $derived(bloomed.length)
   const awards = $derived([
     ...WORD_GOALS.map((count) => ({
       label: $_('awards.words', { values: { count } }),
@@ -57,7 +63,9 @@
     </div>
     <div class="bg-card flex flex-col-reverse rounded-lg p-3">
       <dt>{$_('awards.stars')}</dt>
-      <dd class="text-3xl font-bold">{stars} / {levelCount * MAX_STARS}</dd>
+      <dd class="text-3xl font-bold whitespace-nowrap">
+        {stars}<span class="text-xl"> / {levelCount * MAX_STARS}</span>
+      </dd>
     </div>
     <div class="bg-card col-span-2 flex flex-col-reverse rounded-lg p-3">
       <dt>{$_('awards.longest-word')}</dt>
@@ -66,15 +74,33 @@
   </dl>
 
   <section>
+    <h2 class="mb-2 px-1 text-lg font-bold">{$_('awards.messages')} · {blooms} / {levelCount}</h2>
+    {#if blooms === 0}
+      <p class="bg-card rounded-lg p-4 text-lg">{$_('awards.no-messages')}</p>
+    {/if}
+    <ul class="grid gap-2 sm:grid-cols-2">
+      {#each bloomed as level (level)}
+        <li class="bg-card flex items-center gap-3 rounded-lg p-3">
+          <Flower stars={3} {level} class="size-16 shrink-0" />
+          <div>
+            <p class="font-bold"><FlowerText {level} show="name" /></p>
+            <p class="text-lg italic"><FlowerText {level} show="message" /></p>
+          </div>
+        </li>
+      {/each}
+    </ul>
+  </section>
+
+  <section>
     <h2 class="mb-2 px-1 text-lg font-bold">{$_('awards.bouquets')}</h2>
     <ul class="grid grid-cols-2 gap-2 sm:grid-cols-4">
       {#each { length: levelCount / LEVELS_PER_AREA }, area}
         {@const done = isAreaDone(progress, area)}
         <li class="bg-card flex flex-col items-center gap-1 rounded-lg p-3 text-center">
           <div class={['flex h-16 w-24 justify-center', !done && 'opacity-25 grayscale']}>
-            <Flower stars={2} variety={area} class="-mr-6" />
-            <Flower stars={3} variety={area + 3} />
-            <Flower stars={2} variety={area + 5} class="-ml-6" />
+            <Flower stars={2} level={area * LEVELS_PER_AREA + 1} class="-mr-6" />
+            <Flower stars={3} level={area * LEVELS_PER_AREA + 3} />
+            <Flower stars={2} level={area * LEVELS_PER_AREA + 5} class="-ml-6" />
           </div>
           <span class={['font-bold', !done && 'text-muted-foreground']}><AreaName {area} /></span>
         </li>

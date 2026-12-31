@@ -25,3 +25,27 @@ export const NEIGHBORS: readonly (readonly number[])[] = [
   [13, 14, 16, 18],
   [14, 15, 17],
 ]
+
+/** Column and row of every cell from the middle one, along two of the three axes of the hexagon */
+const POSITIONS = [-2, -1, 0, 1, 2].flatMap((row) =>
+  Array.from({ length: 5 - Math.abs(row) }, (_, i) => ({
+    column: Math.max(-2, -2 - row) + i,
+    row,
+  })),
+)
+
+/** For every cell, the cell a sixth of a turn clockwise from it */
+const TURNED = POSITIONS.map(({ column, row }) =>
+  POSITIONS.findIndex((next) => next.column === -row && next.row === column + row),
+)
+
+/** Turns the board clockwise by sixths, so the same letters keep touching */
+export function rotateBoard(letters: string[], sixths: number): string[] {
+  let board = letters
+  for (let i = 0; i < sixths; i++) {
+    const turned = [...board]
+    board.forEach((letter, cell) => (turned[TURNED[cell]] = letter))
+    board = turned
+  }
+  return board
+}

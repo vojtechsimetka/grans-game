@@ -1,5 +1,6 @@
 // Builds src/lib/data/boards.<dictionary>.json: `pnpm generate-boards`.
-// The same input always gives the same boards, so saved games stay valid.
+// A board whose hidden words did not change is kept as it is, so saved games stay valid. Delete the
+// JSON files to build everything anew.
 import * as fs from 'fs'
 
 import { CELL_COUNT, NEIGHBORS } from '../src/lib/engine/grid'
@@ -10,7 +11,7 @@ import { themes } from './themes'
 import wordlistEn from './wordlist-en'
 
 const OUTPUT_DIR = 'src/lib/data'
-const FREE_BOARDS = 40
+const FREE_BOARDS = 80
 const LAYOUTS = 12
 const FILLS = 8
 const MIN_LENGTH = 3
@@ -108,7 +109,15 @@ function buildBoard(theme: string[], sorted: string[], letters: string, random: 
   return best
 }
 
+function readBoards(id: DictionaryId): Boards {
+  const file = `${OUTPUT_DIR}/boards.${id}.json`
+  return fs.existsSync(file)
+    ? (JSON.parse(fs.readFileSync(file, 'utf8')) as Boards)
+    : { levels: [], free: [] }
+}
+
 for (const id of dictionaryIds) {
+  const before = readBoards(id)
   const random = new Random(1)
   const levelThemes = themes[id].flat()
   const pool = levelThemes.flat()
@@ -121,8 +130,12 @@ for (const id of dictionaryIds) {
   // Letters are drawn as often as they occur in the hand-picked words
   const letters = pool.join('')
 
-  const levels = levelThemes.map((theme) => buildBoard(theme, sorted, letters, random))
-  const free = Array.from({ length: FREE_BOARDS }, () => {
+  const levels = levelThemes.map((theme, i) => {
+    const kept = before.levels[i]
+    return kept?.theme.join() === theme.join() ? kept : buildBoard(theme, sorted, letters, random)
+  })
+  const free = Array.from({ length: FREE_BOARDS }, (_, i) => {
+    if (before.free[i]) return before.free[i]
     const theme: string[] = []
     for (const word of shuffle(pool, random)) {
       const length = theme.join('').length + word.length

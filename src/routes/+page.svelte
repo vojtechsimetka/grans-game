@@ -22,11 +22,12 @@
 
 <main class="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-3 p-5">
   <div class="mx-auto flex h-28 w-64">
-    <Flower stars={2} variety={3} />
-    <Flower stars={3} variety={2} />
-    <Flower stars={2} variety={6} />
+    <Flower stars={2} level={2} />
+    <Flower stars={3} level={35} />
+    <Flower stars={2} level={9} />
   </div>
-  <h1 class="mb-3 text-center text-3xl font-bold">{$_('common.title')}</h1>
+  <h1 class="text-center text-4xl font-bold">{$_('common.title')}</h1>
+  <p class="text-muted-foreground mb-3 text-center text-lg">{$_('home.subtitle')}</p>
 
   {#if level !== undefined}
     <Button

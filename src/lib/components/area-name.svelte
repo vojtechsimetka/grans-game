@@ -16,6 +16,14 @@
     $_('area.weather'),
     $_('area.family'),
     $_('area.travel'),
+    $_('area.herbs'),
+    $_('area.produce'),
+    $_('area.fairy-tales'),
+    $_('area.music'),
+    $_('area.crafts'),
+    $_('area.sewing'),
+    $_('area.farm'),
+    $_('area.old-times'),
   ])
 </script>
 
