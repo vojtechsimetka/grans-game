@@ -20,6 +20,7 @@
   import FlowerText from './flower-text.svelte'
   import Flower from './flower.svelte'
   import GameBoard from './game-board.svelte'
+  import HiddenWords from './hidden-words.svelte'
   import PageHeader from './page-header.svelte'
   import Stars from './stars.svelte'
 
@@ -63,13 +64,6 @@
   let dialog = $state<HTMLDialogElement>()
 
   progressStore.topUpHints()
-
-  let picked = 0
-  $effect(() => {
-    const count = game.selectedCells.length
-    if (count > 0 && count !== picked) soundStore.letter(count)
-    picked = count
-  })
 
   function onword() {
     if (!game.result) return
@@ -145,24 +139,7 @@
     {/each}
   </div>
 
-  <section
-    aria-label={$_('game.hidden-words')}
-    class="flex flex-wrap justify-center gap-x-4 gap-y-1.5"
-  >
-    {#each board.theme as item (item)}
-      {@const found = game.foundWords.includes(item)}
-      <div class="flex gap-0.5" data-testid="hidden-word">
-        {#each item as letter, i (i)}
-          <span
-            class={[
-              'flex h-7 w-5 items-center justify-center rounded-sm text-lg font-bold',
-              found ? 'bg-primary text-primary-foreground' : 'bg-card text-card-foreground',
-            ]}>{found || i < (revealed[item] ?? 0) ? displayWord(letter) : ''}</span
-          >
-        {/each}
-      </div>
-    {/each}
-  </section>
+  <HiddenWords words={board.theme} found={game.foundWords} {revealed} />
 
   <p
     class="flex h-12 shrink-0 items-center justify-center text-center text-lg leading-tight font-bold"

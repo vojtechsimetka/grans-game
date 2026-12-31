@@ -87,5 +87,21 @@
     "sound": "Zvuky",
     "sound-on": "zapnuté",
     "sound-off": "vypnuté"
+  },
+  "tutorial": {
+    "title": "Ukázka",
+    "offer": "Naučit se hrát",
+    "offer-detail": "krátká ukázka",
+    "try": "Vyzkoušet si to",
+    "tap": "Ťukněte postupně na označená písmena slova {word}. Pak stiskněte Hotovo.",
+    "drag": "Výborně! Jde to i jedním tahem. Přejeďte prstem přes slovo {word} a pusťte.",
+    "hint": "Skvěle! Prázdná políčka jsou tajné slovo, za které je dvakrát víc bodů. Nevíte? Stiskněte Rada.",
+    "hidden": "Rada ukázala první písmeno. Najděte celé slovo, nebo si vezměte další radu.",
+    "try-again": "Zkuste to ještě jednou",
+    "done": "Umíte to!",
+    "stars": "Za nalezená slova získáváte body a za ně hvězdy. První hvězda otevře další level. Se třemi hvězdami květina rozkvete a prozradí vám svůj vzkaz.",
+    "time": "Není kam spěchat, hra nemá časomíru.",
+    "start": "Začít hrát",
+    "skip": "Přeskočit ukázku"
   }
 }

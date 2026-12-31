@@ -87,5 +87,21 @@
     "sound": "Töne",
     "sound-on": "an",
     "sound-off": "aus"
+  },
+  "tutorial": {
+    "title": "Probespiel",
+    "offer": "Spielen lernen",
+    "offer-detail": "ein kurzes Probespiel",
+    "try": "Ausprobieren",
+    "tap": "Tippen Sie nacheinander auf die markierten Buchstaben von {word}. Drücken Sie dann Fertig.",
+    "drag": "Sehr gut! Es geht auch in einem Zug. Fahren Sie mit dem Finger über {word} und lassen Sie los.",
+    "hint": "Prima! Die leeren Kästchen sind ein geheimes Wort, das doppelt zählt. Keine Idee? Drücken Sie Tipp.",
+    "hidden": "Der Tipp zeigt den ersten Buchstaben. Finden Sie das ganze Wort oder nehmen Sie noch einen Tipp.",
+    "try-again": "Versuchen Sie es noch einmal",
+    "done": "Sie können es!",
+    "stars": "Gefundene Wörter bringen Punkte und Punkte bringen Sterne. Der erste Stern öffnet das nächste Level. Mit drei Sternen blüht die Blume auf und verrät Ihnen ihre Botschaft.",
+    "time": "Es gibt keine Eile, das Spiel hat keine Uhr.",
+    "start": "Losspielen",
+    "skip": "Probespiel überspringen"
   }
 }

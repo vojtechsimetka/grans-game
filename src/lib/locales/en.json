@@ -87,5 +87,21 @@
     "sound": "Sounds",
     "sound-on": "on",
     "sound-off": "off"
+  },
+  "tutorial": {
+    "title": "Tutorial",
+    "offer": "Learn to play",
+    "offer-detail": "a short tutorial",
+    "try": "Try it out",
+    "tap": "Tap the marked letters of {word} one after another. Then press Done.",
+    "drag": "Well done! You can also do it in one go. Slide your finger across {word} and let go.",
+    "hint": "Great! The empty boxes are a hidden word, which scores double. No idea? Press Hint.",
+    "hidden": "The hint shows the first letter. Find the whole word, or take another hint.",
+    "try-again": "Try once more",
+    "done": "You have got it!",
+    "stars": "Words earn points, and points earn stars. The first star opens the next level. With three stars the flower blooms and tells you its message.",
+    "time": "There is no rush, the game has no clock.",
+    "start": "Start playing",
+    "skip": "Skip the tutorial"
   }
 }

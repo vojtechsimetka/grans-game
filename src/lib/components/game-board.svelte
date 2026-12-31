@@ -1,14 +1,17 @@
 <script lang="ts">
   import type { BoardStore } from '$lib/engine/game-board.svelte'
+  import { soundStore } from '$lib/stores/sound.svelte'
   import { displayWord } from '$lib/utils'
 
   import { VIEW_HEIGHT, VIEW_WIDTH, cellAt, centers, paths } from './cells'
 
   interface Props {
     game: BoardStore
+    /** Cells to mark in the order to press them, for the tutorial */
+    guide?: number[]
     onrelease: () => void
   }
-  let { game, onrelease }: Props = $props()
+  let { game, guide = [], onrelease }: Props = $props()
 
   // A press counts nearly anywhere in a cell. A drag has to come closer to the middle, so that
   // passing a corner on the way to the next letter does not pick up a third one.
@@ -17,10 +20,20 @@
 
   let svg = $state<SVGSVGElement>()
   let pointer: number | undefined
+  let picked = 0
+
+  $effect(() => {
+    const count = game.selectedCells.length
+    if (count > 0 && count !== picked) soundStore.letter(count)
+    picked = count
+  })
 
   const trail = $derived(
     game.selectedCells.map(({ index }) => `${centers[index].x},${centers[index].y}`).join(' '),
   )
+
+  /** The marked cell to press now: the first one not in the word yet */
+  const wanted = $derived(guide.find((index) => !game.cells[index].checked))
 
   function cellUnder(event: PointerEvent, reach: number) {
     if (!svg) return
@@ -93,6 +106,16 @@
                 : 'fill-card',
       ]}
       stroke-width="4"
+    />
+  {/each}
+  {#each guide as index (index)}
+    <path
+      d={paths[index]}
+      class={[
+        'stroke-primary',
+        index === wanted ? 'fill-primary/25 motion-safe:animate-pulse' : 'fill-none',
+      ]}
+      stroke-width={index === wanted ? 5 : 2.5}
     />
   {/each}
   <polyline

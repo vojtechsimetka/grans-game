@@ -3,6 +3,7 @@
 
   import Award from '@lucide/svelte/icons/award'
   import CircleHelp from '@lucide/svelte/icons/circle-question-mark'
+  import GraduationCap from '@lucide/svelte/icons/graduation-cap'
   import LayoutGrid from '@lucide/svelte/icons/layout-grid'
   import Play from '@lucide/svelte/icons/play'
   import Settings from '@lucide/svelte/icons/settings'
@@ -16,8 +17,11 @@
   import { nextLevel, placeOf } from '$lib/progress'
   import { randomSeed } from '$lib/random-seed'
   import { progressStore } from '$lib/stores/progress.svelte'
+  import { isTutorialOver } from '$lib/tutorial'
 
   const level = $derived(nextLevel(progressStore.progress, progressStore.boards.levels.length))
+  // Players who have found a word already know how
+  const isNew = $derived(progressStore.progress.wordCount === 0 && !isTutorialOver())
   const freePlay = resolve('/game/[[seed]]', { seed: randomSeed() })
 </script>
 
@@ -30,10 +34,20 @@
   <h1 class="text-center text-4xl font-bold">{$_('common.title')}</h1>
   <p class="text-muted-foreground mb-3 text-center text-lg">{$_('home.subtitle')}</p>
 
+  {#if isNew}
+    <Button size="xl" class="min-h-20 text-2xl" href={resolve('/tutorial')}>
+      <GraduationCap class="size-7" />
+      <span class="flex flex-col items-start leading-tight">
+        {$_('tutorial.offer')}
+        <span class="text-lg font-normal">{$_('tutorial.offer-detail')}</span>
+      </span>
+    </Button>
+  {/if}
   {#if level !== undefined}
     {@const { area, position } = placeOf(level)}
     <Button
       size="xl"
+      variant={isNew ? 'secondary' : 'default'}
       class="min-h-20 text-2xl"
       href={resolve('/play/[level]', { level: String(level) })}
     >
