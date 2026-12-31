@@ -19,9 +19,9 @@
 
   const area = $derived(Number(params.area) - 1)
   const progress = $derived(progressStore.progress)
-  const current = $derived(currentLevel(progress, progressStore.boards.levels.length))
+  const current = $derived(currentLevel(progress, progressStore.levels))
   const levels = $derived(
-    levelsOf(area).map((level) => {
+    levelsOf(progressStore.levels, area).map((level) => {
       const { stars, found } = getLevel(progress, level)
       return { level, stars, started: found.length > 0, unlocked: isUnlocked(progress, level) }
     }),

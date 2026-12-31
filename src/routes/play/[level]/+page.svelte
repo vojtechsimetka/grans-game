@@ -10,15 +10,16 @@
   let { params }: PageProps = $props()
 
   const level = $derived(Number(params.level))
-  const board = $derived(progressStore.boards.levels[level - 1])
+  const board = $derived(progressStore.boardOf(level))
   const back = $derived(resolve('/topics/[area]', { area: String(placeOf(level).area + 1) }))
+  const following = $derived(progressStore.levels[progressStore.levels.indexOf(level) + 1])
   const next = $derived(
-    level < progressStore.boards.levels.length
-      ? resolve('/play/[level]', { level: String(level + 1) })
-      : resolve('/topics'),
+    following === undefined
+      ? resolve('/topics')
+      : resolve('/play/[level]', { level: String(following) }),
   )
 </script>
 
 {#key params.level}
-  <GameScreen {board} {level} {back} {next} />
+  {#if board}<GameScreen {board} {level} {back} {next} />{/if}
 {/key}

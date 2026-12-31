@@ -7,7 +7,7 @@
   interface Props {
     /** 0 is a seedling, 1 a bud, 2 a flower and 3 a full bloom */
     stars: number
-    /** The level the flower belongs to, from 1 */
+    /** The number of the level the flower belongs to */
     level: number
     /** Still a seed */
     locked?: boolean

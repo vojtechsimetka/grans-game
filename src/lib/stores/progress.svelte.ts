@@ -7,13 +7,15 @@ import {
   type Progress,
   countWord,
   emptyProgress,
+  numberLevels,
+  placeOf,
   progressSchema,
   recordHint,
   recordWord,
   topUpHints,
 } from '#lib/progress.ts'
 import storageKeys from '#lib/storage-keys.ts'
-import { type DictionaryId, dictionaryIds } from '#lib/types.ts'
+import { type Board, type DictionaryId, dictionaryIds } from '#lib/types.ts'
 
 const DEFAULT_DICTIONARY: DictionaryId = 'cs'
 
@@ -47,6 +49,7 @@ function today(): string {
 function withProgressStore() {
   let dictionary = $state<DictionaryId>(readDictionary())
   let saved = $state.raw(readSaved())
+  const levels = $derived(numberLevels(boards[dictionary].levels))
   const progress = $derived(saved[dictionary] ?? emptyProgress())
 
   function save(next: Progress) {
@@ -64,6 +67,15 @@ function withProgressStore() {
     },
     get boards() {
       return boards[dictionary]
+    },
+    /** The numbers of all levels, in the order they are played */
+    get levels() {
+      return levels
+    },
+    /** The board of a level, or `undefined` when there is no such level */
+    boardOf(level: number): Board | undefined {
+      const { area, position } = placeOf(level)
+      return boards[dictionary].levels[area]?.[position - 1]
     },
     get progress() {
       return progress

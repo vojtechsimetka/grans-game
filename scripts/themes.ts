@@ -1,9 +1,10 @@
 import type { DictionaryId } from '../src/lib/types'
 
 /**
- * The hidden words of every level: areas of five levels, in the order they are played.
+ * The hidden words of every level: areas of ten levels, in the order they are played.
  * They are hand-picked everyday words, because hints reveal them and the stars are set by them.
- * New areas go to the end: progress is saved under the number of the level.
+ * New levels go to the end of an area and new areas to the end of the list: progress is saved under
+ * the number of the area and of the level in it.
  * All words of a level have to fit on 19 cells, where words may share letters.
  */
 export const themes: Record<DictionaryId, string[][][]> = {
@@ -15,6 +16,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['konev', 'plot', 'mrkev'],
       ['tulipán', 'lopata'],
       ['jahoda', 'záhon', 'motyka'],
+      ['keř', 'záhonek'],
+      ['skleník', 'hlína'],
+      ['cibule', 'semínko'],
+      ['fialka', 'kompost'],
+      ['pivoňka', 'altán', 'rýč'],
     ],
     // Kuchyně
     [
@@ -23,6 +29,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['koláč', 'máslo', 'cukr'],
       ['knedlík', 'vařečka'],
       ['polévka', 'buchta', 'pánev'],
+      ['vejce', 'hrnek', 'sýr'],
+      ['omáčka', 'nudle'],
+      ['utěrka', 'miska', 'med'],
+      ['rohlík', 'džbán', 'pepř'],
+      ['struhadlo', 'smetana'],
     ],
     // Zvířata
     [
@@ -31,6 +42,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['slepice', 'králík'],
       ['veverka', 'ježek', 'sova'],
       ['vlaštovka', 'motýl', 'čáp'],
+      ['kuře', 'zajíc', 'krtek'],
+      ['sýkora', 'vrabec'],
+      ['medvěd', 'los', 'bobr'],
+      ['želva', 'papoušek'],
+      ['beruška', 'křeček', 'osel'],
     ],
     // Domov
     [
@@ -39,6 +55,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['zrcadlo', 'skříň', 'dveře'],
       ['hodiny', 'koberec', 'krb'],
       ['pohovka', 'polštář', 'deka'],
+      ['klíč', 'stěna', 'váza'],
+      ['sporák', 'záclona'],
+      ['křeslo', 'obraz', 'police'],
+      ['schody', 'balkon', 'zvonek'],
+      ['lednice', 'sklep', 'půda'],
     ],
     // Les
     [
@@ -47,6 +68,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['borovice', 'šiška', 'pařez'],
       ['potok', 'borůvka', 'kámen'],
       ['studánka', 'kapradí', 'smrk'],
+      ['dub', 'mýtina', 'laň'],
+      ['jedle', 'datel', 'bříza'],
+      ['paseka', 'mravenec'],
+      ['lišejník', 'kanec'],
+      ['myslivec', 'posed', 'žalud'],
     ],
     // Počasí
     [
@@ -55,6 +81,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['bouřka', 'mlha', 'duha'],
       ['podzim', 'jaro', 'léto'],
       ['sněhulák', 'rampouch'],
+      ['mrak', 'blesk', 'rosa'],
+      ['hrom', 'teplo', 'stín'],
+      ['obloha', 'vánice'],
+      ['obleva', 'jíní', 'kroupy'],
+      ['teploměr', 'závěj', 'kaluž'],
     ],
     // Rodina a svátky
     [
@@ -63,6 +94,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['svatba', 'kytice', 'prsten'],
       ['vánoce', 'kapr', 'dárek'],
       ['narozeniny', 'svíčka'],
+      ['teta', 'strýc', 'syn'],
+      ['dcera', 'bratr', 'sestra'],
+      ['stromeček', 'koleda'],
+      ['křtiny', 'oslava', 'dort'],
+      ['velikonoce', 'pomlázka'],
     ],
     // Cesty
     [
@@ -71,6 +107,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['nádraží', 'jízdenka'],
       ['moře', 'pláž', 'ostrov'],
       ['dovolená', 'výlet', 'batoh'],
+      ['auto', 'silnice', 'kolo'],
+      ['hory', 'stan', 'tunel'],
+      ['kompas', 'přístav'],
+      ['hotel', 'průvodce', 'pas'],
+      ['letiště', 'pohlednice'],
     ],
     // Bylinky
     [
@@ -79,6 +120,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['heřmánek', 'bylina'],
       ['meduňka', 'šalvěj'],
       ['levandule', 'tymián'],
+      ['kmín', 'kopr', 'bez'],
+      ['bazalka', 'mochna'],
+      ['jitrocel', 'pelyněk'],
+      ['pažitka', 'saturejka'],
+      ['rozmarýn', 'majoránka'],
     ],
     // Ovoce a zelenina
     [
@@ -87,6 +133,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['švestka', 'malina'],
       ['meruňka', 'brambora'],
       ['třešně', 'jablko', 'česnek'],
+      ['zelí', 'paprika', 'rybíz'],
+      ['ananas', 'pórek', 'fazole'],
+      ['citron', 'angrešt'],
+      ['ředkvička', 'dýně'],
+      ['pomeranč', 'kapusta'],
     ],
     // Pohádky
     [
@@ -95,6 +146,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['princezna', 'hrad'],
       ['popelka', 'vodník', 'meč'],
       ['ježibaba', 'perník', 'vlk'],
+      ['obr', 'trpaslík'],
+      ['koruna', 'rytíř', 'trůn'],
+      ['čaroděj', 'zámek'],
+      ['kašpárek', 'jeskyně'],
+      ['sněhurka', 'poklad'],
     ],
     // Hudba a tanec
     [
@@ -103,6 +159,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['valčík', 'kytara', 'zpěv'],
       ['klavír', 'tanec', 'flétna'],
       ['harmonika', 'kapela'],
+      ['nota', 'harfa', 'sbor'],
+      ['trubka', 'basa', 'rytmus'],
+      ['varhany', 'opera'],
+      ['orchestr', 'balet'],
+      ['muzikant', 'činely'],
     ],
     // Řemesla
     [
@@ -111,6 +172,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['truhlář', 'hřebík'],
       ['řezník', 'krejčí', 'mlýn'],
       ['hodinář', 'zedník', 'komín'],
+      ['tesař', 'dláto', 'hoblík'],
+      ['mlynář', 'kovadlina'],
+      ['hrnčíř', 'malíř', 'štětec'],
+      ['kominík', 'pilník'],
+      ['zahradník', 'kleště'],
     ],
     // Šití a oblečení
     [
@@ -119,6 +185,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['zástěra', 'nůžky'],
       ['čepice', 'kabát', 'šála'],
       ['svetr', 'látka', 'rukavice'],
+      ['kapsa', 'límec', 'zip'],
+      ['košile', 'šátek', 'bota'],
+      ['kalhoty', 'výšivka'],
+      ['ponožka', 'krajka', 'příze'],
+      ['náprstek', 'klobouk'],
     ],
     // Na statku
     [
@@ -127,6 +198,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['prase', 'telátko', 'ovce'],
       ['pšenice', 'kachna', 'pole'],
       ['žebřiňák', 'kohout'],
+      ['býk', 'chlév', 'sláma'],
+      ['kozel', 'dvůr', 'brána'],
+      ['sedlák', 'žito', 'krocan'],
+      ['kombajn', 'stádo', 'ječmen'],
+      ['holubník', 'selka'],
     ],
     // Za starých časů
     [
@@ -135,6 +211,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['petrolejka', 'kočár'],
       ['kalamář', 'almara', 'kamna'],
       ['fotografie', 'kronika'],
+      ['mince', 'lucerna', 'louč'],
+      ['gramofon', 'album'],
+      ['valcha', 'necky', 'hokynář'],
+      ['dostavník', 'pečeť'],
+      ['kapesník', 'monokl'],
     ],
     // U vody
     [
@@ -143,6 +224,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['labuť', 'vrba', 'člun'],
       ['jezero', 'udice', 'vlna'],
       ['rákosí', 'vážka', 'pstruh'],
+      ['kapka', 'břeh', 'jez'],
+      ['kachňátko', 'molo'],
+      ['přehrada', 'sumec'],
+      ['volavka', 'splav', 'bahno'],
+      ['vodopád', 'plachta'],
     ],
     // Ve škole
     [
@@ -151,6 +237,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['učitel', 'tabule'],
       ['pravítko', 'guma', 'křída'],
       ['vysvědčení', 'lavice'],
+      ['třída', 'zkouška'],
+      ['penál', 'úkol', 'slovo'],
+      ['aktovka', 'věta', 'čtení'],
+      ['abeceda', 'přestávka'],
+      ['kružítko', 'básnička'],
     ],
     // Hry a hračky
     [
@@ -159,6 +250,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['houpačka', 'loutka'],
       ['kolotoč', 'medvídek'],
       ['stavebnice', 'kuličky'],
+      ['karty', 'vláček', 'dáma'],
+      ['prak', 'káča', 'domino'],
+      ['skákadlo', 'figurka'],
+      ['pískoviště', 'lopatka'],
+      ['skládačka', 'bublifuk'],
     ],
     // Ve městě
     [
@@ -167,6 +263,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['kostel', 'radnice'],
       ['kavárna', 'obchod', 'zvon'],
       ['tramvaj', 'knihovna'],
+      ['banka', 'pošta', 'socha'],
+      ['divadlo', 'kašna'],
+      ['nemocnice', 'chodník'],
+      ['cukrárna', 'bazén', 'kino'],
+      ['semafor', 'výloha'],
     ],
   ],
   de: [
@@ -176,6 +277,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['baum', 'zaun', 'beet'],
       ['tulpe', 'karotte'],
       ['spaten', 'kirsche', 'biene'],
+      ['garten', 'rasen', 'laub'],
+      ['hecke', 'gießkanne'],
+      ['nelke', 'erde', 'strauch'],
+      ['sonnenblume', 'samen'],
+      ['gewächshaus', 'tor'],
     ],
     [
       ['brot', 'salz', 'mehl'],
@@ -183,6 +289,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['kuchen', 'butter', 'milch'],
       ['knödel', 'pfanne'],
       ['suppe', 'messer', 'zucker'],
+      ['käse', 'honig', 'gabel'],
+      ['schüssel', 'tasse'],
+      ['nudel', 'pfeffer', 'brei'],
+      ['kartoffel', 'soße'],
+      ['marmelade', 'becher'],
     ],
     [
       ['katze', 'hund', 'maus'],
@@ -190,6 +301,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['henne', 'hase', 'igel'],
       ['eule', 'fuchs', 'vogel'],
       ['schwalbe', 'storch'],
+      ['bär', 'esel', 'affe'],
+      ['schnecke', 'spatz'],
+      ['hamster', 'biber', 'pony'],
+      ['eichhorn', 'amsel'],
+      ['schildkröte', 'löwe'],
     ],
     [
       ['tisch', 'stuhl', 'bett'],
@@ -197,6 +313,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['spiegel', 'schrank'],
       ['teppich', 'kissen', 'uhr'],
       ['vorhang', 'decke', 'kerze'],
+      ['tür', 'sessel', 'vase'],
+      ['regal', 'spüle', 'wand'],
+      ['balkon', 'treppe', 'bild'],
+      ['kommode', 'schlüssel'],
+      ['badewanne', 'herd'],
     ],
     [
       ['tanne', 'pilz', 'moos'],
@@ -204,6 +325,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['eiche', 'zapfen', 'wurzel'],
       ['bach', 'stein', 'beere'],
       ['quelle', 'farn', 'specht'],
+      ['wald', 'ast', 'birke'],
+      ['kuckuck', 'marder'],
+      ['lichtung', 'jäger'],
+      ['buche', 'ameise', 'rinde'],
+      ['wildschwein', 'eichel'],
     ],
     [
       ['sonne', 'regen', 'wind'],
@@ -211,6 +337,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['gewitter', 'nebel'],
       ['herbst', 'sommer', 'winter'],
       ['schneemann', 'wolke'],
+      ['hagel', 'blitz', 'tau'],
+      ['donner', 'himmel', 'hitze'],
+      ['regenbogen', 'sturm'],
+      ['schatten', 'pfütze'],
+      ['eiszapfen', 'frühling'],
     ],
     [
       ['oma', 'opa', 'enkel'],
@@ -218,6 +349,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['hochzeit', 'ring', 'torte'],
       ['geschenk', 'kugel'],
       ['geburtstag', 'feier'],
+      ['tante', 'onkel', 'sohn'],
+      ['bruder', 'tochter'],
+      ['schwester', 'taufe'],
+      ['ostern', 'nikolaus'],
+      ['weihnachten', 'baby'],
     ],
     [
       ['zug', 'brücke', 'schiff'],
@@ -225,6 +361,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['bahnhof', 'flugzeug'],
       ['meer', 'strand', 'insel'],
       ['urlaub', 'ausflug', 'berg'],
+      ['auto', 'zelt', 'hafen'],
+      ['straße', 'rucksack'],
+      ['fahrrad', 'tunnel'],
+      ['kompass', 'wanderung'],
+      ['postkarte', 'gepäck'],
     ],
     [
       ['minze', 'salbei'],
@@ -232,6 +373,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['lavendel', 'dill'],
       ['thymian', 'basilikum'],
       ['petersilie', 'kümmel'],
+      ['kraut', 'zimt', 'ingwer'],
+      ['rosmarin', 'anis'],
+      ['majoran', 'oregano'],
+      ['brennnessel', 'duft'],
+      ['schnittlauch', 'kresse'],
     ],
     [
       ['birne', 'apfel'],
@@ -239,6 +385,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['tomate', 'erbse', 'kohl'],
       ['himbeere', 'melone'],
       ['erdbeere', 'zwiebel'],
+      ['mais', 'traube', 'nuss'],
+      ['zitrone', 'bohne'],
+      ['kürbis', 'rettich', 'feige'],
+      ['radieschen', 'spinat'],
+      ['brokkoli', 'orange'],
     ],
     [
       ['fee', 'hexe', 'prinz'],
@@ -246,6 +397,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['schloss', 'krone', 'wolf'],
       ['prinzessin', 'zwerg'],
       ['zauberer', 'frosch', 'turm'],
+      ['riese', 'elfe', 'burg'],
+      ['ritter', 'schatz', 'gold'],
+      ['kobold', 'spindel'],
+      ['aschenputtel', 'thron'],
+      ['lebkuchen', 'räuber'],
     ],
     [
       ['lied', 'geige', 'tanz'],
@@ -253,6 +409,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['walzer', 'gitarre'],
       ['klavier', 'polka', 'chor'],
       ['trompete', 'kapelle'],
+      ['note', 'bass', 'harfe'],
+      ['orgel', 'takt', 'oper'],
+      ['melodie', 'tänzer'],
+      ['orchester', 'ballett'],
+      ['akkordeon', 'sänger'],
     ],
     [
       ['säge', 'hammer'],
@@ -260,6 +421,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['tischler', 'zange'],
       ['müller', 'nagel', 'leiter'],
       ['schneider', 'maurer'],
+      ['amboss', 'feile', 'axt'],
+      ['töpfer', 'pinsel', 'hobel'],
+      ['schuster', 'bohrer'],
+      ['werkstatt', 'glaser'],
+      ['zimmermann', 'schraube'],
     ],
     [
       ['nadel', 'faden', 'hut'],
@@ -267,6 +433,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['schürze', 'kleid'],
       ['mütze', 'mantel', 'schal'],
       ['pullover', 'handschuh'],
+      ['hose', 'hemd', 'wolle'],
+      ['gürtel', 'jacke', 'bluse'],
+      ['stiefel', 'socke', 'naht'],
+      ['fingerhut', 'stoff'],
+      ['nähmaschine', 'kragen'],
     ],
     [
       ['heu', 'pferd', 'stall'],
@@ -274,6 +445,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['schwein', 'kalb', 'schaf'],
       ['weizen', 'ente', 'feld'],
       ['hahn', 'wagen', 'bauer'],
+      ['korn', 'huhn', 'stroh'],
+      ['gerste', 'lamm', 'acker'],
+      ['ferkel', 'bäuerin', 'mist'],
+      ['truthahn', 'roggen'],
+      ['mähdrescher', 'pflug'],
     ],
     [
       ['truhe', 'feder', 'brief'],
@@ -281,6 +457,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['kutsche', 'ofen', 'tinte'],
       ['fotografie', 'chronik'],
       ['taschenuhr', 'spitze'],
+      ['münze', 'siegel', 'korb'],
+      ['grammophon', 'album'],
+      ['waschbrett', 'docht'],
+      ['postkutsche', 'mieder'],
+      ['tagebuch', 'petroleum'],
     ],
     [
       ['fisch', 'teich', 'netz'],
@@ -288,6 +469,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['krebs', 'weide', 'welle'],
       ['libelle', 'angel', 'ufer'],
       ['forelle', 'schilf', 'kahn'],
+      ['fluss', 'steg', 'möwe'],
+      ['otter', 'brise', 'hecht'],
+      ['seerose', 'paddel'],
+      ['wasserfall', 'karpfen'],
+      ['leuchtturm', 'segel', 'aal'],
     ],
     [
       ['schule', 'heft'],
@@ -295,6 +481,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['bleistift', 'kreide'],
       ['schüler', 'lineal'],
       ['zeugnis', 'alphabet'],
+      ['klasse', 'pult', 'füller'],
+      ['pause', 'zahl', 'aufgabe'],
+      ['schulranzen', 'wort'],
+      ['zirkel', 'landkarte'],
+      ['radiergummi', 'lesen'],
     ],
     [
       ['ball', 'puppe', 'spiel'],
@@ -302,6 +493,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['schaukel', 'murmel'],
       ['karussell', 'teddy'],
       ['baukasten', 'kreisel'],
+      ['karten', 'drachen', 'dame'],
+      ['puzzle', 'wippe', 'reifen'],
+      ['domino', 'marionette'],
+      ['sandkasten', 'rutsche'],
+      ['seifenblase', 'figur'],
     ],
     [
       ['haus', 'gasse', 'park'],
@@ -309,6 +505,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['kirche', 'rathaus'],
       ['laden', 'glocke', 'post'],
       ['bibliothek', 'museum'],
+      ['platz', 'dom', 'bank'],
+      ['theater', 'ampel', 'kino'],
+      ['apotheke', 'allee'],
+      ['bäckerei', 'statue'],
+      ['krankenhaus', 'denkmal'],
     ],
   ],
   en: [
@@ -318,6 +519,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['tree', 'fence', 'soil'],
       ['tulip', 'spade'],
       ['cherry', 'carrot', 'seeds'],
+      ['hedge', 'bulb', 'weed'],
+      ['shovel', 'daisy'],
+      ['lettuce', 'compost'],
+      ['sunflower', 'hose'],
+      ['greenhouse', 'lawn'],
     ],
     [
       ['bread', 'salt', 'flour'],
@@ -325,6 +531,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['cake', 'butter', 'milk'],
       ['dumpling', 'kettle'],
       ['soup', 'sugar', 'pancake'],
+      ['egg', 'cheese', 'jam'],
+      ['honey', 'pepper', 'bowl'],
+      ['saucepan', 'knife'],
+      ['teapot', 'biscuit'],
+      ['gingerbread', 'cup'],
     ],
     [
       ['cat', 'dog', 'mouse'],
@@ -332,6 +543,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['rabbit', 'chicken'],
       ['squirrel', 'owl', 'fox'],
       ['swallow', 'butterfly'],
+      ['bear', 'lion', 'hen'],
+      ['hedgehog', 'mole'],
+      ['donkey', 'pigeon', 'bee'],
+      ['tortoise', 'parrot'],
+      ['ladybird', 'hamster'],
     ],
     [
       ['table', 'chair', 'bed'],
@@ -339,6 +555,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['mirror', 'pillow'],
       ['carpet', 'clock', 'stove'],
       ['curtain', 'blanket', 'sofa'],
+      ['roof', 'stairs', 'key'],
+      ['shelf', 'cupboard'],
+      ['armchair', 'vase'],
+      ['fireplace', 'rug'],
+      ['wardrobe', 'kitchen'],
     ],
     [
       ['pine', 'moss', 'deer'],
@@ -346,6 +567,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['mushroom', 'berry'],
       ['acorn', 'badger', 'nest'],
       ['woodpecker', 'spring'],
+      ['oak', 'birch', 'path'],
+      ['cuckoo', 'branch'],
+      ['boar', 'maple', 'cone'],
+      ['hazelnut', 'spruce'],
+      ['blackberry', 'hunter'],
     ],
     [
       ['sun', 'rain', 'wind'],
@@ -353,6 +579,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['storm', 'cloud', 'fog'],
       ['summer', 'autumn'],
       ['rainbow', 'thunder'],
+      ['hail', 'dew', 'sky'],
+      ['breeze', 'shower'],
+      ['lightning', 'mist'],
+      ['puddle', 'sleet', 'heat'],
+      ['snowflake', 'icicle'],
     ],
     [
       ['mum', 'dad', 'baby'],
@@ -360,6 +591,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['wedding', 'ring', 'dance'],
       ['present', 'candle'],
       ['birthday', 'family'],
+      ['aunt', 'son', 'sister'],
+      ['brother', 'cousin'],
+      ['daughter', 'gift'],
+      ['easter', 'carol', 'toast'],
+      ['christmas', 'grandpa'],
     ],
     [
       ['train', 'ship', 'bus'],
@@ -367,6 +603,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['station', 'luggage'],
       ['sea', 'beach', 'island'],
       ['holiday', 'mountain'],
+      ['road', 'car', 'tent'],
+      ['ferry', 'hotel', 'coast'],
+      ['suitcase', 'plane'],
+      ['compass', 'harbour'],
+      ['postcard', 'bicycle'],
     ],
     [
       ['mint', 'sage', 'tea'],
@@ -374,6 +615,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['lavender', 'dill'],
       ['camomile', 'basil'],
       ['rosemary', 'nettle'],
+      ['clove', 'balm', 'root'],
+      ['chive', 'oregano'],
+      ['fennel', 'ginger'],
+      ['cinnamon', 'chervil'],
+      ['marjoram', 'tarragon'],
     ],
     [
       ['pear', 'apple', 'plum'],
@@ -381,6 +627,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['cucumber', 'onion'],
       ['raspberry', 'peas'],
       ['tomato', 'cabbage'],
+      ['corn', 'grape', 'leek'],
+      ['orange', 'bean', 'fig'],
+      ['spinach', 'radish'],
+      ['pumpkin', 'apricot'],
+      ['cauliflower', 'melon'],
     ],
     [
       ['witch', 'king', 'elf'],
@@ -388,6 +639,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['princess', 'crown'],
       ['wizard', 'giant', 'sword'],
       ['mermaid', 'unicorn'],
+      ['fairy', 'troll', 'wand'],
+      ['prince', 'spell', 'wolf'],
+      ['goblin', 'knight'],
+      ['cinderella', 'throne'],
+      ['treasure', 'palace'],
     ],
     [
       ['song', 'drum', 'harp'],
@@ -395,6 +651,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['piano', 'waltz', 'flute'],
       ['guitar', 'choir', 'polka'],
       ['trumpet', 'accordion'],
+      ['note', 'bass', 'tune'],
+      ['cello', 'rhythm'],
+      ['organ', 'singer', 'opera'],
+      ['orchestra', 'ballet'],
+      ['tambourine', 'bugle'],
     ],
     [
       ['baker', 'nail', 'saw'],
@@ -402,6 +663,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['cobbler', 'anvil'],
       ['tailor', 'potter', 'mason'],
       ['carpenter', 'ladder'],
+      ['axe', 'brush', 'clay'],
+      ['weaver', 'chisel'],
+      ['painter', 'pliers'],
+      ['blacksmith', 'file'],
+      ['workshop', 'plumber'],
     ],
     [
       ['needle', 'hat'],
@@ -409,6 +675,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['scissors', 'wool'],
       ['apron', 'jacket', 'scarf'],
       ['sweater', 'thimble'],
+      ['coat', 'dress', 'pin'],
+      ['shirt', 'glove', 'sock'],
+      ['trousers', 'zip'],
+      ['cardigan', 'lining'],
+      ['embroidery', 'collar'],
     ],
     [
       ['hay', 'horse', 'barn'],
@@ -416,6 +687,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['piglet', 'wheat', 'duck'],
       ['farmer', 'stable', 'field'],
       ['scarecrow', 'rooster'],
+      ['pig', 'calf', 'straw'],
+      ['sheep', 'plough', 'oats'],
+      ['orchard', 'turkey'],
+      ['harvest', 'pony', 'mill'],
+      ['farmhouse', 'barley'],
     ],
     [
       ['letter', 'quill'],
@@ -423,6 +699,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['carriage', 'ink'],
       ['typewriter', 'lace'],
       ['photograph', 'diary'],
+      ['coin', 'wax', 'bonnet'],
+      ['cradle', 'parchment'],
+      ['gramophone', 'shawl'],
+      ['stagecoach', 'cloak'],
+      ['inkwell', 'corset'],
     ],
     [
       ['fish', 'pond', 'net'],
@@ -430,6 +711,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['frog', 'river', 'reed'],
       ['willow', 'otter', 'wave'],
       ['dragonfly', 'trout'],
+      ['heron', 'shore', 'eel'],
+      ['canoe', 'ripple', 'crab'],
+      ['waterfall', 'pier'],
+      ['kingfisher', 'oar'],
+      ['lighthouse', 'anchor'],
     ],
     [
       ['school', 'book'],
@@ -437,6 +723,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['teacher', 'desk'],
       ['ruler', 'lesson', 'bell'],
       ['alphabet', 'crayon'],
+      ['class', 'globe', 'pen'],
+      ['sum', 'eraser', 'reading'],
+      ['homework', 'paper'],
+      ['notebook', 'pupil'],
+      ['blackboard', 'spelling'],
     ],
     [
       ['ball', 'doll', 'kite'],
@@ -444,6 +735,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['swing', 'marbles'],
       ['teddy', 'puppet', 'dice'],
       ['carousel', 'balloon'],
+      ['cards', 'robot', 'top'],
+      ['slide', 'blocks', 'game'],
+      ['skittles', 'rattle'],
+      ['draughts', 'domino'],
+      ['hopscotch', 'jigsaw'],
     ],
     [
       ['house', 'street', 'park'],
@@ -451,6 +747,11 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['church', 'fountain'],
       ['bakery', 'shop', 'tram'],
       ['library', 'museum', 'post'],
+      ['bank', 'square', 'cinema'],
+      ['theatre', 'statue'],
+      ['hospital', 'cafe'],
+      ['pavement', 'traffic'],
+      ['cathedral', 'taxi'],
     ],
   ],
 }

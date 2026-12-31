@@ -22,8 +22,7 @@
       id,
       label: labels[id],
       chosen: progressStore.dictionary === id,
-      blooms: bloomedLevels(progressStore.progressIn(id), progressStore.boards.levels.length)
-        .length,
+      blooms: bloomedLevels(progressStore.progressIn(id), progressStore.levels).length,
     })),
   )
 

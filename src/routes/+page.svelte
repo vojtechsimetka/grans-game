@@ -14,13 +14,13 @@
   import FlowerWindow from '#lib/components/flower-window.svelte'
   import Stars from '#lib/components/stars.svelte'
   import WordSwitch from '#lib/components/word-switch.svelte'
-  import { LEVELS_PER_AREA, currentLevel, getLevel, placeOf } from '#lib/progress.ts'
+  import { currentLevel, getLevel, levelsOf, placeOf } from '#lib/progress.ts'
   import { randomSeed } from '#lib/random.ts'
   import { progressStore } from '#lib/stores/progress.svelte.ts'
   import { isTutorialOver } from '#lib/tutorial.ts'
   import { tintOf } from '#lib/utils.ts'
 
-  const level = $derived(currentLevel(progressStore.progress, progressStore.boards.levels.length))
+  const level = $derived(currentLevel(progressStore.progress, progressStore.levels))
   const place = $derived(placeOf(level))
   const { stars, found } = $derived(getLevel(progressStore.progress, level))
   // Players who have found a word already know how
@@ -55,7 +55,12 @@
             <AreaName area={place.area} />
           </h2>
           <p class="mt-1.5 wide:text-2xl">
-            {$_('home.position', { values: { position: place.position, count: LEVELS_PER_AREA } })}
+            {$_('home.position', {
+              values: {
+                position: place.position,
+                count: levelsOf(progressStore.levels, place.area).length,
+              },
+            })}
           </p>
         </div>
         <Stars count={stars} class="wide:size-9" />

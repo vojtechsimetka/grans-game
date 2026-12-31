@@ -3,9 +3,10 @@ import { z } from 'zod'
 import { MAX_STARS } from '#lib/engine/scoring.ts'
 
 export const DAILY_HINTS = 5
-export const LEVELS_PER_AREA = 5
 const LEVEL_HINTS = 2
 const STAR_HINTS = 1
+/** Every area has a hundred numbers of its own, so it can grow without moving the others */
+const AREA_NUMBERS = 100
 
 const levelSchema = z.object({
   stars: z.number().int().min(0).max(MAX_STARS),
@@ -14,7 +15,7 @@ const levelSchema = z.object({
   revealed: z.record(z.string(), z.number().int()),
 })
 
-export const progressSchema = z.object({
+const savedProgressSchema = z.object({
   hints: z.number().int().min(0),
   /** The day hints were last topped up, as YYYY-MM-DD */
   hintDay: z.string(),
@@ -25,8 +26,26 @@ export const progressSchema = z.object({
   lastLevel: z.number().int().optional(),
 })
 
+/** Reads saves with the old numbers too */
+export const progressSchema = savedProgressSchema.transform(renumber)
+
 export type LevelProgress = z.infer<typeof levelSchema>
-export type Progress = z.infer<typeof progressSchema>
+export type Progress = z.infer<typeof savedProgressSchema>
+
+/** Levels used to be numbered 1-100 through all areas, five in each; no level has such a number now */
+function renumber(progress: Progress): Progress {
+  const OLD_COUNT = 100
+  const OLD_PER_AREA = 5
+  const move = (level: number) =>
+    level > OLD_COUNT
+      ? level
+      : levelAt(Math.floor((level - 1) / OLD_PER_AREA), ((level - 1) % OLD_PER_AREA) + 1)
+  const levels = Object.fromEntries(
+    Object.entries(progress.levels).map(([level, saved]) => [move(Number(level)), saved]),
+  )
+  const { lastLevel } = progress
+  return { ...progress, levels, ...(lastLevel !== undefined && { lastLevel: move(lastLevel) }) }
+}
 
 export function emptyProgress(): Progress {
   return { hints: DAILY_HINTS, hintDay: '', levels: {}, wordCount: 0, longestWord: '' }
@@ -82,15 +101,24 @@ export function recordHint(progress: Progress, level: number | undefined, word: 
   return { ...next, levels: { ...progress.levels, [level]: { ...current, revealed } } }
 }
 
-/** Levels are saved and addressed by one number, from 1, that runs through all areas */
+/** Levels are saved and addressed by one number: 101, 102, ... in the first area, then 201, ... */
 function levelAt(area: number, position: number): number {
-  return area * LEVELS_PER_AREA + position
+  return (area + 1) * AREA_NUMBERS + position
 }
 
 /** The area, from 0, and the number that players see: the position in it, from 1 */
 export function placeOf(level: number): { area: number; position: number } {
-  const index = level - 1
-  return { area: Math.floor(index / LEVELS_PER_AREA), position: (index % LEVELS_PER_AREA) + 1 }
+  return { area: Math.floor(level / AREA_NUMBERS) - 1, position: level % AREA_NUMBERS }
+}
+
+/** The numbers of all levels, in the order they are played, for a list of areas with their levels */
+export function numberLevels(areas: readonly (readonly unknown[])[]): number[] {
+  return areas.flatMap((levels, area) => levels.map((_, i) => levelAt(area, i + 1)))
+}
+
+/** The levels of an area, in order */
+export function levelsOf(levels: number[], area: number): number[] {
+  return levels.filter((level) => placeOf(level).area === area)
 }
 
 /** The first level of every area is open; one star on a level opens the next one of the area */
@@ -102,34 +130,25 @@ export function isUnlocked(progress: Progress, level: number): boolean {
  * The level "Play" opens: the first one without a star from the last played on, starting over at
  * the end, or `undefined` when all are done
  */
-export function nextLevel(progress: Progress, levelCount: number): number | undefined {
-  const first = progress.lastLevel ?? 1
-  for (let i = 0; i < levelCount; i++) {
-    const level = ((first - 1 + i) % levelCount) + 1
-    if (getLevel(progress, level).stars === 0) return level
-  }
+export function nextLevel(progress: Progress, levels: number[]): number | undefined {
+  const first = Math.max(0, levels.indexOf(progress.lastLevel ?? levels[0]))
+  return [...levels.slice(first), ...levels.slice(0, first)].find(
+    (level) => getLevel(progress, level).stars === 0,
+  )
 }
 
 /**
  * The level on the title page: the one last played until it is in full bloom, then the next one
  * without a star. With a star on every level it is the first that can still bloom.
  */
-export function currentLevel(progress: Progress, levelCount: number): number {
+export function currentLevel(progress: Progress, levels: number[]): number {
   const last = progress.lastLevel
   const canBloom = (level: number) => getLevel(progress, level).stars < MAX_STARS
-  if (last !== undefined && last <= levelCount && canBloom(last)) return last
-  const levels = Array.from({ length: levelCount }, (_, i) => i + 1)
-  return nextLevel(progress, levelCount) ?? levels.find(canBloom) ?? 1
+  if (last !== undefined && levels.includes(last) && canBloom(last)) return last
+  return nextLevel(progress, levels) ?? levels.find(canBloom) ?? levels[0]
 }
 
 /** Levels in full bloom, which have told their message */
-export function bloomedLevels(progress: Progress, levelCount: number): number[] {
-  return Array.from({ length: levelCount }, (_, i) => i + 1).filter(
-    (level) => getLevel(progress, level).stars === MAX_STARS,
-  )
-}
-
-/** The levels of an area, in order */
-export function levelsOf(area: number): number[] {
-  return Array.from({ length: LEVELS_PER_AREA }, (_, i) => levelAt(area, i + 1))
+export function bloomedLevels(progress: Progress, levels: number[]): number[] {
+  return levels.filter((level) => getLevel(progress, level).stars === MAX_STARS)
 }

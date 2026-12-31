@@ -18,10 +18,9 @@
   const BLOOM_GOAL = 10
 
   const progress = $derived(progressStore.progress)
-  const levelCount = $derived(progressStore.boards.levels.length)
   const levels = $derived(Object.values(progress.levels))
   const stars = $derived(levels.reduce((sum, level) => sum + level.stars, 0))
-  const bloomed = $derived(bloomedLevels(progress, levelCount))
+  const bloomed = $derived(bloomedLevels(progress, progressStore.levels))
   const blooms = $derived(bloomed.length)
   const medals = $derived([
     ...WORD_GOALS.map((goal) => ({
@@ -39,7 +38,7 @@
       count: blooms,
       goal: BLOOM_GOAL,
     },
-    { label: $_('awards.all-blooms'), count: blooms, goal: levelCount },
+    { label: $_('awards.all-blooms'), count: blooms, goal: progressStore.levels.length },
   ])
 </script>
 

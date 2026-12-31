@@ -19,6 +19,7 @@ export interface Board {
 }
 
 export interface Boards {
-  levels: Board[]
+  /** The levels of every area */
+  levels: Board[][]
   free: Board[]
 }
