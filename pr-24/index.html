@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="/pr-24/favicon.png" />
+    <title>Slovolam</title>
+    <meta name="description" content="Hledejte slova a nechte rozkvést květiny." />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Slovolam" />
+    <link rel="apple-touch-icon" href="/pr-24/images/icons/192.png" />
+    <link rel="manifest" href="/pr-24/manifest.json" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link href="/pr-24/_app/immutable/entry/start.CzcTLoRM.js" rel="modulepreload">
+		<link href="/pr-24/_app/immutable/entry/payload.DSmR2FwN.js" rel="modulepreload">
+		<link href="/pr-24/_app/immutable/chunks/Tajvzt7p.js" rel="modulepreload">
+		<link href="/pr-24/_app/immutable/chunks/C1xUkBVF.js" rel="modulepreload">
+		<link href="/pr-24/_app/immutable/chunks/BN-RQyuG.js" rel="modulepreload">
+		<link href="/pr-24/_app/immutable/chunks/Bbkvzshl.js" rel="modulepreload">
+		<link href="/pr-24/_app/immutable/chunks/DmtZCUC2.js" rel="modulepreload">
+		<link href="/pr-24/_app/immutable/chunks/ChC-0Oon.js" rel="modulepreload">
+		<link href="/pr-24/_app/immutable/entry/app.DrtylaWC.js" rel="modulepreload">
+		<link href="/pr-24/_app/immutable/nodes/0.Q5CYgG0Q.js" rel="modulepreload">
+		<link href="/pr-24/_app/immutable/chunks/BLXQ4ufn.js" rel="modulepreload">
+		<link href="/pr-24/_app/immutable/chunks/BVbv-a06.js" rel="modulepreload">
+		<link href="/pr-24/_app/immutable/chunks/BMlqo42s.js" rel="modulepreload">
+		<link href="/pr-24/_app/immutable/chunks/DvUvvLNZ.js" rel="modulepreload">
+		<link href="/pr-24/_app/immutable/chunks/BdFSMtVR.js" rel="modulepreload">
+		
+		<link href="/pr-24/_app/immutable/assets/0.r6W57ejN.css" rel="stylesheet">
+  </head>
+  <body>
+    <div style="display: contents">
+			<script>
+				{
+					__sveltekit_xxoc4b = {
+						base: new URL('.', location).pathname.slice(0, -1),
+						version: "1798729820539",
+						assets: "/pr-24"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					import("/pr-24/_app/immutable/entry/start.CzcTLoRM.js").then(async (kit) => {
+						kit.init(__sveltekit_xxoc4b);
+						const app = await import("/pr-24/_app/immutable/entry/app.DrtylaWC.js");
+						kit.start(app, element);
+					});
+
+					if ('serviceWorker' in navigator) {
+						const script_url = '/pr-24/service-worker.js';
+						const policy = globalThis?.window?.trustedTypes?.createPolicy(
+							'sveltekit-trusted-url',
+							{ createScriptURL(url) { return url; } }
+						);
+						const sanitised = policy?.createScriptURL(script_url) ?? script_url;
+						addEventListener('load', function () {
+							navigator.serviceWorker.register(sanitised, { type: 'module' });
+						});
+					}
+				}
+			</script>
+		</div>
+  </body>
+</html>
