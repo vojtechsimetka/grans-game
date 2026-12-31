@@ -14,7 +14,7 @@
   import { progressStore } from '#lib/stores/progress.svelte.ts'
   import { soundStore } from '#lib/stores/sound.svelte.ts'
   import { type Tutorial, endTutorial } from '#lib/tutorial.ts'
-  import { displayWord } from '#lib/utils.ts'
+  import { displayWord, tintOf } from '#lib/utils.ts'
 
   import Flower from './flower.svelte'
   import GameBoard from './game-board.svelte'
@@ -73,33 +73,11 @@
 
 {#snippet title()}{$_('tutorial.title')}{/snippet}
 
-<div class="mx-auto flex h-dvh max-w-xl flex-col gap-2 p-3">
-  <PageHeader back={props.back} {title}>
-    {#if step === 'hint' || step === 'hidden'}
-      <Button
-        variant={step === 'hint' ? 'default' : 'secondary'}
-        class={step === 'hint' ? 'motion-safe:animate-pulse' : ''}
-        onclick={hint}
-        disabled={revealed === hidden.word.length}
-      >
-        <Lightbulb />
-        {$_('game.hint')}
-      </Button>
-    {/if}
-  </PageHeader>
-
-  {#if step === 'stars'}
-    <main class="flex flex-1 flex-col items-center justify-center gap-3 text-center">
-      <Flower stars={MAX_STARS} level={1} class="grow size-28" />
-      <Stars count={MAX_STARS} class="size-10" />
-      <h2 class="text-2xl font-bold">{$_('tutorial.done')}</h2>
-      <p class="text-lg">{$_('tutorial.stars')}</p>
-      <p class="text-lg">{$_('tutorial.time')}</p>
-      <Button class="w-full" href={start}>{$_('tutorial.start')}<ArrowRight /></Button>
-    </main>
-  {:else}
+<div class={['mx-auto flex h-dvh max-w-xl flex-col text-lg', tintOf(0)]}>
+  <div class="bg-tint px-4 pt-2 pb-3">
+    <PageHeader back={props.back} {title} />
     <p
-      class="bg-card flex min-h-34 items-center justify-center rounded-lg p-3 text-center text-lg"
+      class="min-h-32 text-xl leading-snug short:min-h-26 short:text-lg"
       aria-live="polite"
       data-testid="instruction"
     >
@@ -109,43 +87,69 @@
         {$_('tutorial.second', { values: { word: displayWord(second.word) } })}
       {:else if step === 'hint'}
         {$_('tutorial.hint')}
-      {:else}
+      {:else if step === 'hidden'}
         {$_('tutorial.hidden')}
+      {:else}
+        {$_('tutorial.stars')}
       {/if}
     </p>
+  </div>
+  <div class="saw-bottom" aria-hidden="true"></div>
 
-    <div class="min-h-7">
-      {#if step === 'hint' || step === 'hidden'}
-        <HiddenWords
-          words={[hidden.word]}
-          found={game.foundWords}
-          revealed={{ [hidden.word]: revealed }}
-        />
-      {/if}
-    </div>
-
-    <p
-      class="flex h-10 shrink-0 items-center justify-center text-center text-lg font-bold"
-      aria-live="polite"
-      data-testid="message"
+  {#if step === 'stars'}
+    <main
+      class="flex min-h-0 flex-1 flex-col items-center justify-between gap-3 p-4 pt-6 text-center"
     >
-      {#if game.result?.kind === 'apart'}
-        {$_('game.apart')}
-      {:else if game.word}
-        <span class="text-3xl tracking-wider">{displayWord(game.word)}</span>
-      {:else if game.result && game.result.kind !== 'new'}
-        {$_('tutorial.try-again')}
-      {/if}
-    </p>
-
-    <div class="min-h-0 flex-1">
-      <GameBoard {game} {guide} onrelease={onword} />
-    </div>
-
-    <WordActions {game} {onword}>
-      <Button variant="ghost" class="flex-1" href={start} onclick={endTutorial}>
-        {$_('tutorial.skip')}
+      <Flower stars={MAX_STARS} level={1} class="blossom min-h-0 flex-1" />
+      <Stars count={MAX_STARS} class="size-9" />
+      <h2 class="font-display text-[2.6rem] leading-none font-extrabold">{$_('tutorial.done')}</h2>
+      <p>{$_('tutorial.time')}</p>
+      <Button class="min-h-17 w-full text-2xl" href={start}>
+        {$_('tutorial.start')}<ArrowRight class="size-7" />
       </Button>
-    </WordActions>
+    </main>
+  {:else}
+    <main class="flex min-h-0 flex-1 flex-col gap-2 px-4 pb-4">
+      <div class="flex min-h-12 items-end justify-center">
+        {#if step === 'hint' || step === 'hidden'}
+          <HiddenWords
+            words={[hidden.word]}
+            found={game.foundWords}
+            revealed={{ [hidden.word]: revealed }}
+            bare
+          />
+        {/if}
+      </div>
+
+      <p
+        class="flex h-12 shrink-0 items-center justify-center text-center text-xl font-bold"
+        aria-live="polite"
+        data-testid="message"
+      >
+        {#if game.result?.kind === 'apart'}
+          {$_('game.apart')}
+        {:else if game.word}
+          <span class="text-4xl tracking-wider">{displayWord(game.word)}</span>
+        {:else if game.result && game.result.kind !== 'new'}
+          {$_('tutorial.try-again')}
+        {/if}
+      </p>
+
+      <div class="min-h-0 flex-1">
+        <GameBoard {game} {guide} onrelease={onword} />
+      </div>
+
+      <WordActions {game} {onword}>
+        {#if step === 'hint' || step === 'hidden'}
+          <Button class="flex-1" onclick={hint} disabled={revealed === hidden.word.length}>
+            <Lightbulb />
+            {$_('game.hint')}
+          </Button>
+        {/if}
+        <Button variant="link" class="flex-1 px-1" href={start} onclick={endTutorial}>
+          {$_('tutorial.skip')}
+        </Button>
+      </WordActions>
+    </main>
   {/if}
 </div>

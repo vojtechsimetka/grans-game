@@ -2,11 +2,13 @@ import { describe, expect, it } from 'vitest'
 
 import {
   DAILY_HINTS,
+  bloomedLevels,
+  currentLevel,
   emptyProgress,
   getLevel,
   hintReward,
-  isAreaDone,
   isUnlocked,
+  levelsOf,
   nextLevel,
   placeOf,
   recordHint,
@@ -65,13 +67,26 @@ describe('levels', () => {
     expect(progress).toMatchObject({ wordCount: 2, longestWord: 'kočka' })
   })
 
-  it('finishes an area with a star on each of its five levels', () => {
-    let progress = emptyProgress()
-    for (const level of [6, 7, 8, 9]) progress = recordWord(progress, level, 'pes', 1)
-    expect(isAreaDone(progress, 1)).toBe(false)
-    progress = recordWord(progress, 10, 'pes', 1)
-    expect(isAreaDone(progress, 1)).toBe(true)
-    expect(isAreaDone(progress, 0)).toBe(false)
+  it('stays on the flower last played until it is in full bloom', () => {
+    const start = emptyProgress()
+    expect(currentLevel(start, 10)).toBe(1)
+    let progress = recordWord(start, 6, 'pes', 2)
+    expect(currentLevel(progress, 10)).toBe(6)
+    progress = recordWord(progress, 6, 'kos', 3)
+    expect(currentLevel(progress, 10)).toBe(7)
+    expect(bloomedLevels(progress, 10)).toEqual([6])
+  })
+
+  it('has a level to play even with a star on every one', () => {
+    let progress = recordWord(emptyProgress(), 1, 'pes', 3)
+    progress = recordWord(progress, 2, 'pes', 1)
+    progress = recordWord(progress, 3, 'pes', 3)
+    expect(currentLevel(progress, 3)).toBe(2)
+    expect(currentLevel(recordWord(progress, 2, 'kos', 3), 3)).toBe(1)
+  })
+
+  it('lists the levels of an area', () => {
+    expect(levelsOf(1)).toEqual([6, 7, 8, 9, 10])
   })
 })
 

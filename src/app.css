@@ -1,77 +1,140 @@
 @import 'tailwindcss';
 
 @custom-variant dark (&:is(.dark *));
+/* A tablet or a computer: the screens split into two columns */
+@custom-variant wide (@media (min-width: 900px) and (min-height: 600px) and (orientation: landscape));
+/* A small phone, where the board needs the room more than the flower */
+@custom-variant short (@media (max-height: 780px) and (max-width: 899px));
 
 @theme inline {
-  --font-sans: ui-sans-serif, system-ui, sans-serif;
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: 'Atkinson Hyperlegible Next Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-star: var(--star);
+  --color-soil: #7a5230;
+  --color-ink: #14321f;
+  --color-tint: var(--tint);
+  --color-tint-pale: var(--tint-pale);
+  --color-cell: var(--cell);
   --color-cell-checked: var(--cell-checked);
-  --color-cell-correct: var(--cell-correct);
-  --color-cell-wrong: var(--cell-wrong);
-  --color-cell-found: var(--cell-found);
-  --color-cell-foreground: var(--cell-foreground);
+  --color-cell-checked-foreground: var(--cell-checked-foreground);
+  --color-cell-muted: var(--cell-muted);
+  --color-cell-correct: #2f7d46;
+  --color-cell-wrong: #a8321f;
+  --color-cell-found: #56677a;
 }
 
 :root {
-  --radius: 0.75rem;
-  --background: oklch(0.955 0.022 125);
-  --foreground: oklch(0.25 0.03 150);
-  --card: oklch(0.995 0.005 110);
-  --card-foreground: oklch(0.25 0.03 150);
-  --primary: oklch(0.45 0.11 150);
-  --primary-foreground: oklch(0.99 0.005 110);
-  --secondary: oklch(0.9 0.04 135);
-  --secondary-foreground: oklch(0.28 0.05 150);
-  --muted: oklch(0.91 0.025 130);
-  --muted-foreground: oklch(0.43 0.03 150);
-  --border: oklch(0.83 0.03 135);
-  --input: oklch(0.83 0.03 135);
-  --ring: oklch(0.55 0.12 150);
-  --star: oklch(0.76 0.16 78);
-  --cell-checked: oklch(0.84 0.09 250);
-  --cell-correct: oklch(0.86 0.13 148);
-  --cell-wrong: oklch(0.83 0.09 25);
-  --cell-found: oklch(0.92 0.12 100);
-  --cell-foreground: oklch(0.22 0.03 150);
+  --background: #f3f6f1;
+  --foreground: #14321f;
+  --card: #ffffff;
+  --primary: #14321f;
+  --primary-foreground: #ffffff;
+  --secondary: #dde6da;
+  --muted-foreground: #46604f;
+  --ring: #1f6fd1;
+  --cell-checked: #14321f;
+  --cell-checked-foreground: #ffffff;
+  --cell-muted: #dde4d8;
 }
 
 .dark {
-  --background: oklch(0.23 0.02 155);
-  --foreground: oklch(0.95 0.01 130);
-  --card: oklch(0.33 0.025 155);
-  --card-foreground: oklch(0.97 0.01 130);
-  --primary: oklch(0.8 0.13 148);
-  --primary-foreground: oklch(0.22 0.04 150);
-  --secondary: oklch(0.36 0.04 152);
-  --secondary-foreground: oklch(0.95 0.01 130);
-  --muted: oklch(0.32 0.025 155);
-  --muted-foreground: oklch(0.8 0.02 135);
-  --border: oklch(0.43 0.03 152);
-  --input: oklch(0.43 0.03 152);
+  --background: #0f2217;
+  --foreground: #f1f5ec;
+  --card: #1c3626;
+  --primary: #ffc93c;
+  --primary-foreground: #14321f;
+  --secondary: #24442f;
+  --muted-foreground: #b9cabd;
+  --ring: #8cc3ee;
+  --cell-checked: #ffffff;
+  --cell-checked-foreground: #14321f;
+  --cell-muted: #7d9384;
+}
+
+/*
+ * The colour of an area: its seed packet, the window its flower grows in and its board.
+ * In the dark the packets dim, while the windows and the boards stay lit.
+ */
+.tint-0 {
+  --tint: #ffc93c;
+  --tint-pale: #fff6d9;
+  --cell: #ffc93c;
+}
+.tint-1 {
+  --tint: #f7a35c;
+  --tint-pale: #ffebda;
+  --cell: #f7a35c;
+}
+.tint-2 {
+  --tint: #f6a5be;
+  --tint-pale: #ffe9f0;
+  --cell: #f6a5be;
+}
+.tint-3 {
+  --tint: #8cc3ee;
+  --tint-pale: #e3f1fc;
+  --cell: #8cc3ee;
+}
+.tint-4 {
+  --tint: #7cc48a;
+  --tint-pale: #ddf2e1;
+  --cell: #7cc48a;
+}
+.tint-5 {
+  --tint: #bba8ee;
+  --tint-pale: #efeafd;
+  --cell: #bba8ee;
+}
+.dark .tint-0 {
+  --tint: #4a3b0c;
+}
+.dark .tint-1 {
+  --tint: #5a3310;
+}
+.dark .tint-2 {
+  --tint: #5a2438;
+}
+.dark .tint-3 {
+  --tint: #1c4060;
+}
+.dark .tint-4 {
+  --tint: #1f4d2d;
+}
+.dark .tint-5 {
+  --tint: #40336b;
+}
+
+/* The torn edge of a seed packet */
+.saw-top {
+  flex: none;
+  height: 7px;
+  background:
+    linear-gradient(45deg, var(--tint) 50%, transparent 50%) 0 0 / 14px 14px repeat-x,
+    linear-gradient(-45deg, var(--tint) 50%, transparent 50%) 0 0 / 14px 14px repeat-x;
+}
+.saw-bottom {
+  flex: none;
+  height: 7px;
+  background:
+    linear-gradient(135deg, var(--tint) 50%, transparent 50%) 0 100% / 14px 14px repeat-x,
+    linear-gradient(225deg, var(--tint) 50%, transparent 50%) 0 100% / 14px 14px repeat-x;
+}
+.saw-right {
+  flex: none;
+  width: 7px;
+  background:
+    linear-gradient(45deg, var(--tint) 50%, transparent 50%) -7px 0 / 14px 14px repeat-y,
+    linear-gradient(135deg, var(--tint) 50%, transparent 50%) -7px 0 / 14px 14px repeat-y;
 }
 
 @layer base {
-  * {
-    @apply border-border;
-  }
-
   /* Everything is sized in rem, so this makes the whole game larger */
   html {
     font-size: 112.5%;
@@ -84,7 +147,7 @@
 }
 
 /* The flower a finished level grows */
-@keyframes grow {
+@keyframes blossom {
   from {
     transform: scale(0.2);
   }
@@ -93,13 +156,13 @@
   }
 }
 
-.grow {
+.blossom {
   transform-origin: 50% 100%;
-  animation: grow 0.9s ease-out;
+  animation: blossom 0.9s ease-out;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .grow {
+  .blossom {
     animation: none;
   }
 }

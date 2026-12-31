@@ -1,16 +1,18 @@
 {
   "common": {
     "title": "Slovolam",
-    "back": "Zpět"
+    "back": "Zpět",
+    "stars": "Hvězdy: {count} ze {total}"
   },
   "home": {
     "play": "Hrát",
     "topics": "Témata",
     "free-play": "Volná hra",
-    "awards": "Úspěchy",
+    "awards": "Herbář",
     "help": "Jak se hraje",
     "settings": "Nastavení",
-    "subtitle": "Spojuj písmena, hledej slova"
+    "continue": "Hrát dál",
+    "position": "{position}. květina z {count}"
   },
   "area": {
     "garden": "Zahrada",
@@ -35,10 +37,9 @@
     "town": "Ve městě"
   },
   "game": {
-    "hint": "Rada",
+    "hint": "Nápověda",
     "hidden-words": "Tajná slova",
     "found-words": "Nalezená slova",
-    "start": "Spojte sousední písmena tahem nebo ťukáním",
     "apart": "Písmena se musí dotýkat",
     "hidden-found": "Tajné slovo! +{points}",
     "new-word": "{word} +{points}",
@@ -51,14 +52,15 @@
     "keep-playing": "Hrát dál tady",
     "all-stars": "Nádhera, tři hvězdy!",
     "free-done": "Krásně se vám daří.",
-    "earned-hints": "{count, plural, one {Získáváte # radu.} few {Získáváte # rady.} other {Získáváte # rad.}}",
-    "new-star": "Nová hvězda!"
+    "earned-hints": "{count, plural, one {Získáváte # nápovědu.} few {Získáváte # nápovědy.} other {Získáváte # nápověd.}}",
+    "new-star": "Nová hvězda!",
+    "saved": "Vzkaz najdete v herbáři",
+    "word-count": "Slova"
   },
   "awards": {
     "words-found": "Nalezená slova",
     "stars": "Hvězdy",
     "longest-word": "Nejdelší slovo",
-    "bouquets": "Kytice",
     "medals": "Medaile",
     "earned": "Splněno",
     "words": "Najít {count} slov",
@@ -66,7 +68,9 @@
     "blooms": "Mít {count} květin se třemi hvězdami",
     "all-blooms": "Všechny květiny v plném květu",
     "messages": "Vzkazy květin",
-    "no-messages": "Květina se třemi hvězdami vám prozradí svůj vzkaz. Najdete ho pak tady."
+    "no-messages": "Květina se třemi hvězdami vám prozradí svůj vzkaz. Najdete ho pak tady.",
+    "progress": "{count} z {goal}",
+    "message-count": "Vzkazy"
   },
   "help": {
     "goal": "Hledejte slova v sousedících písmenech. Každé písmeno na desce lze ve slově použít jednou.",
@@ -74,15 +78,15 @@
     "drag": "Nebo přejeďte prstem přes celé slovo a pusťte.",
     "hidden": "Prázdná políčka nahoře jsou tajná slova. Mají dvojnásobek bodů, ale samy na tři hvězdy často nestačí. Hledejte i všechna ostatní slova.",
     "stars": "Za body získáváte hvězdy. Už s první hvězdou vyroste květina a otevře se další číslo v tématu. Jednička je otevřená v každém tématu, začněte, kde chcete. Se třemi hvězdami vám květina prozradí svůj vzkaz.",
-    "hints": "Když si nevíte rady, stiskněte Rada. Odkryje jedno písmeno tajného slova. Každý den máte aspoň pět rad.",
-    "time": "Není kam spěchat. Hra nemá časomíru a rozehraná květina na vás počká."
+    "hints": "Když nevíte, jak dál, stiskněte Nápověda. Odkryje jedno písmeno tajného slova. Každý den máte aspoň pět nápověd.",
+    "time": "Není kam spěchat. Hra nemá časomíru a rozehraná květina na vás počká.",
+    "goal-title": "Hledejte slova",
+    "tap-title": "Ťukáním",
+    "drag-title": "Nebo tahem",
+    "stars-title": "Hvězdy a květiny",
+    "time-title": "Bez spěchu"
   },
   "settings": {
-    "dictionary": "Hledaná slova",
-    "dictionary-hint": "Každý jazyk má svůj vlastní postup.",
-    "czech": "česká",
-    "german": "německá",
-    "english": "anglická",
     "language": "Jazyk hry",
     "theme": "Vzhled",
     "light": "světlý",
@@ -99,8 +103,8 @@
     "try": "Vyzkoušet si to",
     "first": "Najděte slovo {word}. Přejeďte přes označená písmena prstem, nebo na ně postupně ťukněte a stiskněte Hotovo.",
     "second": "Výborně! Slovo {word} zkuste druhým způsobem: tahem, nebo ťukáním.",
-    "hint": "Skvěle! Prázdná políčka jsou tajné slovo, za které je dvakrát víc bodů. Nevíte? Stiskněte Rada.",
-    "hidden": "Rada ukázala první písmeno. Najděte celé slovo, nebo si vezměte další radu.",
+    "hint": "Skvěle! Prázdná políčka jsou tajné slovo, za které je dvakrát víc bodů. Nevíte? Stiskněte Nápověda.",
+    "hidden": "Nápověda ukázala první písmeno. Najděte celé slovo, nebo si vezměte další nápovědu.",
     "try-again": "Zkuste to ještě jednou",
     "done": "Umíte to!",
     "stars": "Za nalezená slova získáváte body a za ně hvězdy. První hvězda otevře další level. Se třemi hvězdami květina rozkvete a prozradí vám svůj vzkaz.",
@@ -111,6 +115,18 @@
   "words": {
     "czech": "Česká slova",
     "german": "Německá slova",
-    "english": "Anglická slova"
+    "english": "Anglická slova",
+    "title": "Jaká slova hledáme?",
+    "hint": "Každý jazyk má svůj vlastní postup.",
+    "change": "Změnit",
+    "close": "Zavřít",
+    "blooms": "{count, plural, =0 {Zatím nic nerozkvetlo} one {# rozkvetlá květina} few {# rozkvetlé květiny} other {# rozkvetlých květin}}"
+  },
+  "topic": {
+    "flower": "{position}. květina",
+    "grown": "Vyrostlo {count} z {total} květin",
+    "locked": "Otevře se, až předchozí květina získá hvězdu",
+    "ready": "Můžete začít",
+    "growing": "Ještě roste"
   }
 }

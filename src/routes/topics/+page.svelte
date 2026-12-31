@@ -1,55 +1,64 @@
 <script lang="ts">
   import { _ } from 'svelte-i18n'
 
-  import Lock from '@lucide/svelte/icons/lock'
-
   import { resolve } from '$app/paths'
 
   import AreaName from '#lib/components/area-name.svelte'
-  import Button from '#lib/components/button.svelte'
-  import Flower from '#lib/components/flower.svelte'
+  import FlowerWindow from '#lib/components/flower-window.svelte'
   import PageHeader from '#lib/components/page-header.svelte'
-  import Stars from '#lib/components/stars.svelte'
-  import WordSwitch from '#lib/components/word-switch.svelte'
-  import { LEVELS_PER_AREA, getLevel, isUnlocked, levelAt, placeOf } from '#lib/progress.ts'
+  import { LEVELS_PER_AREA, getLevel, levelsOf } from '#lib/progress.ts'
   import { progressStore } from '#lib/stores/progress.svelte.ts'
+  import { tintOf } from '#lib/utils.ts'
 
-  const progress = $derived(progressStore.progress)
   const areas = $derived(
-    Array.from({ length: progressStore.boards.levels.length / LEVELS_PER_AREA }, (_, area) => ({
-      area,
-      levels: Array.from({ length: LEVELS_PER_AREA }, (_, i) => levelAt(area, i + 1)),
-    })),
+    Array.from({ length: progressStore.boards.levels.length / LEVELS_PER_AREA }, (_, area) => {
+      const levels = levelsOf(area).map((level) => ({
+        level,
+        stars: getLevel(progressStore.progress, level).stars,
+      }))
+      // The packet shows the best flower grown in it so far
+      const best = levels.reduce((a, b) => (b.stars > a.stars ? b : a))
+      return { area, best, grown: levels.filter(({ stars }) => stars > 0).length }
+    }),
   )
 </script>
 
 {#snippet title()}{$_('home.topics')}{/snippet}
 
-<main class="mx-auto flex max-w-xl flex-col gap-5 p-3 pb-10">
+<main class="mx-auto flex max-w-xl flex-col gap-4 p-3 pb-10 wide:max-w-6xl wide:gap-6 wide:p-8">
   <PageHeader back={resolve('/')} {title} />
-  <WordSwitch />
-  {#each areas as { area, levels } (area)}
-    <section>
-      <h2 class="mb-2 px-1 text-lg font-bold"><AreaName {area} /></h2>
-      <div class="grid grid-cols-3 gap-2 sm:grid-cols-5">
-        {#each levels as level (level)}
-          {const unlocked = $derived(isUnlocked(progress, level))}
-          {const { stars } = $derived(getLevel(progress, level))}
-          <Button
-            variant="outline"
-            class="bg-card h-auto flex-col gap-1 py-2 text-lg font-bold disabled:opacity-80"
-            href={unlocked ? resolve('/play/[level]', { level: String(level) }) : undefined}
-            disabled={!unlocked}
+  <ul class="grid grid-cols-2 gap-x-3.5 gap-y-4 wide:grid-cols-5 wide:gap-5">
+    {#each areas as { area, best, grown } (area)}
+      <li>
+        <a
+          href={resolve('/topics/[area]', { area: String(area + 1) })}
+          class={[
+            'focus-visible:outline-ring flex h-full flex-col rounded-b-2xl focus-visible:outline-4',
+            tintOf(area),
+          ]}
+        >
+          <div class="saw-top" aria-hidden="true"></div>
+          <div
+            class="bg-tint flex flex-1 flex-col items-center gap-2.5 rounded-b-2xl px-2 pt-2 pb-3"
           >
-            <Flower {stars} {level} locked={!unlocked} class="size-16" />
-            <span class="flex items-center gap-1">
-              {#if !unlocked}<Lock class="size-4" />{/if}
-              {placeOf(level).position}
-            </span>
-            <Stars count={stars} />
-          </Button>
-        {/each}
-      </div>
-    </section>
-  {/each}
+            <FlowerWindow stars={best.stars} level={best.level} class="h-28 w-26" />
+            <h2
+              class="font-display flex min-h-12 flex-1 items-center text-center text-xl leading-none font-extrabold"
+            >
+              <AreaName {area} />
+            </h2>
+            <div
+              role="img"
+              aria-label={$_('topic.grown', { values: { count: grown, total: LEVELS_PER_AREA } })}
+              class="flex gap-1.5"
+            >
+              {#each { length: LEVELS_PER_AREA }, i}
+                <span class={['size-3.5 rounded-full border-2', i < grown && 'bg-current']}></span>
+              {/each}
+            </div>
+          </div>
+        </a>
+      </li>
+    {/each}
+  </ul>
 </main>

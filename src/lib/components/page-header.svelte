@@ -9,16 +9,15 @@
   interface Props {
     back: string
     title: Snippet
-    /** Shown on the right */
-    children?: Snippet
   }
-  let { back, title, children }: Props = $props()
+  let { back, title }: Props = $props()
 </script>
 
-<header class="flex items-center gap-2">
-  <Button href={back} variant="ghost" class="px-3" aria-label={$_('common.back')}>
-    <ArrowLeft class="size-7" />
+<header class="flex items-center gap-1">
+  <Button href={back} variant="link" class="-ml-2 px-2" aria-label={$_('common.back')}>
+    <ArrowLeft class="size-8" />
   </Button>
-  <h1 class="min-w-0 flex-1 text-xl font-bold">{@render title()}</h1>
-  {@render children?.()}
+  <h1 class="font-display min-w-0 flex-1 text-[1.7rem] leading-tight font-extrabold">
+    {@render title()}
+  </h1>
 </header>

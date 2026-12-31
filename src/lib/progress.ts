@@ -83,7 +83,7 @@ export function recordHint(progress: Progress, level: number | undefined, word: 
 }
 
 /** Levels are saved and addressed by one number, from 1, that runs through all areas */
-export function levelAt(area: number, position: number): number {
+function levelAt(area: number, position: number): number {
   return area * LEVELS_PER_AREA + position
 }
 
@@ -110,9 +110,26 @@ export function nextLevel(progress: Progress, levelCount: number): number | unde
   }
 }
 
-export function isAreaDone(progress: Progress, area: number): boolean {
-  return Array.from(
-    { length: LEVELS_PER_AREA },
-    (_, i) => getLevel(progress, levelAt(area, i + 1)).stars,
-  ).every((stars) => stars > 0)
+/**
+ * The level on the title page: the one last played until it is in full bloom, then the next one
+ * without a star. With a star on every level it is the first that can still bloom.
+ */
+export function currentLevel(progress: Progress, levelCount: number): number {
+  const last = progress.lastLevel
+  const canBloom = (level: number) => getLevel(progress, level).stars < MAX_STARS
+  if (last !== undefined && last <= levelCount && canBloom(last)) return last
+  const levels = Array.from({ length: levelCount }, (_, i) => i + 1)
+  return nextLevel(progress, levelCount) ?? levels.find(canBloom) ?? 1
+}
+
+/** Levels in full bloom, which have told their message */
+export function bloomedLevels(progress: Progress, levelCount: number): number[] {
+  return Array.from({ length: levelCount }, (_, i) => i + 1).filter(
+    (level) => getLevel(progress, level).stars === MAX_STARS,
+  )
+}
+
+/** The levels of an area, in order */
+export function levelsOf(area: number): number[] {
+  return Array.from({ length: LEVELS_PER_AREA }, (_, i) => levelAt(area, i + 1))
 }

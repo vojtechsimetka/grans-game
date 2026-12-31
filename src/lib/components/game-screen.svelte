@@ -4,7 +4,8 @@
 
   import ArrowRight from '@lucide/svelte/icons/arrow-right'
   import Lightbulb from '@lucide/svelte/icons/lightbulb'
-  import Star from '@lucide/svelte/icons/star'
+
+  import { resolve } from '$app/paths'
 
   import Button from '#lib/components/button.svelte'
   import { withBoardStore } from '#lib/engine/game-board.svelte.ts'
@@ -14,10 +15,11 @@
   import { progressStore } from '#lib/stores/progress.svelte.ts'
   import { soundStore } from '#lib/stores/sound.svelte.ts'
   import type { Board } from '#lib/types.ts'
-  import { displayWord } from '#lib/utils.ts'
+  import { displayWord, tintOf } from '#lib/utils.ts'
 
   import AreaName from './area-name.svelte'
   import FlowerText from './flower-text.svelte'
+  import FlowerWindow from './flower-window.svelte'
   import Flower from './flower.svelte'
   import GameBoard from './game-board.svelte'
   import HiddenWords from './hidden-words.svelte'
@@ -41,6 +43,11 @@
     level === undefined ? undefined : getLevel(progressStore.progress, level),
   )
 
+  const place = level === undefined ? undefined : placeOf(level)
+  const tint = tintOf(place?.area ?? 0)
+  // Free play grows a flower too, the same one whenever the board comes up
+  const flower = level ?? board.words.length
+
   // Every visit shows the board turned another way, so a known one looks fresh
   const letters = rotateBoard(board.board, Math.floor(Math.random() * 6))
   const game = withBoardStore(letters, board.words, {
@@ -56,6 +63,12 @@
       (item) => !game.foundWords.includes(item) && (revealed[item] ?? 0) < item.length,
     ),
   )
+
+  /** A round frill behind the flower in full bloom */
+  const SCALLOP = `M338 180 ${Array.from({ length: 18 }, (_, i) => {
+    const angle = (Math.PI / 9) * (i + 1)
+    return `A28 28 0 0 1 ${180 + 158 * Math.cos(angle)} ${180 + 158 * Math.sin(angle)}`
+  }).join(' ')}z`
 
   let celebrated = untrack(() => stars)
   let earnedHints = $state(0)
@@ -96,128 +109,171 @@
 </script>
 
 {#snippet title()}
-  {#if level !== undefined}
-    {const { area, position } = $derived(placeOf(level))}
-    <AreaName {area} /> · {position}
+  {#if place}
+    <AreaName area={place.area} /> · {place.position}
   {:else}
     {$_('home.free-play')}
   {/if}
 {/snippet}
 
-<div class="mx-auto flex h-dvh max-w-xl flex-col gap-2 p-3">
-  <PageHeader back={props.back} {title}>
-    <Button
-      variant="secondary"
-      onclick={hint}
-      disabled={!hintable || progressStore.progress.hints === 0}
-    >
-      <Lightbulb />
-      {$_('game.hint')}
-      {progressStore.progress.hints}
-    </Button>
-  </PageHeader>
-
-  <div class="relative mx-3 my-2 h-4" data-testid="progress">
-    <div class="bg-muted border-border h-full overflow-hidden rounded-full border">
-      <div class="bg-star h-full transition-[width] duration-500" style:width={`${percent}%`}></div>
-    </div>
-    {#each STAR_TARGETS as target, i (i)}
-      <Star
-        class={[
-          'absolute top-1/2 size-8 -translate-1/2',
-          stars > i ? 'fill-star text-foreground' : 'fill-background text-muted-foreground',
-        ]}
-        style={`left: ${(target / STAR_TARGETS[MAX_STARS - 1]) * 100}%`}
-        strokeWidth={1.5}
-      />
-    {/each}
-  </div>
-
-  <HiddenWords words={board.theme} found={game.foundWords} {revealed} />
-
-  <p
-    class="flex h-12 shrink-0 items-center justify-center text-center text-lg leading-tight font-bold"
-    aria-live="polite"
-    data-testid="message"
+<div class={['mx-auto flex h-dvh max-w-xl flex-col text-lg wide:max-w-none wide:flex-row', tint]}>
+  <div
+    class="bg-tint flex flex-col gap-2 px-4 pt-2 pb-3 short:pt-0 short:pb-2 wide:w-[22rem] wide:gap-4 wide:px-6 wide:pb-6"
   >
-    {#if game.result?.kind === 'apart'}
-      {$_('game.apart')}
-    {:else if game.word}
-      <span class="text-3xl tracking-wider">{displayWord(game.word)}</span>
-    {:else if game.result?.kind === 'new' && newStar}
-      <span class="text-primary">
+    <div class="flex items-center gap-2">
+      <div class="min-w-0 flex-1"><PageHeader back={props.back} {title} /></div>
+      <Stars count={stars} class="hidden short:block" />
+    </div>
+    <div class="flex items-stretch gap-4 wide:min-h-0 wide:flex-1 wide:flex-col">
+      <FlowerWindow
+        {stars}
+        level={flower}
+        class="min-h-30 w-28 shrink-0 short:min-h-22 short:w-20 wide:min-h-0 wide:w-full wide:flex-1"
+      />
+      <HiddenWords words={board.theme} found={game.foundWords} {revealed} />
+    </div>
+    <div class="flex items-center gap-3" data-testid="progress">
+      <div class="dark:bg-ink bg-tint-pale h-3.5 flex-1 overflow-hidden rounded-full short:h-2.5">
+        <div
+          class="bg-primary h-full rounded-full transition-[width] duration-500"
+          style:width={`${percent}%`}
+        ></div>
+      </div>
+      <Stars count={stars} class="short:hidden" />
+    </div>
+  </div>
+  <div class="saw-bottom wide:hidden" aria-hidden="true"></div>
+  <div class="saw-right hidden wide:block" aria-hidden="true"></div>
+
+  <main
+    class="flex min-h-0 min-w-0 flex-1 flex-col gap-2 px-4 pb-4 short:gap-1 short:pb-2 wide:mx-auto wide:max-w-2xl wide:pb-6"
+  >
+    <p
+      class="flex h-13 shrink-0 items-center justify-center text-center text-xl leading-tight font-bold short:h-10 wide:h-18 wide:text-2xl"
+      aria-live="polite"
+      data-testid="message"
+    >
+      {#if game.result?.kind === 'apart'}
+        {$_('game.apart')}
+      {:else if game.word}
+        <span class="text-4xl tracking-wider wide:text-5xl">{displayWord(game.word)}</span>
+      {:else if game.result?.kind === 'new' && newStar}
         {$_('game.new-star')}
         {#if earnedHints > 0}
           {$_('game.earned-hints', { values: { count: earnedHints } })}
         {/if}
-      </span>
-    {:else if game.result?.kind === 'new'}
-      {#if game.result.hidden}
-        {$_('game.hidden-found', { values: { points: game.result.points } })}
-      {:else}
-        {$_('game.new-word', {
-          values: { word: displayWord(game.result.word), points: game.result.points },
-        })}
-      {/if}
-    {:else if game.result?.kind === 'found'}
-      {$_('game.already-found', { values: { word: displayWord(game.result.word) } })}
-    {:else if game.result?.kind === 'unknown'}
-      {$_('game.unknown', { values: { word: displayWord(game.result.word) } })}
-    {:else if game.result?.kind === 'short'}
-      {$_('game.short')}
-    {:else if game.foundWords.length === 0}
-      <span class="text-muted-foreground font-normal">{$_('game.start')}</span>
-    {/if}
-  </p>
-
-  <div class="min-h-0 flex-1">
-    <GameBoard {game} onrelease={onword} />
-  </div>
-
-  <WordActions {game} {onword}>
-    <ul class="flex flex-1 gap-2 overflow-x-auto text-lg" aria-label={$_('game.found-words')}>
-      {#each game.foundWords.toReversed() as item (item)}
-        <li class="bg-card rounded-md px-2 py-1 whitespace-nowrap">{displayWord(item)}</li>
-      {/each}
-    </ul>
-    {#if stars > 0}
-      <Button href={props.next}>{$_('game.next')}<ArrowRight /></Button>
-    {/if}
-  </WordActions>
-</div>
-
-<dialog
-  bind:this={dialog}
-  class="bg-card text-card-foreground m-auto w-[min(92vw,26rem)] rounded-xl p-6 text-center backdrop:bg-black/50"
-  aria-labelledby="celebration-title"
->
-  <div class="flex flex-col items-center gap-4">
-    {#key stars}
-      <Flower {stars} level={level ?? board.words.length} class="grow size-40" />
-    {/key}
-    <Stars count={stars} class="size-10" />
-    <h2 id="celebration-title" class="text-2xl font-bold">
-      {$_('game.all-stars')}
-    </h2>
-    {#if level !== undefined}
-      <p class="text-primary text-xl font-bold"><FlowerText {level} show="name" /></p>
-      <blockquote
-        class="bg-secondary text-secondary-foreground rounded-lg px-4 py-3 text-xl italic"
-      >
-        <FlowerText {level} show="message" />
-      </blockquote>
-    {/if}
-    <p class="text-lg">
-      {#if level === undefined}
-        {$_('game.free-done')}
-      {/if}
-      {#if earnedHints > 0}
-        {$_('game.earned-hints', { values: { count: earnedHints } })}
+      {:else if game.result?.kind === 'new'}
+        {#if game.result.hidden}
+          {$_('game.hidden-found', { values: { points: game.result.points } })}
+        {:else}
+          {$_('game.new-word', {
+            values: { word: displayWord(game.result.word), points: game.result.points },
+          })}
+        {/if}
+      {:else if game.result?.kind === 'found'}
+        {$_('game.already-found', { values: { word: displayWord(game.result.word) } })}
+      {:else if game.result?.kind === 'unknown'}
+        {$_('game.unknown', { values: { word: displayWord(game.result.word) } })}
+      {:else if game.result?.kind === 'short'}
+        {$_('game.short')}
       {/if}
     </p>
-    <Button class="w-full" href={props.next}>{$_('game.next')}<ArrowRight /></Button>
-    <Button variant="secondary" class="w-full" onclick={() => dialog?.close()}>
-      {$_('game.keep-playing')}
-    </Button>
+
+    <div class="min-h-0 flex-1">
+      <GameBoard {game} onrelease={onword} />
+    </div>
+
+    <div class="flex h-12 shrink-0 items-center gap-2 short:h-11">
+      <span class="font-bold whitespace-nowrap">
+        {$_('game.word-count')}: {game.foundWords.length}
+      </span>
+      <ul
+        class="flex flex-1 [scrollbar-width:none] gap-2 overflow-x-auto"
+        aria-label={$_('game.found-words')}
+      >
+        {#each game.foundWords.toReversed() as item (item)}
+          <li class="bg-secondary rounded-lg px-2.5 py-1 whitespace-nowrap">{displayWord(item)}</li>
+        {/each}
+      </ul>
+    </div>
+
+    <WordActions {game} {onword}>
+      <Button
+        variant="outline"
+        class="flex-auto gap-2 px-2 whitespace-nowrap"
+        onclick={hint}
+        disabled={!hintable || progressStore.progress.hints === 0}
+      >
+        <Lightbulb />
+        <span>{$_('game.hint')} ({progressStore.progress.hints})</span>
+      </Button>
+      {#if stars > 0}
+        <Button
+          variant={stars === MAX_STARS ? 'default' : 'outline'}
+          class="flex-auto gap-2 px-2"
+          href={props.next}
+        >
+          {$_('game.next')}<ArrowRight />
+        </Button>
+      {/if}
+    </WordActions>
+  </main>
+</div>
+
+<!-- The full bloom takes the whole screen -->
+<dialog
+  bind:this={dialog}
+  class={[
+    'bg-tint text-foreground m-0 h-dvh max-h-none w-dvw max-w-none overflow-y-auto p-5 backdrop:bg-transparent',
+    tint,
+  ]}
+  aria-labelledby="celebration-title"
+>
+  <div
+    class="mx-auto flex min-h-full max-w-md flex-col items-center justify-between gap-3 text-center text-lg short:gap-2 wide:max-w-5xl wide:flex-row wide:gap-12 wide:text-left"
+  >
+    <div
+      class="relative flex aspect-square w-[min(100%,36dvh)] short:w-[28dvh] items-end justify-center wide:w-1/2"
+    >
+      <svg viewBox="0 0 360 360" class="fill-tint-pale absolute inset-0" aria-hidden="true">
+        <path d={SCALLOP} />
+      </svg>
+      {#key stars}
+        <Flower {stars} level={flower} class="blossom relative mb-[14%] size-[74%]" />
+      {/key}
+    </div>
+    <div class="flex w-full flex-col items-center gap-3 short:gap-2 wide:w-1/2 wide:items-start">
+      <Stars count={stars} class="size-9" />
+      {#if level !== undefined}
+        <p class="text-xl font-bold"><FlowerText {level} show="name" /></p>
+      {/if}
+      <h2
+        id="celebration-title"
+        class="font-display text-[2.6rem] leading-none font-extrabold tracking-tight text-balance wide:text-6xl"
+      >
+        {#if level === undefined}
+          {$_('game.all-stars')}
+        {:else}
+          <FlowerText {level} show="message" />
+        {/if}
+      </h2>
+      <p>
+        {#if level === undefined}{$_('game.free-done')}{/if}
+        {#if earnedHints > 0}
+          {$_('game.earned-hints', { values: { count: earnedHints } })}
+        {/if}
+      </p>
+      {#if level !== undefined}
+        <a class="font-bold underline underline-offset-4" href={resolve('/awards')}>
+          {$_('game.saved')}
+        </a>
+      {/if}
+      <Button class="min-h-17 w-full text-2xl" href={props.next}>
+        {$_('game.next')}<ArrowRight class="size-7" />
+      </Button>
+      <Button variant="outline" class="w-full" onclick={() => dialog?.close()}>
+        {$_('game.keep-playing')}
+      </Button>
+    </div>
   </div>
 </dialog>
