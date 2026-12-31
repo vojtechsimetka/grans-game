@@ -1,3 +1,5 @@
+import { runningAudio } from '#lib/audio.ts'
+
 /** Notes of a sound: frequency in Hz, start and length in seconds, and loudness from 0 to 1 */
 interface Note {
   pitch: number
@@ -34,18 +36,9 @@ const tunes = {
 
 export type Sound = keyof typeof tunes
 
-let context: AudioContext | undefined
-
-/** Browsers allow sound only after a click or tap, so call this from one */
-export function unlockSound() {
-  context ??= new AudioContext()
-  // Phones also stop the sound when the game was in the background
-  if (context.state !== 'running') void context.resume()
-}
-
 function playNotes(notes: Note[]) {
-  // Notes would pile up and play all at once later
-  if (context?.state !== 'running') return
+  const context = runningAudio()
+  if (!context) return
   for (const { pitch, at, length, volume } of notes) {
     const start = context.currentTime + at
     const tone = new OscillatorNode(context, { type: 'triangle', frequency: pitch })

@@ -94,7 +94,14 @@
     "system": "podle zařízení",
     "sound": "Zvuky",
     "sound-on": "zapnuté",
-    "sound-off": "vypnuté"
+    "sound-off": "vypnuté",
+    "music": "Hudba",
+    "music-off": "vypnutá",
+    "music-all": "všechny skladby",
+    "music-meadow": "Rozkvetlá louka",
+    "music-river": "Tichá řeka",
+    "music-garden": "Večerní zahrada",
+    "music-stars": "Hvězdná obloha"
   },
   "tutorial": {
     "title": "Ukázka",

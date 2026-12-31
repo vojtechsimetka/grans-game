@@ -12,7 +12,8 @@
 
 <fieldset>
   <legend class="font-display mb-2.5 text-2xl font-extrabold">{label}</legend>
-  <div class="flex gap-2">
+  <!-- More than three would be too narrow in one row -->
+  <div class={items.length > 3 ? 'grid grid-cols-2 gap-2 sm:grid-cols-3' : 'flex gap-2'}>
     {#each items as item (item.value)}
       <Button
         variant={item.value === value ? 'default' : 'outline'}

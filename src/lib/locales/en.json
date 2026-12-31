@@ -94,7 +94,14 @@
     "system": "same as device",
     "sound": "Sounds",
     "sound-on": "on",
-    "sound-off": "off"
+    "sound-off": "off",
+    "music": "Music",
+    "music-off": "off",
+    "music-all": "all pieces",
+    "music-meadow": "Flower meadow",
+    "music-river": "Quiet river",
+    "music-garden": "Evening garden",
+    "music-stars": "Starry sky"
   },
   "tutorial": {
     "title": "Tutorial",

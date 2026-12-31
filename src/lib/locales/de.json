@@ -94,7 +94,14 @@
     "system": "wie das Gerät",
     "sound": "Töne",
     "sound-on": "an",
-    "sound-off": "aus"
+    "sound-off": "aus",
+    "music": "Musik",
+    "music-off": "aus",
+    "music-all": "alle Stücke",
+    "music-meadow": "Blumenwiese",
+    "music-river": "Stiller Fluss",
+    "music-garden": "Abendgarten",
+    "music-stars": "Sternenhimmel"
   },
   "tutorial": {
     "title": "Probespiel",

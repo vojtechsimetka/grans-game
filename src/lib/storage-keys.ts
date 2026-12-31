@@ -6,6 +6,7 @@ export default {
   LOCALE: `${PREFIX}locale`,
   THEME: `${PREFIX}theme`,
   SOUND: `${PREFIX}sound`,
+  MUSIC: `${PREFIX}music`,
   TUTORIAL: `${PREFIX}tutorial`,
   DICTIONARY: `${PREFIX}dictionary`,
   PROGRESS: `${PREFIX}progress`,

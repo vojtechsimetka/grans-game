@@ -7,6 +7,7 @@
   import PageHeader from '#lib/components/page-header.svelte'
   import { type SupportedLocale, language } from '#lib/locales/index.ts'
   import storageKeys from '#lib/storage-keys.ts'
+  import { musicStore } from '#lib/stores/music.svelte.ts'
   import { soundStore } from '#lib/stores/sound.svelte.ts'
   import { themeStore } from '#lib/stores/theme.svelte.ts'
 
@@ -44,6 +45,19 @@
     ]}
     value={soundStore.on ? 'on' : 'off'}
     onchange={setSound}
+  />
+  <Choice
+    label={$_('settings.music')}
+    items={[
+      { value: 'off', label: $_('settings.music-off') },
+      { value: 'all', label: $_('settings.music-all') },
+      { value: 'meadow', label: $_('settings.music-meadow') },
+      { value: 'river', label: $_('settings.music-river') },
+      { value: 'garden', label: $_('settings.music-garden') },
+      { value: 'stars', label: $_('settings.music-stars') },
+    ]}
+    value={musicStore.choice}
+    onchange={(next) => (musicStore.choice = next)}
   />
   <Choice
     label={$_('settings.theme')}
