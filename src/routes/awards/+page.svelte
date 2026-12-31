@@ -9,6 +9,7 @@
   import FlowerText from '$lib/components/flower-text.svelte'
   import Flower from '$lib/components/flower.svelte'
   import PageHeader from '$lib/components/page-header.svelte'
+  import WordSwitch from '$lib/components/word-switch.svelte'
   import { MAX_STARS } from '$lib/engine/scoring'
   import { LEVELS_PER_AREA, getLevel, isAreaDone } from '$lib/progress'
   import { progressStore } from '$lib/stores/progress.svelte'
@@ -55,6 +56,7 @@
 
 <main class="mx-auto flex max-w-xl flex-col gap-5 p-3 pb-10">
   <PageHeader back={resolve('/')} {title} />
+  <WordSwitch />
 
   <dl class="grid grid-cols-2 gap-2 text-center">
     <div class="bg-card flex flex-col-reverse rounded-lg p-3">

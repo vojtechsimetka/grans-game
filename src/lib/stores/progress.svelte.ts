@@ -68,6 +68,10 @@ function withProgressStore() {
     get progress() {
       return progress
     },
+    /** Whether a word was ever found, in any dictionary */
+    get hasPlayed() {
+      return Object.values(saved).some((item) => item.wordCount > 0)
+    },
     /** Call when a game opens */
     topUpHints() {
       save(topUpHints(progress, today()))

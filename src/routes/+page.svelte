@@ -14,6 +14,7 @@
   import AreaName from '$lib/components/area-name.svelte'
   import Flower from '$lib/components/flower.svelte'
   import { Button } from '$lib/components/ui/button'
+  import WordSwitch from '$lib/components/word-switch.svelte'
   import { nextLevel, placeOf } from '$lib/progress'
   import { randomSeed } from '$lib/random-seed'
   import { progressStore } from '$lib/stores/progress.svelte'
@@ -21,7 +22,7 @@
 
   const level = $derived(nextLevel(progressStore.progress, progressStore.boards.levels.length))
   // Players who have found a word already know how
-  const isNew = $derived(progressStore.progress.wordCount === 0 && !isTutorialOver())
+  const isNew = $derived(!progressStore.hasPlayed && !isTutorialOver())
   const freePlay = resolve('/game/[[seed]]', { seed: randomSeed() })
 </script>
 
@@ -34,6 +35,7 @@
   <h1 class="text-center text-4xl font-bold">{$_('common.title')}</h1>
   <p class="text-muted-foreground mb-3 text-center text-lg">{$_('home.subtitle')}</p>
 
+  <WordSwitch />
   {#if isNew}
     <Button size="xl" class="min-h-20 text-2xl" href={resolve('/tutorial')}>
       <GraduationCap class="size-7" />

@@ -103,5 +103,10 @@
     "time": "Není kam spěchat, hra nemá časomíru.",
     "start": "Začít hrát",
     "skip": "Přeskočit ukázku"
+  },
+  "words": {
+    "czech": "Česká slova",
+    "german": "Německá slova",
+    "english": "Anglická slova"
   }
 }
