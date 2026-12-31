@@ -28,7 +28,11 @@
     "crafts": "Crafts",
     "sewing": "Sewing and clothes",
     "farm": "On the farm",
-    "old-times": "In the old days"
+    "old-times": "In the old days",
+    "waterside": "By the water",
+    "school": "At school",
+    "toys": "Games and toys",
+    "town": "In town"
   },
   "game": {
     "hint": "Hint",

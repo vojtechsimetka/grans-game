@@ -136,6 +136,38 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['kalamář', 'almara', 'kamna'],
       ['fotografie', 'kronika'],
     ],
+    // U vody
+    [
+      ['ryba', 'rak', 'síť'],
+      ['rybník', 'žába'],
+      ['labuť', 'vrba', 'člun'],
+      ['jezero', 'udice', 'vlna'],
+      ['rákosí', 'vážka', 'pstruh'],
+    ],
+    // Ve škole
+    [
+      ['škola', 'sešit'],
+      ['tužka', 'žák', 'kniha'],
+      ['učitel', 'tabule'],
+      ['pravítko', 'guma', 'křída'],
+      ['vysvědčení', 'lavice'],
+    ],
+    // Hry a hračky
+    [
+      ['míč', 'hra', 'panenka'],
+      ['kostka', 'šachy'],
+      ['houpačka', 'loutka'],
+      ['kolotoč', 'medvídek'],
+      ['stavebnice', 'kuličky'],
+    ],
+    // Ve městě
+    [
+      ['dům', 'ulice', 'park'],
+      ['náměstí', 'věž', 'trh'],
+      ['kostel', 'radnice'],
+      ['kavárna', 'obchod', 'zvon'],
+      ['tramvaj', 'knihovna'],
+    ],
   ],
   de: [
     [
@@ -250,6 +282,34 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['fotografie', 'chronik'],
       ['taschenuhr', 'spitze'],
     ],
+    [
+      ['fisch', 'teich', 'netz'],
+      ['schwan', 'see', 'boot'],
+      ['krebs', 'weide', 'welle'],
+      ['libelle', 'angel', 'ufer'],
+      ['forelle', 'schilf', 'kahn'],
+    ],
+    [
+      ['schule', 'heft'],
+      ['lehrer', 'tafel', 'buch'],
+      ['bleistift', 'kreide'],
+      ['schüler', 'lineal'],
+      ['zeugnis', 'alphabet'],
+    ],
+    [
+      ['ball', 'puppe', 'spiel'],
+      ['würfel', 'schach'],
+      ['schaukel', 'murmel'],
+      ['karussell', 'teddy'],
+      ['baukasten', 'kreisel'],
+    ],
+    [
+      ['haus', 'gasse', 'park'],
+      ['markt', 'brunnen'],
+      ['kirche', 'rathaus'],
+      ['laden', 'glocke', 'post'],
+      ['bibliothek', 'museum'],
+    ],
   ],
   en: [
     [
@@ -363,6 +423,34 @@ export const themes: Record<DictionaryId, string[][][]> = {
       ['carriage', 'ink'],
       ['typewriter', 'lace'],
       ['photograph', 'diary'],
+    ],
+    [
+      ['fish', 'pond', 'net'],
+      ['swan', 'lake', 'boat'],
+      ['frog', 'river', 'reed'],
+      ['willow', 'otter', 'wave'],
+      ['dragonfly', 'trout'],
+    ],
+    [
+      ['school', 'book'],
+      ['pencil', 'chalk'],
+      ['teacher', 'desk'],
+      ['ruler', 'lesson', 'bell'],
+      ['alphabet', 'crayon'],
+    ],
+    [
+      ['ball', 'doll', 'kite'],
+      ['chess', 'puzzle'],
+      ['swing', 'marbles'],
+      ['teddy', 'puppet', 'dice'],
+      ['carousel', 'balloon'],
+    ],
+    [
+      ['house', 'street', 'park'],
+      ['market', 'tower'],
+      ['church', 'fountain'],
+      ['bakery', 'shop', 'tram'],
+      ['library', 'museum', 'post'],
     ],
   ],
 }

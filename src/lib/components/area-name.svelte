@@ -24,6 +24,10 @@
     $_('area.sewing'),
     $_('area.farm'),
     $_('area.old-times'),
+    $_('area.waterside'),
+    $_('area.school'),
+    $_('area.toys'),
+    $_('area.town'),
   ])
 </script>
 

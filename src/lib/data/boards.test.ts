@@ -24,8 +24,8 @@ it('has neighbours that are mutual', () => {
 describe.each(dictionaryIds)('%s boards', (id) => {
   const { levels, free } = boards[id]
 
-  it('has sixteen areas of five levels, each with a flower of its own', () => {
-    expect(levels.length).toBe(16 * LEVELS_PER_AREA)
+  it('has twenty areas of five levels, each with a flower of its own', () => {
+    expect(levels.length).toBe(20 * LEVELS_PER_AREA)
     expect(flowers.length).toBe(levels.length)
     expect(new Set(flowers.map((flower) => flower.text[id].name)).size).toBe(levels.length)
   })

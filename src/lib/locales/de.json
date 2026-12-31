@@ -28,7 +28,11 @@
     "crafts": "Handwerk",
     "sewing": "Nähen und Kleidung",
     "farm": "Auf dem Bauernhof",
-    "old-times": "In alten Zeiten"
+    "old-times": "In alten Zeiten",
+    "waterside": "Am Wasser",
+    "school": "In der Schule",
+    "toys": "Spiele und Spielzeug",
+    "town": "In der Stadt"
   },
   "game": {
     "hint": "Tipp",

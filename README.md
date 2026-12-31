@@ -5,7 +5,7 @@ dragging over letters that touch. There is no timer. Every level grows a flower,
 are found, the more it blooms. In full bloom it tells its message, as in the old language of
 flowers.
 
-- 80 levels in sixteen areas, each with hidden theme words, plus free play
+- 100 levels in twenty areas, each with hidden theme words, plus free play
 - Words in Czech, German or English, each with progress of its own; the interface speaks all three
 - An interactive tutorial, offered to new players and from the help page
 - Progress is saved in the browser (localStorage), there is no server and no account

@@ -28,7 +28,11 @@
     "crafts": "Řemesla",
     "sewing": "Šití a oblečení",
     "farm": "Na statku",
-    "old-times": "Za starých časů"
+    "old-times": "Za starých časů",
+    "waterside": "U vody",
+    "school": "Ve škole",
+    "toys": "Hry a hračky",
+    "town": "Ve městě"
   },
   "game": {
     "hint": "Rada",
