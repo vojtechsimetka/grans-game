@@ -17,8 +17,8 @@
 
   const word = $derived(displayWord(tutorials[$language].first.word))
   const hidden = $derived(tutorials[$language].hidden.word)
-  /** The flower of the pictures, a rose */
-  const ROSE = 3
+  /** The level whose flower is in the pictures, a rose */
+  const ROSE = 103
 </script>
 
 {#snippet title()}{$_('home.help')}{/snippet}
