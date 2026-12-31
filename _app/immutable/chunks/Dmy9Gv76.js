@@ -1,0 +1,1 @@
+import{D as e,R as u,T as l,X as r,Z as s,a,at as o,i,j as c}from"./DbeB6nOG.js";import{n}from"./BrczVB_k.js";import{t}from"./E_QBGx9s.js";function d(d,f){s(f,!0);let[p,m]=i();o();var h=c();u(e=>l(h,e),[()=>n(f.level).text[a(t,`$language`,p)][f.show]]),e(d,h),r(),m()}export{d as t};
