@@ -1,25 +1,76 @@
 {
-	"home": {
-		"new-game": "New Game",
-		"stats": "Statistics",
-		"settings": "Settings",
-		"about": "About"
-	},
-	"game": {
-		"score": "Score",
-		"time": "Time",
-		"game-over": "Game over",
-		"back": "Back"
-	},
-	"stats": {
-		"back": "Back"
-	},
-	"settings": {
-		"language-label": "language",
-		"theme-label": "theme",
-		"back": "Back"
-	},
-	"about": {
-		"back": "Back"
-	}
+  "common": { "title": "Gran's game", "back": "Back" },
+  "home": {
+    "play": "Play – flower {level}",
+    "garden": "My garden",
+    "free-play": "Free play",
+    "awards": "Awards",
+    "help": "How to play",
+    "settings": "Settings"
+  },
+  "area": {
+    "garden": "Garden",
+    "kitchen": "Kitchen",
+    "animals": "Animals",
+    "home": "Home",
+    "forest": "Forest",
+    "weather": "Weather",
+    "family": "Family and holidays",
+    "travel": "Travel"
+  },
+  "game": {
+    "hint": "Hint",
+    "hidden-words": "Hidden words",
+    "found-words": "Words found",
+    "start": "Tap letters that touch each other",
+    "apart": "The letters have to touch",
+    "hidden-found": "Hidden word! +{points}",
+    "new-word": "{word} +{points}",
+    "already-found": "You already have {word}",
+    "unknown": "I don't know {word}",
+    "short": "A word needs at least 3 letters",
+    "clear": "Clear",
+    "submit": "Done",
+    "next": "Next",
+    "keep-playing": "Keep playing here",
+    "level-done": "Well done!",
+    "all-stars": "Wonderful, three stars!",
+    "can-continue": "You grew a new flower. More words will make it bloom even more.",
+    "full-bloom": "The flower is in full bloom.",
+    "free-done": "You are doing great.",
+    "earned-hints": "{count, plural, one {You get # hint.} other {You get # hints.}}"
+  },
+  "awards": {
+    "words-found": "Words found",
+    "stars": "Stars",
+    "longest-word": "Longest word",
+    "bouquets": "Bouquets",
+    "medals": "Medals",
+    "earned": "Earned",
+    "words": "Find {count} words",
+    "long-word": "Find a word of {count} letters or more",
+    "blooms": "Have {count} flowers with three stars",
+    "all-blooms": "The whole garden in full bloom"
+  },
+  "help": {
+    "goal": "Look for words in letters that touch. Each cell can be used once in a word.",
+    "tap": "Tap the letters one after another and then press Done.",
+    "drag": "Or slide your finger across the whole word and let go.",
+    "hidden": "The empty boxes at the top are hidden words. They score double, but every other word counts too.",
+    "stars": "Points earn stars. The first star already grows a flower and opens the next one.",
+    "hints": "When you are stuck, press Hint. It uncovers one letter of a hidden word. You have at least five hints every day.",
+    "time": "There is no rush. The game has no clock, and an unfinished flower will wait for you."
+  },
+  "settings": {
+    "dictionary": "Words to find",
+    "dictionary-hint": "Each language has a garden of its own.",
+    "czech": "Czech",
+    "german": "German",
+    "english": "English",
+    "language": "Game language",
+    "theme": "Appearance",
+    "light": "light",
+    "dark": "dark",
+    "system": "same as device"
+  }
 }

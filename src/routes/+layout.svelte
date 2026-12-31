@@ -1,21 +1,22 @@
 <script lang="ts">
-	import '../style.css'
-	import Theme from '$lib/components/ui/theme.svelte'
+  import { onMount } from 'svelte'
+  import { _, locale } from 'svelte-i18n'
+
+  import { themeStore } from '$lib/stores/theme.svelte'
+
+  import '../app.css'
+
+  let { children } = $props()
+
+  $effect(() => {
+    document.documentElement.lang = $locale ?? 'cs'
+  })
+
+  onMount(() => themeStore.init())
 </script>
 
-<Theme>
-	<div class="page">
-		<slot />
-	</div>
-</Theme>
+<svelte:head>
+  <title>{$_('common.title')}</title>
+</svelte:head>
 
-<style>
-	.page {
-		height: 100vh;
-		height: 100dvh;
-		width: 100vw;
-		overflow: hidden;
-		background-color: var(--color-base);
-		color: var(--color-ultra-high);
-	}
-</style>
+{@render children()}

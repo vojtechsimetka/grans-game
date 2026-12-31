@@ -1,147 +1,151 @@
 import type { Cell } from '$lib/types'
 
-const scores: Record<number, number> = {
-	3: 1,
-	4: 2,
-	5: 3,
-	6: 5,
-	7: 8,
-	8: 13,
-	9: 21,
-	10: 34,
-	11: 55,
-	12: 89,
-	13: 144,
-	14: 233,
-	15: 377,
-	16: 610,
-	17: 987,
-	18: 1597,
-	19: 2584,
-} as const
+import { CELL_COUNT, NEIGHBORS } from './grid'
+import { MIN_WORD_LENGTH, scoreWords, wordPoints } from './scoring'
 
-export interface BoardStore {
-	cells: Cell[]
-	selectedCells: Cell[]
-	score: number
-	foundWords: string[]
-	checkCell: (cell: Cell) => void
-	finalizeSelection: () => void
+export type Result =
+  | { kind: 'new'; word: string; points: number; hidden: boolean }
+  | { kind: 'found' | 'unknown' | 'short'; word: string }
+  | { kind: 'apart' }
+
+interface Options {
+  /** Hidden words, worth double */
+  theme?: string[]
+  /** Words found earlier, when a saved level is opened again */
+  foundWords?: string[]
 }
 
-export function withBoardStore(letters: string[], words: string[]): BoardStore {
-	if (letters.length !== 19) {
-		throw new Error('Board must have 19 cells')
-	}
+export type BoardStore = ReturnType<typeof withBoardStore>
 
-	let cells = $state<Cell[]>([])
-	let selectedCells = $state<Cell[]>([])
-	let score = $state<number>(0)
-	const foundWords = $state<string[]>([])
+/**
+ * A word is entered either by dragging over the letters, which submits it on release, or by
+ * tapping them one by one, which submits it on a second tap of the last letter or through
+ * `finalizeSelection`. `press`, `drag` and `release` are the pointer events of both.
+ */
+export function withBoardStore(letters: string[], words: string[], options: Options = {}) {
+  if (letters.length !== CELL_COUNT) {
+    throw new Error(`Board must have ${CELL_COUNT} cells`)
+  }
 
-	cells = letters.map((value) => ({
-		value,
-		checked: false,
-		correct: false,
-		wrong: false,
-		alreadyFound: false,
-		neighbors: [],
-	}))
+  const theme = options.theme ?? []
+  const cells = $state<Cell[]>(
+    letters.map((value, index) => ({
+      index,
+      value,
+      checked: false,
+      correct: false,
+      wrong: false,
+      alreadyFound: false,
+    })),
+  )
+  const foundWords = $state<string[]>([...(options.foundWords ?? [])])
+  let selected = $state<number[]>([])
+  let result = $state<Result>()
+  const score = $derived(scoreWords(foundWords, theme))
 
-	// Link the cells together
-	cells[0].neighbors = [cells[1], cells[3], cells[4]]
-	cells[1].neighbors = [cells[0], cells[2], cells[4], cells[5]]
-	cells[2].neighbors = [cells[1], cells[5], cells[6]]
-	cells[3].neighbors = [cells[0], cells[4], cells[7], cells[8]]
-	cells[4].neighbors = [cells[0], cells[1], cells[3], cells[5], cells[8], cells[9]]
-	cells[5].neighbors = [cells[1], cells[2], cells[4], cells[6], cells[9], cells[10]]
-	cells[6].neighbors = [cells[2], cells[5], cells[10], cells[11]]
-	cells[7].neighbors = [cells[3], cells[8], cells[12]]
-	cells[8].neighbors = [cells[3], cells[4], cells[7], cells[9], cells[12], cells[13]]
-	cells[9].neighbors = [cells[4], cells[5], cells[8], cells[10], cells[13], cells[14]]
-	cells[10].neighbors = [cells[5], cells[6], cells[9], cells[11], cells[14], cells[15]]
-	cells[11].neighbors = [cells[6], cells[10], cells[15]]
-	cells[12].neighbors = [cells[7], cells[8], cells[13], cells[16]]
-	cells[13].neighbors = [cells[9], cells[8], cells[12], cells[14], cells[17], cells[16]]
-	cells[14].neighbors = [cells[13], cells[9], cells[10], cells[15], cells[18], cells[17]]
-	cells[15].neighbors = [cells[18], cells[14], cells[10], cells[11]]
-	cells[16].neighbors = [cells[12], cells[13], cells[17]]
-	cells[17].neighbors = [cells[16], cells[13], cells[14], cells[18]]
-	cells[18].neighbors = [cells[17], cells[14], cells[15]]
+  let dragged = false
+  let pressedLast = false
 
-	function checkCell(cell: Cell) {
-		const last = selectedCells[selectedCells.length - 1]
-		const secondToLast = selectedCells[selectedCells.length - 2]
-		if (secondToLast === cell) {
-			selectedCells.pop()
-			last.checked = false
-		}
+  function clearMarks() {
+    for (const cell of cells) {
+      cell.checked = false
+      cell.correct = false
+      cell.wrong = false
+      cell.alreadyFound = false
+    }
+  }
 
-		if (!cell.checked && (selectedCells.length === 0 || last?.neighbors.includes(cell))) {
-			if (selectedCells.length === 0) {
-				cells.forEach((cell) => {
-					cell.checked = false
-					cell.correct = false
-					cell.wrong = false
-					cell.alreadyFound = false
-				})
-			}
-			cell.checked = true
-			selectedCells.push(cell)
-		}
-	}
+  function clearSelection() {
+    clearMarks()
+    selected = []
+    result = undefined
+  }
 
-	function finalizeSelection() {
-		const word = selectedCells.map((cell) => cell.value).join('')
+  /** Adds a touching cell, or steps back when it is the one before last. Tells if it did. */
+  function checkCell({ index }: Cell): boolean {
+    const last = selected.at(-1)
+    if (last !== undefined && selected.at(-2) === index) {
+      cells[last].checked = false
+      selected.pop()
+      return true
+    }
+    if (selected.includes(index)) return false
+    if (last === undefined) clearSelection()
+    else if (!NEIGHBORS[last].includes(index)) return false
+    cells[index].checked = true
+    selected.push(index)
+    return true
+  }
 
-		// This is not a word
-		if (!words.includes(word)) {
-			selectedCells.forEach((cell) => {
-				cell.checked = false
-				cell.correct = false
-				cell.wrong = true
-				cell.alreadyFound = false
-			})
-		}
+  function finalizeSelection() {
+    if (selected.length === 0) return
+    const word = selected.map((index) => cells[index].value).join('')
+    let mark: 'correct' | 'wrong' | 'alreadyFound' | undefined
 
-		// This word has already been found
-		else if (foundWords.includes(word)) {
-			selectedCells.forEach((cell) => {
-				cell.checked = false
-				cell.correct = false
-				cell.wrong = false
-				cell.alreadyFound = true
-			})
-		}
+    if (word.length < MIN_WORD_LENGTH) {
+      result = { kind: 'short', word }
+    } else if (!words.includes(word)) {
+      result = { kind: 'unknown', word }
+      mark = 'wrong'
+    } else if (foundWords.includes(word)) {
+      result = { kind: 'found', word }
+      mark = 'alreadyFound'
+    } else {
+      result = {
+        kind: 'new',
+        word,
+        points: wordPoints(word, theme),
+        hidden: theme.includes(word),
+      }
+      mark = 'correct'
+      foundWords.push(word)
+    }
 
-		// This is a new word
-		else {
-			selectedCells.forEach((cell) => {
-				cell.checked = false
-				cell.correct = true
-				cell.wrong = false
-				cell.alreadyFound = false
-			})
-			score += scores[selectedCells.length]
-			foundWords.push(word)
-		}
-		selectedCells = []
-	}
+    clearMarks()
+    if (mark) for (const index of selected) cells[index][mark] = true
+    selected = []
+  }
 
-	return {
-		get cells() {
-			return cells
-		},
-		get selectedCells() {
-			return selectedCells
-		},
-		get score() {
-			return score
-		},
-		get foundWords() {
-			return foundWords
-		},
-		checkCell,
-		finalizeSelection,
-	}
+  function press(cell: Cell) {
+    dragged = false
+    pressedLast = selected.at(-1) === cell.index
+    if (!pressedLast && !checkCell(cell)) result = { kind: 'apart' }
+    else if (selected.length > 0) result = undefined
+  }
+
+  function drag(cell: Cell) {
+    if (selected.at(-1) !== cell.index && checkCell(cell)) dragged = true
+  }
+
+  function release() {
+    if (dragged) finalizeSelection()
+    else if (pressedLast && selected.length < MIN_WORD_LENGTH) clearSelection()
+    else if (pressedLast) finalizeSelection()
+    dragged = false
+    pressedLast = false
+  }
+
+  return {
+    get cells() {
+      return cells
+    },
+    get selectedCells() {
+      return selected.map((index) => cells[index])
+    },
+    get score() {
+      return score
+    },
+    get foundWords() {
+      return foundWords
+    },
+    get result() {
+      return result
+    },
+    checkCell,
+    finalizeSelection,
+    clearSelection,
+    press,
+    drag,
+    release,
+  }
 }

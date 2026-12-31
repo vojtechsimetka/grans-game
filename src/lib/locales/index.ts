@@ -1,14 +1,21 @@
-import { browser } from '$app/environment'
 import { init, register } from 'svelte-i18n'
 
-const defaultLocale = 'en'
+import { browser } from '$app/env'
 
-register('en', () => import('$lib/locales/en.json'))
+import storageKeys from '$lib/storage-keys'
+
+const defaultLocale = 'cs'
+export const supportedLocales = ['cs', 'de', 'en'] as const
+export type SupportedLocale = (typeof supportedLocales)[number]
+
 register('cs', () => import('$lib/locales/cs.json'))
+register('de', () => import('$lib/locales/de.json'))
+register('en', () => import('$lib/locales/en.json'))
 
-init({
-	fallbackLocale: defaultLocale,
-	initialLocale:
-		(browser ? localStorage.getItem('user-lang') ?? window.navigator.language : undefined) ??
-		defaultLocale,
-})
+/** Czech unless another language was chosen in the settings, whatever the browser speaks */
+function resolveLocale(): string {
+  const stored = browser ? localStorage.getItem(storageKeys.LOCALE) : undefined
+  return supportedLocales.find((item) => item === stored) ?? defaultLocale
+}
+
+init({ fallbackLocale: defaultLocale, initialLocale: resolveLocale() })

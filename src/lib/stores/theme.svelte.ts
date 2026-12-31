@@ -1,57 +1,38 @@
-import type { DarkModeOption } from '$lib/types'
-import { onDestroy } from 'svelte'
+import { browser } from '$app/env'
 
-const isBrowserEnvironment = () => typeof window !== 'undefined'
+import storageKeys from '$lib/storage-keys'
 
-export interface ThemeStore {
-	darkModeSettings: DarkModeOption
-	baseColor: string
-	isDarkMode: boolean
+export const themeModes = ['light', 'dark', 'system'] as const
+export type ThemeMode = (typeof themeModes)[number]
+
+function withThemeStore() {
+  const stored = browser ? localStorage.getItem(storageKeys.THEME) : undefined
+  let mode = $state<ThemeMode>(themeModes.find((item) => item === stored) ?? 'light')
+
+  function apply() {
+    const dark =
+      mode === 'dark' ||
+      (mode === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+    document.documentElement.classList.toggle('dark', dark)
+  }
+
+  return {
+    get mode() {
+      return mode
+    },
+    set mode(next: ThemeMode) {
+      mode = next
+      localStorage.setItem(storageKeys.THEME, next)
+      apply()
+    },
+    /** Applies the theme and follows the system one; returns the cleanup */
+    init() {
+      const query = window.matchMedia('(prefers-color-scheme: dark)')
+      apply()
+      query.addEventListener('change', apply)
+      return () => query.removeEventListener('change', apply)
+    },
+  }
 }
 
-export function withThemeSettingsStore(
-	initialBaseColor = '#000000',
-	initialDarkModeSetting: DarkModeOption = 'system',
-): ThemeStore {
-	const prefersDarkModeMediaQuery = isBrowserEnvironment()
-		? window.matchMedia('(prefers-color-scheme: dark)')
-		: undefined
-
-	let darkModeSettings = $state<DarkModeOption>(initialDarkModeSetting)
-	let isSystemDarkMode = $state<boolean>(prefersDarkModeMediaQuery?.matches || false)
-	let baseColor = $state<string>(initialBaseColor)
-	const isDarkMode = $derived<boolean>(
-		darkModeSettings === 'dark' || (darkModeSettings === 'system' && isSystemDarkMode),
-	)
-
-	// Function to call when media query status changes
-	function evaluateSystemDarkMode(event: MediaQueryListEvent) {
-		isSystemDarkMode = event.matches
-	}
-
-	// Set up the media query listener immediately
-	prefersDarkModeMediaQuery?.addEventListener('change', evaluateSystemDarkMode)
-
-	// Clean up the listener when the store is destroyed
-	onDestroy(() => {
-		prefersDarkModeMediaQuery?.removeEventListener('change', evaluateSystemDarkMode)
-	})
-
-	return {
-		set darkModeSettings(newDarkModeSetting: DarkModeOption) {
-			darkModeSettings = newDarkModeSetting
-		},
-		get darkModeSettings() {
-			return darkModeSettings
-		},
-		set baseColor(newColor: string) {
-			baseColor = newColor
-		},
-		get baseColor() {
-			return baseColor
-		},
-		get isDarkMode() {
-			return isDarkMode
-		},
-	}
-}
+export const themeStore = withThemeStore()
