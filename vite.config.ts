@@ -2,7 +2,6 @@ import staticAdapter from '@sveltejs/adapter-static'
 import { sveltekit } from '@sveltejs/kit/vite'
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte'
 import tailwindcss from '@tailwindcss/vite'
-import path from 'path'
 import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
@@ -24,10 +23,6 @@ export default defineConfig({
     port: process.env.PORT ? Number(process.env.PORT) : undefined,
   },
   resolve: {
-    alias: {
-      // The package does not export its .dic file, which the /test page reads.
-      'dictionary-cs': path.resolve(import.meta.dirname, 'node_modules/dictionary-cs'),
-    },
     // Tests need Svelte's client runtime, not its server build.
     ...(process.env.VITEST ? { conditions: ['browser'] } : {}),
   },

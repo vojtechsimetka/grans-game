@@ -1,4 +1,5 @@
 // Comes from https://github.com/wordnik/wordlist
+// MIT License, Copyright (c) 2020 Wordnik; the full text is in static/licenses.txt
 // version 20210729
 export default [
 	'aa',
