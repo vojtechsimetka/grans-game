@@ -1,10 +1,10 @@
-import { browser } from '$app/environment'
-import '$lib/locales' // Import to initialize. Important :)
-import { locale, waitLocale } from 'svelte-i18n'
+// Import to initialize. Important :)
+import { waitLocale } from 'svelte-i18n'
 
-export async function load() {
-	if (browser) {
-		locale.set(window.navigator.language)
-	}
-	await waitLocale()
+import '$lib/locales'
+
+import type { LayoutLoad } from './$types'
+
+export const load: LayoutLoad = async () => {
+  await waitLocale()
 }

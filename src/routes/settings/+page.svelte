@@ -1,48 +1,57 @@
 <script lang="ts">
-	import { _ } from 'svelte-i18n'
-	import { getContext } from 'svelte'
-	import { ArrowLeft } from 'carbon-icons-svelte'
+  import { _, locale } from 'svelte-i18n'
 
-	import Language from '$lib/components/language.svelte'
-	import Button from '$lib/components/ui/button.svelte'
+  import { resolve } from '$app/paths'
 
-	import type { ThemeStore } from '$lib/stores/theme.svelte'
-	import { darkModeOptions } from '$lib/types'
-	import Select from '$lib/components/ui/select.svelte'
+  import Choice from '$lib/components/choice.svelte'
+  import PageHeader from '$lib/components/page-header.svelte'
+  import { type SupportedLocale, supportedLocales } from '$lib/locales'
+  import storageKeys from '$lib/storage-keys'
+  import { progressStore } from '$lib/stores/progress.svelte'
+  import { themeStore } from '$lib/stores/theme.svelte'
 
-	const themeStore = getContext<ThemeStore>('theme-store')
+  const language = $derived(supportedLocales.find((item) => item === $locale) ?? 'cs')
+
+  function setLanguage(next: SupportedLocale) {
+    locale.set(next)
+    localStorage.setItem(storageKeys.LOCALE, next)
+  }
 </script>
 
-<ul>
-	<li><Language /></li>
-	<li>
-		<Select
-			bind:value={themeStore.darkModeSettings}
-			items={darkModeOptions}
-			placeholder={$_('settings.theme-label')}
-		/>
-	</li>
-	<li class="spacer"></li>
-	<li><Button variant="ghost" href="/"><ArrowLeft />{$_('settings.back')}</Button></li>
-</ul>
+{#snippet title()}{$_('home.settings')}{/snippet}
 
-<style lang="scss">
-	ul {
-		list-style: none;
-		padding: 0;
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		justify-content: center;
-		height: 100%;
-	}
-
-	li {
-		margin: 0;
-	}
-
-	.spacer {
-		width: 1px;
-		height: 2rem;
-	}
-</style>
+<main class="mx-auto flex max-w-xl flex-col gap-8 p-3 pb-10">
+  <PageHeader back={resolve('/')} {title} />
+  <Choice
+    label={$_('settings.dictionary')}
+    hint={$_('settings.dictionary-hint')}
+    items={[
+      { value: 'cs', label: $_('settings.czech') },
+      { value: 'de', label: $_('settings.german') },
+      { value: 'en', label: $_('settings.english') },
+    ]}
+    value={progressStore.dictionary}
+    onchange={(next) => (progressStore.dictionary = next)}
+  />
+  <!-- Languages go by their own name, so that everyone can find theirs -->
+  <Choice
+    label={$_('settings.language')}
+    items={[
+      { value: 'cs', label: 'čeština' },
+      { value: 'de', label: 'Deutsch' },
+      { value: 'en', label: 'English' },
+    ]}
+    value={language}
+    onchange={setLanguage}
+  />
+  <Choice
+    label={$_('settings.theme')}
+    items={[
+      { value: 'light', label: $_('settings.light') },
+      { value: 'dark', label: $_('settings.dark') },
+      { value: 'system', label: $_('settings.system') },
+    ]}
+    value={themeStore.mode}
+    onchange={(next) => (themeStore.mode = next)}
+  />
+</main>

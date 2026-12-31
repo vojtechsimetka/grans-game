@@ -1,171 +1,125 @@
 <script lang="ts">
-	import type { Cell } from '$lib/types'
-	import GameCell from './game-cell.svelte'
-	import GameCellBg from './game-cell-bg.svelte'
-	import { onDestroy, onMount } from 'svelte'
+  import type { BoardStore } from '$lib/engine/game-board.svelte'
+  import { displayWord } from '$lib/utils'
 
-	interface Props {
-		cells: Cell[]
-		checkCell: (cell: Cell) => void
-		finalizeSelection: () => void
-	}
-	let { cells, finalizeSelection, checkCell } = $props<Props>()
+  import { VIEW_HEIGHT, VIEW_WIDTH, cellAt, centers, paths } from './cells'
 
-	let isMouseDown = $state(false)
+  interface Props {
+    game: BoardStore
+    onrelease: () => void
+  }
+  let { game, onrelease }: Props = $props()
 
-	function onmouseup() {
-		isMouseDown = false
-		finalizeSelection()
-	}
+  // A press counts nearly anywhere in a cell. A drag has to come closer to the middle, so that
+  // passing a corner on the way to the next letter does not pick up a third one.
+  const PRESS_REACH = 30
+  const DRAG_REACH = 23
 
-	function onmouseenter(cell: Cell) {
-		if (isMouseDown) {
-			checkCell(cell)
-		}
-	}
+  let svg = $state<SVGSVGElement>()
+  let pointer: number | undefined
 
-	function onmousedown(cell: Cell) {
-		isMouseDown = true
-		if (cell) {
-			onmouseenter(cell)
-		}
-	}
+  const trail = $derived(
+    game.selectedCells.map(({ index }) => `${centers[index].x},${centers[index].y}`).join(' '),
+  )
 
-	function handleTouchMove(event: TouchEvent) {
-		isMouseDown = true
+  function cellUnder(event: PointerEvent, reach: number) {
+    if (!svg) return
+    const box = svg.getBoundingClientRect()
+    const scale = Math.min(box.width / VIEW_WIDTH, box.height / VIEW_HEIGHT)
+    const index = cellAt(
+      {
+        x: (event.clientX - box.left - box.width / 2) / scale,
+        y: (event.clientY - box.top - box.height / 2) / scale,
+      },
+      reach,
+    )
+    return index === undefined ? undefined : game.cells[index]
+  }
 
-		const touch = event.touches[0]
+  function onpointerdown(event: PointerEvent) {
+    // A second finger or a resting palm must not disturb the word
+    if (pointer !== undefined) return
+    const cell = cellUnder(event, PRESS_REACH)
+    if (!cell) return
+    pointer = event.pointerId
+    svg?.setPointerCapture(event.pointerId)
+    game.press(cell)
+  }
 
-		// Get the element at the touch position
-		const elementAtTouch = document.elementFromPoint(touch.clientX, touch.clientY)
+  function onpointermove(event: PointerEvent) {
+    if (event.pointerId !== pointer) return
+    const cell = cellUnder(event, DRAG_REACH)
+    if (cell) game.drag(cell)
+  }
 
-		// Check if the element or its parent is one of your SVG `g` elements
-		if (elementAtTouch) {
-			let g: Element | null = elementAtTouch
-			if (elementAtTouch.tagName !== 'g') g = elementAtTouch.closest('g')
+  function onpointerup(event: PointerEvent) {
+    if (event.pointerId !== pointer) return
+    pointer = undefined
+    game.release()
+    onrelease()
+  }
 
-			if (g) {
-				try {
-					const cell = cells[parseInt(g.id)]
-					if (cell) {
-						onmouseenter(cell)
-					}
-				} catch (error) {
-					console.error(error)
-				}
-			}
-		}
-	}
-
-	onMount(() => {
-		document.addEventListener('touchend', onmouseup, { passive: false })
-		document.addEventListener('mouseup', onmouseup, { passive: false })
-	})
-
-	onDestroy(() => {
-		document.removeEventListener('touchend', onmouseup)
-		document.removeEventListener('mouseup', onmouseup)
-	})
+  function onpointercancel(event: PointerEvent) {
+    if (event.pointerId !== pointer) return
+    pointer = undefined
+    game.clearSelection()
+  }
 </script>
 
 <svg
-	version="1.1"
-	xmlns="http://www.w3.org/2000/svg"
-	xmlns:xlink="http://www.w3.org/1999/xlink"
-	x="0"
-	y="0"
-	height="100%"
-	width="100%"
-	viewBox="0, 0, 320, 320"
-	ontouchmove={handleTouchMove}
+  bind:this={svg}
+  viewBox={`${-VIEW_WIDTH / 2} ${-VIEW_HEIGHT / 2} ${VIEW_WIDTH} ${VIEW_HEIGHT}`}
+  role="group"
+  class="size-full cursor-pointer touch-none select-none"
+  data-testid="board"
+  {onpointerdown}
+  {onpointermove}
+  {onpointerup}
+  {onpointercancel}
 >
-	{#each cells as _c, index}
-		<GameCellBg {index} />
-	{/each}
-	{#each cells as cell, index}
-		<GameCell
-			onmouseenter={() => {
-				onmouseenter(cell)
-			}}
-			onmousedown={() => {
-				onmousedown(cell)
-			}}
-			ontouchstart={() => {
-				onmousedown(cell)
-			}}
-			{index}
-			{...cell}
-		>
-			{cell.value.toUpperCase()}
-		</GameCell>
-	{/each}
+  {#each game.cells as cell (cell.index)}
+    <path
+      d={paths[cell.index]}
+      class={[
+        'stroke-background transition-[fill] duration-150',
+        cell.checked
+          ? 'fill-cell-checked'
+          : cell.correct
+            ? 'fill-cell-correct'
+            : cell.wrong
+              ? 'fill-cell-wrong'
+              : cell.alreadyFound
+                ? 'fill-cell-found'
+                : 'fill-card',
+      ]}
+      stroke-width="4"
+    />
+  {/each}
+  <polyline
+    points={trail}
+    class="stroke-primary/40 fill-none"
+    stroke-width="8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  {#each game.cells as cell (cell.index)}
+    <text
+      x={centers[cell.index].x}
+      y={centers[cell.index].y}
+      dy="0.36em"
+      text-anchor="middle"
+      class={[
+        'text-[34px] font-bold',
+        cell.checked || cell.correct || cell.wrong || cell.alreadyFound
+          ? 'fill-cell-foreground'
+          : 'fill-card-foreground',
+      ]}>{displayWord(cell.value)}</text
+    >
+  {/each}
 </svg>
 
 <style>
-	svg {
-		user-select: none;
-		-webkit-user-select: none; /* Chrome/Safari */
-		-moz-user-select: none; /* Firefox */
-		-ms-user-select: none; /* IE/Edge */
-		user-select: none; /* Standard syntax */
-		-webkit-touch-callout: none; /* iOS Safari */
-		flex-grow: 1;
-	}
-
-	ul {
-		height: 50%;
-		display: flex;
-		flex-direction: column;
-		list-style: none;
-		text-align: center;
-	}
-
-	li:nth-child(1) {
-		font-size: 2rem;
-		opacity: 1;
-	}
-
-	li:nth-child(1).transparent {
-		opacity: 0;
-	}
-	li:nth-child(2) {
-		font-size: 1.5rem;
-		opacity: 0.9;
-	}
-	li:nth-child(3) {
-		font-size: 1.25rem;
-		opacity: 0.8;
-	}
-	li:nth-child(4) {
-		font-size: 1.1rem;
-		opacity: 0.7;
-	}
-	li:nth-child(5) {
-		font-size: 1rem;
-		opacity: 0.6;
-	}
-	li:nth-child(6) {
-		font-size: 0.9rem;
-		opacity: 0.5;
-	}
-	li:nth-child(7) {
-		font-size: 0.8rem;
-		opacity: 0.4;
-	}
-	li:nth-child(8) {
-		font-size: 0.7rem;
-		opacity: 0.3;
-	}
-	li:nth-child(9) {
-		font-size: 0.6rem;
-		opacity: 0.2;
-	}
-	li:nth-child(10) {
-		font-size: 0.5rem;
-		opacity: 0.1;
-	}
-	li:nth-child(11) {
-		font-size: 0.4rem;
-		opacity: 0.01;
-	}
+  svg {
+    -webkit-touch-callout: none;
+  }
 </style>

@@ -1,0 +1,87 @@
+import { z } from 'zod'
+
+import { browser } from '$app/env'
+
+import { boards } from '$lib/data/boards'
+import {
+  type Progress,
+  countWord,
+  emptyProgress,
+  progressSchema,
+  recordHint,
+  recordWord,
+  topUpHints,
+} from '$lib/progress'
+import storageKeys from '$lib/storage-keys'
+import { type DictionaryId, dictionaryIds } from '$lib/types'
+
+const DEFAULT_DICTIONARY: DictionaryId = 'cs'
+
+const savedSchema = z.partialRecord(z.enum(dictionaryIds), progressSchema)
+
+function readSaved(): z.infer<typeof savedSchema> {
+  if (!browser) return {}
+  try {
+    const saved = savedSchema.safeParse(
+      JSON.parse(localStorage.getItem(storageKeys.PROGRESS) ?? '{}'),
+    )
+    return saved.success ? saved.data : {}
+  } catch {
+    return {}
+  }
+}
+
+function readDictionary(): DictionaryId {
+  const stored = browser ? localStorage.getItem(storageKeys.DICTIONARY) : undefined
+  return dictionaryIds.find((id) => id === stored) ?? DEFAULT_DICTIONARY
+}
+
+function today(): string {
+  const now = new Date()
+  return [now.getFullYear(), now.getMonth() + 1, now.getDate()]
+    .map((part) => String(part).padStart(2, '0'))
+    .join('-')
+}
+
+/** The chosen dictionary and the progress made in it. Each dictionary has its own garden. */
+function withProgressStore() {
+  let dictionary = $state<DictionaryId>(readDictionary())
+  let saved = $state.raw(readSaved())
+  const progress = $derived(saved[dictionary] ?? emptyProgress())
+
+  function save(next: Progress) {
+    saved = { ...saved, [dictionary]: next }
+    localStorage.setItem(storageKeys.PROGRESS, JSON.stringify(saved))
+  }
+
+  return {
+    get dictionary() {
+      return dictionary
+    },
+    set dictionary(next: DictionaryId) {
+      dictionary = next
+      localStorage.setItem(storageKeys.DICTIONARY, next)
+    },
+    get boards() {
+      return boards[dictionary]
+    },
+    get progress() {
+      return progress
+    },
+    /** Call when a game opens */
+    topUpHints() {
+      save(topUpHints(progress, today()))
+    },
+    /** `level` is undefined in free play, which only counts the words */
+    recordWord(level: number | undefined, word: string, stars: number) {
+      save(
+        level === undefined ? countWord(progress, word) : recordWord(progress, level, word, stars),
+      )
+    },
+    recordHint(level: number | undefined, word: string) {
+      save(recordHint(progress, level, word))
+    },
+  }
+}
+
+export const progressStore = withProgressStore()

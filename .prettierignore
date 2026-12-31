@@ -12,5 +12,9 @@ pnpm-lock.yaml
 package-lock.json
 yarn.lock
 
-# Ignore boards
-/src/lib/data/boards.json
+# Ignore generated boards and the word list they come from
+/src/lib/data/boards.*.json
+/scripts/wordlist-en.ts
+
+# Ignore Claude-generated settings
+.claude/settings.local.json

@@ -1,0 +1,62 @@
+name: Deploy PR previews
+
+# Every open PR is built and published to the gh-pages branch under
+# pr-<number>/, next to production, and a comment on the PR links to it. Each
+# push to the PR updates the preview and closing the PR removes it.
+
+on:
+  pull_request:
+    types:
+      - opened
+      - reopened
+      - synchronize
+      - closed
+
+# Pushes to gh-pages, production included, run one at a time and in order
+concurrency:
+  group: gh-pages
+  queue: max
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  deploy-preview:
+    # A PR from a fork gets a read-only token and cannot publish
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      # The token is not left in the checkout, where install scripts could use it
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+        if: github.event.action != 'closed'
+        name: Install pnpm
+        with:
+          run_install: false
+
+      - name: Set up Node.js
+        if: github.event.action != 'closed'
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: 24
+          cache: 'pnpm'
+
+      - name: Install Dependencies
+        if: github.event.action != 'closed'
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        if: github.event.action != 'closed'
+        run: pnpm build
+        env:
+          VITE_BASE_URL: /grans-game/pr-${{ github.event.number }}
+
+      - name: Deploy PR preview
+        uses: rossjrw/pr-preview-action@873417d2df72380da1f3978378fb58560bcde976 # v1.8.2
+        with:
+          source-dir: ./build
+          umbrella-dir: /
