@@ -7,7 +7,6 @@
   import PageHeader from '#lib/components/page-header.svelte'
   import { type SupportedLocale, language } from '#lib/locales/index.ts'
   import storageKeys from '#lib/storage-keys.ts'
-  import { progressStore } from '#lib/stores/progress.svelte.ts'
   import { soundStore } from '#lib/stores/sound.svelte.ts'
   import { themeStore } from '#lib/stores/theme.svelte.ts'
 
@@ -24,19 +23,8 @@
 
 {#snippet title()}{$_('home.settings')}{/snippet}
 
-<main class="mx-auto flex max-w-xl flex-col gap-8 p-3 pb-10">
+<main class="mx-auto flex max-w-xl flex-col gap-8 p-4 pb-10 pt-2">
   <PageHeader back={resolve('/')} {title} />
-  <Choice
-    label={$_('settings.dictionary')}
-    hint={$_('settings.dictionary-hint')}
-    items={[
-      { value: 'cs', label: $_('settings.czech') },
-      { value: 'de', label: $_('settings.german') },
-      { value: 'en', label: $_('settings.english') },
-    ]}
-    value={progressStore.dictionary}
-    onchange={(next) => (progressStore.dictionary = next)}
-  />
   <!-- Languages go by their own name, so that everyone can find theirs -->
   <Choice
     label={$_('settings.language')}

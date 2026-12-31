@@ -1,29 +1,25 @@
 <script lang="ts" generics="T extends string">
-  import Check from '@lucide/svelte/icons/check'
-
   import Button from '#lib/components/button.svelte'
 
   interface Props {
     label: string
-    hint?: string
     items: { value: T; label: string }[]
     value: T
     onchange: (value: T) => void
   }
-  let { label, hint, items, value, onchange }: Props = $props()
+  let { label, items, value, onchange }: Props = $props()
 </script>
 
-<fieldset class="flex flex-col gap-2">
-  <legend class="mb-2 text-lg font-bold">{label}</legend>
-  {#if hint}<p class="text-muted-foreground">{hint}</p>{/if}
-  <div class="grid gap-2 sm:grid-cols-3">
+<fieldset>
+  <legend class="font-display mb-2.5 text-2xl font-extrabold">{label}</legend>
+  <div class="flex gap-2">
     {#each items as item (item.value)}
       <Button
-        variant={item.value === value ? 'default' : 'secondary'}
+        variant={item.value === value ? 'default' : 'outline'}
+        class="min-h-17 min-w-0 flex-1 shrink px-1 text-lg leading-tight"
         aria-pressed={item.value === value}
         onclick={() => onchange(item.value)}
       >
-        {#if item.value === value}<Check />{/if}
         {item.label}
       </Button>
     {/each}

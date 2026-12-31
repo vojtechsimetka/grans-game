@@ -5,6 +5,8 @@
   import { unlockSound } from '#lib/sounds.ts'
   import { themeStore } from '#lib/stores/theme.svelte.ts'
 
+  import '@fontsource-variable/atkinson-hyperlegible-next'
+  import '@fontsource-variable/bricolage-grotesque'
   import '../app.css'
 
   let { children } = $props()

@@ -9,3 +9,10 @@ export function cn(...inputs: ClassValue[]) {
 export function displayWord(word: string): string {
   return word.replaceAll('ß', 'ẞ').toUpperCase()
 }
+
+const TINT_COUNT = 6
+
+/** The class with the colours of an area, from 0; areas take turns in them */
+export function tintOf(area: number): string {
+  return `tint-${area % TINT_COUNT}`
+}

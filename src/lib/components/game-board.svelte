@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { BoardStore } from '#lib/engine/game-board.svelte.ts'
   import { soundStore } from '#lib/stores/sound.svelte.ts'
+  import type { Cell } from '#lib/types.ts'
   import { displayWord } from '#lib/utils.ts'
 
   import { VIEW_HEIGHT, VIEW_WIDTH, cellAt, centers, paths } from './cells'
@@ -31,6 +32,19 @@
   const trail = $derived(
     game.selectedCells.map(({ index }) => `${centers[index].x},${centers[index].y}`).join(' '),
   )
+
+  function fillOf({ index, checked, correct, wrong, alreadyFound }: Cell): string {
+    if (checked) return 'fill-cell-checked'
+    if (correct) return 'fill-cell-correct'
+    if (wrong) return 'fill-cell-wrong'
+    if (alreadyFound) return 'fill-cell-found'
+    return guide.length > 0 && !guide.includes(index) ? 'fill-cell-muted' : 'fill-cell'
+  }
+
+  function inkOf({ checked, correct, wrong, alreadyFound }: Cell): string {
+    if (checked) return 'fill-cell-checked-foreground'
+    return correct || wrong || alreadyFound ? 'fill-white' : 'fill-ink'
+  }
 
   /** The marked cell to press now: the first one not in the word yet */
   const wanted = $derived(guide.find((index) => !game.cells[index].checked))
@@ -93,34 +107,20 @@
   {#each game.cells as cell (cell.index)}
     <path
       d={paths[cell.index]}
-      class={[
-        'stroke-background transition-[fill] duration-150',
-        cell.checked
-          ? 'fill-cell-checked'
-          : cell.correct
-            ? 'fill-cell-correct'
-            : cell.wrong
-              ? 'fill-cell-wrong'
-              : cell.alreadyFound
-                ? 'fill-cell-found'
-                : 'fill-card',
-      ]}
+      class={['stroke-background transition-[fill] duration-150', fillOf(cell)]}
       stroke-width="4"
     />
   {/each}
-  {#each guide as index (index)}
+  {#if wanted !== undefined}
     <path
-      d={paths[index]}
-      class={[
-        'stroke-primary',
-        index === wanted ? 'fill-primary/25 motion-safe:animate-pulse' : 'fill-none',
-      ]}
-      stroke-width={index === wanted ? 5 : 2.5}
+      d={paths[wanted]}
+      class="stroke-foreground fill-none motion-safe:animate-pulse"
+      stroke-width="5"
     />
-  {/each}
+  {/if}
   <polyline
     points={trail}
-    class="stroke-primary/40 fill-none"
+    class="stroke-cell fill-none opacity-60"
     stroke-width="8"
     stroke-linecap="round"
     stroke-linejoin="round"
@@ -131,12 +131,7 @@
       y={centers[cell.index].y}
       dy="0.36em"
       text-anchor="middle"
-      class={[
-        'text-[34px] font-bold',
-        cell.checked || cell.correct || cell.wrong || cell.alreadyFound
-          ? 'fill-cell-foreground'
-          : 'fill-card-foreground',
-      ]}
+      class={['text-[34px] font-bold', inkOf(cell)]}
     >
       {displayWord(cell.value)}
     </text>

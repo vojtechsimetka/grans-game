@@ -68,6 +68,10 @@ function withProgressStore() {
     get progress() {
       return progress
     },
+    /** Progress in any dictionary, for comparing them */
+    progressIn(id: DictionaryId) {
+      return saved[id] ?? emptyProgress()
+    },
     /** Whether a word was ever found, in any dictionary */
     get hasPlayed() {
       return Object.values(saved).some((item) => item.wordCount > 0)

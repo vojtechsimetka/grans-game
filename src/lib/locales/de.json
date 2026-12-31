@@ -1,16 +1,18 @@
 {
   "common": {
     "title": "Slovolam",
-    "back": "Zurück"
+    "back": "Zurück",
+    "stars": "Sterne: {count} von {total}"
   },
   "home": {
     "play": "Spielen",
     "topics": "Themen",
     "free-play": "Freies Spiel",
-    "awards": "Erfolge",
+    "awards": "Herbarium",
     "help": "So wird gespielt",
     "settings": "Einstellungen",
-    "subtitle": "Buchstaben verbinden, Wörter finden"
+    "continue": "Weiterspielen",
+    "position": "{position}. Blume von {count}"
   },
   "area": {
     "garden": "Garten",
@@ -38,7 +40,6 @@
     "hint": "Tipp",
     "hidden-words": "Geheime Wörter",
     "found-words": "Gefundene Wörter",
-    "start": "Buchstaben durch Ziehen oder Tippen verbinden",
     "apart": "Die Buchstaben müssen sich berühren",
     "hidden-found": "Geheimes Wort! +{points}",
     "new-word": "{word} +{points}",
@@ -52,13 +53,14 @@
     "all-stars": "Wunderbar, drei Sterne!",
     "free-done": "Das läuft ja prima.",
     "earned-hints": "{count, plural, one {Sie bekommen # Tipp.} other {Sie bekommen # Tipps.}}",
-    "new-star": "Ein neuer Stern!"
+    "new-star": "Ein neuer Stern!",
+    "saved": "Die Botschaft finden Sie im Herbarium",
+    "word-count": "Wörter"
   },
   "awards": {
     "words-found": "Gefundene Wörter",
     "stars": "Sterne",
     "longest-word": "Längstes Wort",
-    "bouquets": "Blumensträuße",
     "medals": "Medaillen",
     "earned": "Geschafft",
     "words": "{count} Wörter finden",
@@ -66,7 +68,9 @@
     "blooms": "{count} Blumen mit drei Sternen haben",
     "all-blooms": "Alle Blumen in voller Blüte",
     "messages": "Botschaften der Blumen",
-    "no-messages": "Eine Blume mit drei Sternen verrät Ihnen ihre Botschaft. Sie finden sie dann hier."
+    "no-messages": "Eine Blume mit drei Sternen verrät Ihnen ihre Botschaft. Sie finden sie dann hier.",
+    "progress": "{count} von {goal}",
+    "message-count": "Botschaften"
   },
   "help": {
     "goal": "Suchen Sie Wörter aus benachbarten Buchstaben. Jedes Feld darf in einem Wort einmal vorkommen.",
@@ -75,14 +79,14 @@
     "hidden": "Die leeren Kästchen oben sind geheime Wörter. Sie zählen doppelt, reichen aber oft nicht für drei Sterne. Suchen Sie auch alle anderen Wörter.",
     "stars": "Für Punkte gibt es Sterne. Schon mit dem ersten Stern wächst eine Blume und die nächste Nummer im Thema wird frei. Die Eins ist in jedem Thema offen, beginnen Sie, wo Sie möchten. Mit drei Sternen verrät die Blume ihre Botschaft.",
     "hints": "Wenn Sie nicht weiterwissen, drücken Sie Tipp. Er zeigt einen Buchstaben eines geheimen Wortes. Jeden Tag haben Sie mindestens fünf Tipps.",
-    "time": "Es gibt keine Eile. Das Spiel hat keine Uhr und eine angefangene Blume wartet auf Sie."
+    "time": "Es gibt keine Eile. Das Spiel hat keine Uhr und eine angefangene Blume wartet auf Sie.",
+    "goal-title": "Wörter suchen",
+    "tap-title": "Durch Tippen",
+    "drag-title": "Oder in einem Zug",
+    "stars-title": "Sterne und Blumen",
+    "time-title": "Ohne Eile"
   },
   "settings": {
-    "dictionary": "Gesuchte Wörter",
-    "dictionary-hint": "Jede Sprache hat ihren eigenen Spielstand.",
-    "czech": "tschechische",
-    "german": "deutsche",
-    "english": "englische",
     "language": "Sprache des Spiels",
     "theme": "Aussehen",
     "light": "hell",
@@ -111,6 +115,18 @@
   "words": {
     "czech": "Tschechisch",
     "german": "Deutsch",
-    "english": "Englisch"
+    "english": "Englisch",
+    "title": "Welche Wörter suchen wir?",
+    "hint": "Jede Sprache hat ihren eigenen Spielstand.",
+    "change": "Ändern",
+    "close": "Schließen",
+    "blooms": "{count, plural, =0 {Noch nichts aufgeblüht} one {# Blume aufgeblüht} other {# Blumen aufgeblüht}}"
+  },
+  "topic": {
+    "flower": "{position}. Blume",
+    "grown": "{count} von {total} Blumen gewachsen",
+    "locked": "Öffnet sich, wenn die vorige Blume einen Stern hat",
+    "ready": "Sie können beginnen",
+    "growing": "Wächst noch"
   }
 }

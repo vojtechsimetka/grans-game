@@ -21,12 +21,12 @@
   }
 </script>
 
-<div class="flex min-h-14 items-center gap-2">
+<div class="flex min-h-16 short:min-h-14 items-stretch gap-3 wide:min-h-18">
   {#if game.word}
-    <Button variant="outline" class="flex-1" onclick={game.clearSelection}>
+    <Button variant="outline" class="flex-1 text-[1.35rem]" onclick={game.clearSelection}>
       {$_('game.clear')}
     </Button>
-    <Button class="flex-1" onclick={submit}>{$_('game.submit')}</Button>
+    <Button class="flex-1 text-[1.35rem]" onclick={submit}>{$_('game.submit')}</Button>
   {:else}
     {@render children()}
   {/if}
