@@ -5,7 +5,7 @@ dragging over letters that touch. There is no timer. Every level grows a flower,
 are found, the more it blooms. In full bloom it tells its message, as in the old language of
 flowers.
 
-- 100 levels in twenty areas, each with hidden theme words, plus free play
+- 200 levels in twenty areas, each with hidden theme words, plus free play
 - Words in Czech, German or English, each with progress of its own; the interface speaks all three
 - An interactive tutorial, offered to new players and from the help page
 - Four calm pieces of music, silent until turned up in the settings. They are written as notes in
@@ -52,8 +52,8 @@ Fix one with an update or under `overrides` in `pnpm-workspace.yaml`. Both read 
 The hidden words are hand-picked in `scripts/themes.ts` and the flowers in `src/lib/data/flowers.ts`. After changing them run
 `pnpm generate-boards`, which lays the words out on boards and finds everything else that can be
 spelled there. A board whose hidden words did not change keeps its letters. On a changed one players keep their
-stars, but lose words it no longer has. Progress is saved under the number of the level, so add new
-areas at the end.
+stars, but lose words it no longer has. Progress is saved under the number of the level: 101, 102, ... in the first area, 201, ... in the
+second, so an area can have up to 99. Add new levels at the end of an area and new areas at the end.
 
 A new version of a word list only changes which words the boards accept, never their letters.
 

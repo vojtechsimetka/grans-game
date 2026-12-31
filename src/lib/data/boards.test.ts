@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest'
 
 import { CELL_COUNT, NEIGHBORS } from '#lib/engine/grid.ts'
 import { MAX_STARS, scoreWords, starsFor } from '#lib/engine/scoring.ts'
-import { LEVELS_PER_AREA } from '#lib/progress.ts'
 import { dictionaryIds } from '#lib/types.ts'
 
 import { boards } from './boards'
@@ -22,16 +21,24 @@ it('has neighbours that are mutual', () => {
 })
 
 describe.each(dictionaryIds)('%s boards', (id) => {
-  const { levels, free } = boards[id]
+  const areas = boards[id].levels
+  const all = [...areas.flat(), ...boards[id].free]
 
-  it('has twenty areas of five levels, each with a flower of its own', () => {
-    expect(levels.length).toBe(20 * LEVELS_PER_AREA)
-    expect(flowers.length).toBe(levels.length)
-    expect(new Set(flowers.map((flower) => flower.text[id].name)).size).toBe(levels.length)
+  it('has twenty areas of ten levels, each with a flower of its own', () => {
+    expect(areas.map((levels) => levels.length)).toEqual(Array(20).fill(10))
+    expect(flowers.map((area) => area.length)).toEqual(areas.map((levels) => levels.length))
+    const texts = flowers.flat().map((flower) => flower.text[id])
+    expect(new Set(texts.map(({ name }) => name)).size).toBe(200)
+    expect(new Set(texts.map(({ message }) => message)).size).toBe(200)
+  })
+
+  it('hides every word only once', () => {
+    const words = areas.flat().flatMap(({ theme }) => theme)
+    expect(words.filter((word, i) => words.indexOf(word) !== i)).toEqual([])
   })
 
   it('spells every listed word', () => {
-    for (const { board, theme, words } of [...levels, ...free]) {
+    for (const { board, theme, words } of all) {
       expect(board.length).toBe(CELL_COUNT)
       expect(words).toEqual(expect.arrayContaining(theme))
       expect(words.filter((word) => !canSpell(board, word))).toEqual([])
@@ -39,7 +46,7 @@ describe.each(dictionaryIds)('%s boards', (id) => {
   })
 
   it('gives three stars even without the hidden words', () => {
-    for (const { theme, words } of [...levels, ...free]) {
+    for (const { theme, words } of all) {
       const others = words.filter((word) => !theme.includes(word))
       expect(starsFor(scoreWords(others, theme))).toBe(MAX_STARS)
     }

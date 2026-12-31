@@ -6,7 +6,7 @@
 
   interface Props {
     stars: number
-    /** The level the flower belongs to, from 1 */
+    /** The number of the level the flower belongs to */
     level: number
     locked?: boolean
     class?: string

@@ -48,7 +48,7 @@
     if (step === 'second') return second.cells
     return step === 'hidden' ? hidden.cells.slice(0, revealed) : []
   })
-  const level = $derived(nextLevel(progressStore.progress, progressStore.boards.levels.length))
+  const level = $derived(nextLevel(progressStore.progress, progressStore.levels))
   const start = $derived(
     level === undefined ? resolve('/topics') : resolve('/play/[level]', { level: String(level) }),
   )

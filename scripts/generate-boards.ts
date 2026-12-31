@@ -110,8 +110,8 @@ function readBoards(id: DictionaryId): Boards {
 for (const id of dictionaryIds) {
   const before = readBoards(id)
   const random = new Random(1)
-  const levelThemes = themes[id].flat()
-  const pool = levelThemes.flat()
+  const levelThemes = themes[id]
+  const pool = levelThemes.flat(2)
   const dictionary = await readWords(id, MIN_LENGTH, MAX_LENGTH)
   for (const word of pool) {
     if (!dictionary.has(word)) console.warn(`${id}: "${word}" is not in the dictionary, added`)
@@ -121,12 +121,14 @@ for (const id of dictionaryIds) {
   // Letters are drawn as often as they occur in the hand-picked words
   const letters = pool.join('')
 
-  const levels = levelThemes.map((theme, i) => {
-    const kept = before.levels[i]
-    return kept?.theme.join() === theme.join()
-      ? refresh(kept, sorted)
-      : buildBoard(theme, sorted, letters, random)
-  })
+  const levels = levelThemes.map((area, a) =>
+    area.map((theme, i) => {
+      const kept = before.levels[a]?.[i]
+      return kept?.theme.join() === theme.join()
+        ? refresh(kept, sorted)
+        : buildBoard(theme, sorted, letters, random)
+    }),
+  )
   const free = Array.from({ length: FREE_BOARDS }, (_, i) => {
     if (before.free[i]) return refresh(before.free[i], sorted)
     const theme: string[] = []
@@ -140,7 +142,7 @@ for (const id of dictionaryIds) {
 
   const boards: Boards = { levels, free }
   fs.writeFileSync(`${OUTPUT_DIR}/boards.${id}.json`, JSON.stringify(boards))
-  const counts = [...levels, ...free].map((board) => board.words.length)
+  const counts = [...levels.flat(), ...free].map((board) => board.words.length)
   console.log(
     `${id}: ${sorted.length} words, ${counts.length} boards with ${Math.min(...counts)}-${Math.max(...counts)} words each`,
   )
