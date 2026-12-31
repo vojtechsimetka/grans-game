@@ -4,8 +4,8 @@
     "back": "Zurück"
   },
   "home": {
-    "play": "Spielen – {level}. Blume",
-    "garden": "Mein Garten",
+    "play": "Spielen",
+    "topics": "Themen",
     "free-play": "Freies Spiel",
     "awards": "Erfolge",
     "help": "So wird gespielt",
@@ -60,7 +60,7 @@
     "words": "{count} Wörter finden",
     "long-word": "Ein Wort mit {count} oder mehr Buchstaben finden",
     "blooms": "{count} Blumen mit drei Sternen haben",
-    "all-blooms": "Der ganze Garten in voller Blüte",
+    "all-blooms": "Alle Blumen in voller Blüte",
     "messages": "Botschaften der Blumen",
     "no-messages": "Eine Blume mit drei Sternen verrät Ihnen ihre Botschaft. Sie finden sie dann hier."
   },
@@ -69,13 +69,13 @@
     "tap": "Tippen Sie die Buchstaben nacheinander an und drücken Sie dann Fertig.",
     "drag": "Oder fahren Sie mit dem Finger über das ganze Wort und lassen Sie los.",
     "hidden": "Die leeren Kästchen oben sind geheime Wörter. Sie zählen doppelt, reichen aber oft nicht für drei Sterne. Suchen Sie auch alle anderen Wörter.",
-    "stars": "Für Punkte gibt es Sterne. Schon mit dem ersten Stern wächst eine Blume und die nächste wird frei. Mit drei Sternen verrät die Blume ihre Botschaft.",
+    "stars": "Für Punkte gibt es Sterne. Schon mit dem ersten Stern wächst eine Blume und die nächste Nummer im Thema wird frei. Die Eins ist in jedem Thema offen, beginnen Sie, wo Sie möchten. Mit drei Sternen verrät die Blume ihre Botschaft.",
     "hints": "Wenn Sie nicht weiterwissen, drücken Sie Tipp. Er zeigt einen Buchstaben eines geheimen Wortes. Jeden Tag haben Sie mindestens fünf Tipps.",
     "time": "Es gibt keine Eile. Das Spiel hat keine Uhr und eine angefangene Blume wartet auf Sie."
   },
   "settings": {
     "dictionary": "Gesuchte Wörter",
-    "dictionary-hint": "Jede Sprache hat ihren eigenen Garten.",
+    "dictionary-hint": "Jede Sprache hat ihren eigenen Spielstand.",
     "czech": "tschechische",
     "german": "deutsche",
     "english": "englische",
@@ -83,6 +83,25 @@
     "theme": "Aussehen",
     "light": "hell",
     "dark": "dunkel",
-    "system": "wie das Gerät"
+    "system": "wie das Gerät",
+    "sound": "Töne",
+    "sound-on": "an",
+    "sound-off": "aus"
+  },
+  "tutorial": {
+    "title": "Probespiel",
+    "offer": "Spielen lernen",
+    "offer-detail": "ein kurzes Probespiel",
+    "try": "Ausprobieren",
+    "tap": "Tippen Sie nacheinander auf die markierten Buchstaben von {word}. Drücken Sie dann Fertig.",
+    "drag": "Sehr gut! Es geht auch in einem Zug. Fahren Sie mit dem Finger über {word} und lassen Sie los.",
+    "hint": "Prima! Die leeren Kästchen sind ein geheimes Wort, das doppelt zählt. Keine Idee? Drücken Sie Tipp.",
+    "hidden": "Der Tipp zeigt den ersten Buchstaben. Finden Sie das ganze Wort oder nehmen Sie noch einen Tipp.",
+    "try-again": "Versuchen Sie es noch einmal",
+    "done": "Sie können es!",
+    "stars": "Gefundene Wörter bringen Punkte und Punkte bringen Sterne. Der erste Stern öffnet das nächste Level. Mit drei Sternen blüht die Blume auf und verrät Ihnen ihre Botschaft.",
+    "time": "Es gibt keine Eile, das Spiel hat keine Uhr.",
+    "start": "Losspielen",
+    "skip": "Probespiel überspringen"
   }
 }

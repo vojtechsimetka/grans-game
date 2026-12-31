@@ -43,7 +43,7 @@ function today(): string {
     .join('-')
 }
 
-/** The chosen dictionary and the progress made in it. Each dictionary has its own garden. */
+/** The chosen dictionary and the progress made in it. Each dictionary has its own progress. */
 function withProgressStore() {
   let dictionary = $state<DictionaryId>(readDictionary())
   let saved = $state.raw(readSaved())

@@ -21,6 +21,8 @@ export const progressSchema = z.object({
   levels: z.record(z.string(), levelSchema),
   wordCount: z.number().int().min(0),
   longestWord: z.string(),
+  /** The level a word was last found on; older saves have none */
+  lastLevel: z.number().int().optional(),
 })
 
 export type LevelProgress = z.infer<typeof levelSchema>
@@ -67,6 +69,7 @@ export function recordWord(
     ...countWord(progress, word),
     hints: progress.hints + hintReward(current.stars, next.stars),
     levels: { ...progress.levels, [level]: next },
+    lastLevel: level,
   }
 }
 
@@ -79,14 +82,30 @@ export function recordHint(progress: Progress, level: number | undefined, word: 
   return { ...next, levels: { ...progress.levels, [level]: { ...current, revealed } } }
 }
 
-/** One star on a level opens the next one */
-export function isUnlocked(progress: Progress, level: number): boolean {
-  return level === 1 || getLevel(progress, level - 1).stars > 0
+/** Levels are saved and addressed by one number, from 1, that runs through all areas */
+export function levelAt(area: number, position: number): number {
+  return area * LEVELS_PER_AREA + position
 }
 
-/** The level "Play" opens: the first unfinished one, or `undefined` when all are done */
+/** The area, from 0, and the number that players see: the position in it, from 1 */
+export function placeOf(level: number): { area: number; position: number } {
+  const index = level - 1
+  return { area: Math.floor(index / LEVELS_PER_AREA), position: (index % LEVELS_PER_AREA) + 1 }
+}
+
+/** The first level of every area is open; one star on a level opens the next one of the area */
+export function isUnlocked(progress: Progress, level: number): boolean {
+  return placeOf(level).position === 1 || getLevel(progress, level - 1).stars > 0
+}
+
+/**
+ * The level "Play" opens: the first one without a star from the last played on, starting over at
+ * the end, or `undefined` when all are done
+ */
 export function nextLevel(progress: Progress, levelCount: number): number | undefined {
-  for (let level = 1; level <= levelCount; level++) {
+  const first = progress.lastLevel ?? 1
+  for (let i = 0; i < levelCount; i++) {
+    const level = ((first - 1 + i) % levelCount) + 1
     if (getLevel(progress, level).stars === 0) return level
   }
 }
@@ -94,6 +113,6 @@ export function nextLevel(progress: Progress, levelCount: number): number | unde
 export function isAreaDone(progress: Progress, area: number): boolean {
   return Array.from(
     { length: LEVELS_PER_AREA },
-    (_, i) => getLevel(progress, area * LEVELS_PER_AREA + i + 1).stars,
+    (_, i) => getLevel(progress, levelAt(area, i + 1)).stars,
   ).every((stars) => stars > 0)
 }

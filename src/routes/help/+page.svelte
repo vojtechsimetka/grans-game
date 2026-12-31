@@ -1,9 +1,12 @@
 <script lang="ts">
   import { _ } from 'svelte-i18n'
 
+  import GraduationCap from '@lucide/svelte/icons/graduation-cap'
+
   import { resolve } from '$app/paths'
 
   import PageHeader from '$lib/components/page-header.svelte'
+  import { Button } from '$lib/components/ui/button'
 
   const steps = $derived([
     $_('help.goal'),
@@ -20,6 +23,7 @@
 
 <main class="mx-auto flex max-w-xl flex-col gap-5 p-3 pb-10">
   <PageHeader back={resolve('/')} {title} />
+  <Button size="xl" href={resolve('/tutorial')}><GraduationCap />{$_('tutorial.try')}</Button>
   <ol class="flex flex-col gap-3">
     {#each steps as step, i (i)}
       <li class="bg-card flex gap-4 rounded-lg p-4 text-lg">

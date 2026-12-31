@@ -6,7 +6,8 @@ are found, the more it blooms. In full bloom it tells its message, as in the old
 flowers.
 
 - 80 levels in sixteen areas, each with hidden theme words, plus free play
-- Words in Czech, German or English, each with a garden of its own; the interface speaks all three
+- Words in Czech, German or English, each with progress of its own; the interface speaks all three
+- An interactive tutorial, offered to new players and from the help page
 - Progress is saved in the browser (localStorage), there is no server and no account
 
 ## Development

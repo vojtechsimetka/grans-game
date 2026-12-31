@@ -8,6 +8,7 @@ import {
   isAreaDone,
   isUnlocked,
   nextLevel,
+  placeOf,
   recordHint,
   recordWord,
   topUpHints,
@@ -27,6 +28,34 @@ describe('levels', () => {
     expect(isUnlocked(done, 2)).toBe(true)
     expect(nextLevel(done, 40)).toBe(2)
     expect(nextLevel(done, 1)).toBeUndefined()
+  })
+
+  it('numbers every area from one and opens its first level', () => {
+    expect([1, 5, 6, 80].map(placeOf)).toEqual([
+      { area: 0, position: 1 },
+      { area: 0, position: 5 },
+      { area: 1, position: 1 },
+      { area: 15, position: 5 },
+    ])
+    const start = emptyProgress()
+    expect([6, 7, 76, 77].map((level) => isUnlocked(start, level))).toEqual([
+      true,
+      false,
+      true,
+      false,
+    ])
+    // Finishing an area does not matter to the next one, and a star opens only the next level
+    const played = recordWord(start, 6, 'pes', 1)
+    expect([2, 7, 8].map((level) => isUnlocked(played, level))).toEqual([false, true, false])
+  })
+
+  it('continues where the player was last, then goes around', () => {
+    const started = recordWord(emptyProgress(), 6, 'pes', 0)
+    expect(nextLevel(started, 10)).toBe(6)
+    let progress = recordWord(started, 6, 'kos', 1)
+    expect(nextLevel(progress, 10)).toBe(7)
+    for (const level of [7, 8, 9, 10]) progress = recordWord(progress, level, 'pes', 1)
+    expect(nextLevel(progress, 10)).toBe(1)
   })
 
   it('remembers words, the longest one and the best stars', () => {

@@ -3,20 +3,25 @@
 
   import Award from '@lucide/svelte/icons/award'
   import CircleHelp from '@lucide/svelte/icons/circle-question-mark'
-  import Flower2 from '@lucide/svelte/icons/flower-2'
+  import GraduationCap from '@lucide/svelte/icons/graduation-cap'
+  import LayoutGrid from '@lucide/svelte/icons/layout-grid'
   import Play from '@lucide/svelte/icons/play'
   import Settings from '@lucide/svelte/icons/settings'
   import Shuffle from '@lucide/svelte/icons/shuffle'
 
   import { resolve } from '$app/paths'
 
+  import AreaName from '$lib/components/area-name.svelte'
   import Flower from '$lib/components/flower.svelte'
   import { Button } from '$lib/components/ui/button'
-  import { nextLevel } from '$lib/progress'
+  import { nextLevel, placeOf } from '$lib/progress'
   import { randomSeed } from '$lib/random-seed'
   import { progressStore } from '$lib/stores/progress.svelte'
+  import { isTutorialOver } from '$lib/tutorial'
 
   const level = $derived(nextLevel(progressStore.progress, progressStore.boards.levels.length))
+  // Players who have found a word already know how
+  const isNew = $derived(progressStore.progress.wordCount === 0 && !isTutorialOver())
   const freePlay = resolve('/game/[[seed]]', { seed: randomSeed() })
 </script>
 
@@ -29,18 +34,32 @@
   <h1 class="text-center text-4xl font-bold">{$_('common.title')}</h1>
   <p class="text-muted-foreground mb-3 text-center text-lg">{$_('home.subtitle')}</p>
 
+  {#if isNew}
+    <Button size="xl" class="min-h-20 text-2xl" href={resolve('/tutorial')}>
+      <GraduationCap class="size-7" />
+      <span class="flex flex-col items-start leading-tight">
+        {$_('tutorial.offer')}
+        <span class="text-lg font-normal">{$_('tutorial.offer-detail')}</span>
+      </span>
+    </Button>
+  {/if}
   {#if level !== undefined}
+    {@const { area, position } = placeOf(level)}
     <Button
       size="xl"
+      variant={isNew ? 'secondary' : 'default'}
       class="min-h-20 text-2xl"
       href={resolve('/play/[level]', { level: String(level) })}
     >
       <Play class="size-7" />
-      {$_('home.play', { values: { level } })}
+      <span class="flex flex-col items-start leading-tight">
+        {$_('home.play')}
+        <span class="text-lg font-normal"><AreaName {area} /> {position}</span>
+      </span>
     </Button>
   {/if}
-  <Button size="xl" variant="secondary" href={resolve('/garden')}
-    ><Flower2 />{$_('home.garden')}</Button
+  <Button size="xl" variant="secondary" href={resolve('/topics')}
+    ><LayoutGrid />{$_('home.topics')}</Button
   >
   <Button size="xl" variant="secondary" href={freePlay}><Shuffle />{$_('home.free-play')}</Button>
   <Button size="xl" variant="secondary" href={resolve('/awards')}
