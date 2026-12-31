@@ -4,7 +4,7 @@
 import * as fs from 'fs'
 
 import { CELL_COUNT, NEIGHBORS } from '../src/lib/engine/grid'
-import { Random } from '../src/lib/engine/utils'
+import { Random } from '../src/lib/random'
 import { type Board, type Boards, type DictionaryId, dictionaryIds } from '../src/lib/types'
 import { themes } from './themes'
 import { readWords } from './word-lists'

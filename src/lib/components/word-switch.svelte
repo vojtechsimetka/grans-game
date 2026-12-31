@@ -2,7 +2,7 @@
 <script lang="ts">
   import { _ } from 'svelte-i18n'
 
-  import { Button } from '#lib/components/ui/button/index.ts'
+  import Button from '#lib/components/button.svelte'
   import { progressStore } from '#lib/stores/progress.svelte.ts'
 
   const dictionaries = $derived([
@@ -19,7 +19,6 @@
   {#each dictionaries as { id, label } (id)}
     {const chosen = $derived(progressStore.dictionary === id)}
     <Button
-      size="xl"
       variant={chosen ? 'secondary' : 'outline'}
       class={['border-2 px-2 last:odd:col-span-2', chosen && 'border-primary']}
       aria-pressed={chosen}

@@ -12,11 +12,11 @@
   import { resolve } from '$app/paths'
 
   import AreaName from '#lib/components/area-name.svelte'
+  import Button from '#lib/components/button.svelte'
   import Flower from '#lib/components/flower.svelte'
-  import { Button } from '#lib/components/ui/button/index.ts'
   import WordSwitch from '#lib/components/word-switch.svelte'
   import { nextLevel, placeOf } from '#lib/progress.ts'
-  import { randomSeed } from '#lib/random-seed.ts'
+  import { randomSeed } from '#lib/random.ts'
   import { progressStore } from '#lib/stores/progress.svelte.ts'
   import { isTutorialOver } from '#lib/tutorial.ts'
 
@@ -37,7 +37,7 @@
 
   <WordSwitch />
   {#if isNew}
-    <Button size="xl" class="min-h-20 text-2xl" href={resolve('/tutorial')}>
+    <Button class="min-h-20 text-2xl" href={resolve('/tutorial')}>
       <GraduationCap class="size-7" />
       <span class="flex flex-col items-start leading-tight">
         {$_('tutorial.offer')}
@@ -48,7 +48,6 @@
   {#if level !== undefined}
     {const { area, position } = $derived(placeOf(level))}
     <Button
-      size="xl"
       variant={isNew ? 'secondary' : 'default'}
       class="min-h-20 text-2xl"
       href={resolve('/play/[level]', { level: String(level) })}
@@ -60,15 +59,15 @@
       </span>
     </Button>
   {/if}
-  <Button size="xl" variant="secondary" href={resolve('/topics')}>
+  <Button variant="secondary" href={resolve('/topics')}>
     <LayoutGrid />{$_('home.topics')}
   </Button>
-  <Button size="xl" variant="secondary" href={freePlay}><Shuffle />{$_('home.free-play')}</Button>
-  <Button size="xl" variant="secondary" href={resolve('/awards')}>
+  <Button variant="secondary" href={freePlay}><Shuffle />{$_('home.free-play')}</Button>
+  <Button variant="secondary" href={resolve('/awards')}>
     <Award />{$_('home.awards')}
   </Button>
-  <Button size="xl" variant="ghost" href={resolve('/help')}><CircleHelp />{$_('home.help')}</Button>
-  <Button size="xl" variant="ghost" href={resolve('/settings')}>
+  <Button variant="ghost" href={resolve('/help')}><CircleHelp />{$_('home.help')}</Button>
+  <Button variant="ghost" href={resolve('/settings')}>
     <Settings />{$_('home.settings')}
   </Button>
 </main>

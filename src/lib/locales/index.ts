@@ -1,4 +1,5 @@
-import { init, register } from 'svelte-i18n'
+import { init, locale, register } from 'svelte-i18n'
+import { derived } from 'svelte/store'
 
 import { browser } from '$app/env'
 
@@ -12,10 +13,16 @@ register('cs', () => import('#lib/locales/cs.json'))
 register('de', () => import('#lib/locales/de.json'))
 register('en', () => import('#lib/locales/en.json'))
 
+function toSupported(id: string | null | undefined): SupportedLocale {
+  return supportedLocales.find((item) => item === id) ?? defaultLocale
+}
+
+/** The language of the interface, as one of those the game speaks */
+export const language = derived(locale, toSupported)
+
 /** Czech unless another language was chosen in the settings, whatever the browser speaks */
-function resolveLocale(): string {
-  const stored = browser ? localStorage.getItem(storageKeys.LOCALE) : undefined
-  return supportedLocales.find((item) => item === stored) ?? defaultLocale
+function resolveLocale(): SupportedLocale {
+  return toSupported(browser ? localStorage.getItem(storageKeys.LOCALE) : undefined)
 }
 
 init({ fallbackLocale: defaultLocale, initialLocale: resolveLocale() })

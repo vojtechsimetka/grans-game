@@ -6,7 +6,7 @@
   import Lightbulb from '@lucide/svelte/icons/lightbulb'
   import Star from '@lucide/svelte/icons/star'
 
-  import { Button } from '#lib/components/ui/button/index.ts'
+  import Button from '#lib/components/button.svelte'
   import { withBoardStore } from '#lib/engine/game-board.svelte.ts'
   import { rotateBoard } from '#lib/engine/grid.ts'
   import { MAX_STARS, STAR_TARGETS, starsFor } from '#lib/engine/scoring.ts'
@@ -23,6 +23,7 @@
   import HiddenWords from './hidden-words.svelte'
   import PageHeader from './page-header.svelte'
   import Stars from './stars.svelte'
+  import WordActions from './word-actions.svelte'
 
   interface Props {
     board: Board
@@ -50,7 +51,6 @@
   const revealed = $state<Record<string, number>>({ ...saved?.revealed })
   const stars = $derived(Math.max(starsFor(game.score), saved?.stars ?? 0))
   const percent = $derived(Math.min(100, (game.score / STAR_TARGETS[MAX_STARS - 1]) * 100))
-  const word = $derived(game.selectedCells.map((cell) => cell.value).join(''))
   const hintable = $derived(
     board.theme.find(
       (item) => !game.foundWords.includes(item) && (revealed[item] ?? 0) < item.length,
@@ -87,11 +87,6 @@
     }
   }
 
-  function submit() {
-    game.finalizeSelection()
-    onword()
-  }
-
   function hint() {
     if (!hintable || progressStore.progress.hints === 0) return
     revealed[hintable] = (revealed[hintable] ?? 0) + 1
@@ -113,7 +108,6 @@
   <PageHeader back={props.back} {title}>
     <Button
       variant="secondary"
-      size="xl"
       onclick={hint}
       disabled={!hintable || progressStore.progress.hints === 0}
     >
@@ -148,8 +142,8 @@
   >
     {#if game.result?.kind === 'apart'}
       {$_('game.apart')}
-    {:else if word}
-      <span class="text-3xl tracking-wider">{displayWord(word)}</span>
+    {:else if game.word}
+      <span class="text-3xl tracking-wider">{displayWord(game.word)}</span>
     {:else if game.result?.kind === 'new' && newStar}
       <span class="text-primary">
         {$_('game.new-star')}
@@ -180,23 +174,16 @@
     <GameBoard {game} onrelease={onword} />
   </div>
 
-  <div class="flex min-h-14 items-center gap-2">
-    {#if word}
-      <Button variant="outline" size="xl" class="flex-1" onclick={game.clearSelection}>
-        {$_('game.clear')}
-      </Button>
-      <Button size="xl" class="flex-1" onclick={submit}>{$_('game.submit')}</Button>
-    {:else}
-      <ul class="flex flex-1 gap-2 overflow-x-auto text-lg" aria-label={$_('game.found-words')}>
-        {#each game.foundWords.toReversed() as item (item)}
-          <li class="bg-card rounded-md px-2 py-1 whitespace-nowrap">{displayWord(item)}</li>
-        {/each}
-      </ul>
-      {#if stars > 0}
-        <Button size="xl" href={props.next}>{$_('game.next')}<ArrowRight /></Button>
-      {/if}
+  <WordActions {game} {onword}>
+    <ul class="flex flex-1 gap-2 overflow-x-auto text-lg" aria-label={$_('game.found-words')}>
+      {#each game.foundWords.toReversed() as item (item)}
+        <li class="bg-card rounded-md px-2 py-1 whitespace-nowrap">{displayWord(item)}</li>
+      {/each}
+    </ul>
+    {#if stars > 0}
+      <Button href={props.next}>{$_('game.next')}<ArrowRight /></Button>
     {/if}
-  </div>
+  </WordActions>
 </div>
 
 <dialog
@@ -228,8 +215,8 @@
         {$_('game.earned-hints', { values: { count: earnedHints } })}
       {/if}
     </p>
-    <Button size="xl" class="w-full" href={props.next}>{$_('game.next')}<ArrowRight /></Button>
-    <Button size="xl" variant="secondary" class="w-full" onclick={() => dialog?.close()}>
+    <Button class="w-full" href={props.next}>{$_('game.next')}<ArrowRight /></Button>
+    <Button variant="secondary" class="w-full" onclick={() => dialog?.close()}>
       {$_('game.keep-playing')}
     </Button>
   </div>

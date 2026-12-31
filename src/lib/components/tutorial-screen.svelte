@@ -7,7 +7,7 @@
 
   import { resolve } from '$app/paths'
 
-  import { Button } from '#lib/components/ui/button/index.ts'
+  import Button from '#lib/components/button.svelte'
   import { withBoardStore } from '#lib/engine/game-board.svelte.ts'
   import { MAX_STARS } from '#lib/engine/scoring.ts'
   import { nextLevel } from '#lib/progress.ts'
@@ -21,6 +21,7 @@
   import HiddenWords from './hidden-words.svelte'
   import PageHeader from './page-header.svelte'
   import Stars from './stars.svelte'
+  import WordActions from './word-actions.svelte'
 
   interface Props {
     tutorial: Tutorial
@@ -47,7 +48,6 @@
     if (step === 'second') return second.cells
     return step === 'hidden' ? hidden.cells.slice(0, revealed) : []
   })
-  const word = $derived(game.selectedCells.map((cell) => cell.value).join(''))
   const level = $derived(nextLevel(progressStore.progress, progressStore.boards.levels.length))
   const start = $derived(
     level === undefined ? resolve('/topics') : resolve('/play/[level]', { level: String(level) }),
@@ -65,11 +65,6 @@
     }
   }
 
-  function submit() {
-    game.finalizeSelection()
-    onword()
-  }
-
   function hint() {
     revealed++
     soundStore.play('hint')
@@ -83,7 +78,6 @@
     {#if step === 'hint' || step === 'hidden'}
       <Button
         variant={step === 'hint' ? 'default' : 'secondary'}
-        size="xl"
         class={step === 'hint' ? 'motion-safe:animate-pulse' : ''}
         onclick={hint}
         disabled={revealed === hidden.word.length}
@@ -101,7 +95,7 @@
       <h2 class="text-2xl font-bold">{$_('tutorial.done')}</h2>
       <p class="text-lg">{$_('tutorial.stars')}</p>
       <p class="text-lg">{$_('tutorial.time')}</p>
-      <Button size="xl" class="w-full" href={start}>{$_('tutorial.start')}<ArrowRight /></Button>
+      <Button class="w-full" href={start}>{$_('tutorial.start')}<ArrowRight /></Button>
     </main>
   {:else}
     <p
@@ -137,8 +131,8 @@
     >
       {#if game.result?.kind === 'apart'}
         {$_('game.apart')}
-      {:else if word}
-        <span class="text-3xl tracking-wider">{displayWord(word)}</span>
+      {:else if game.word}
+        <span class="text-3xl tracking-wider">{displayWord(game.word)}</span>
       {:else if game.result && game.result.kind !== 'new'}
         {$_('tutorial.try-again')}
       {/if}
@@ -148,17 +142,10 @@
       <GameBoard {game} {guide} onrelease={onword} />
     </div>
 
-    <div class="flex min-h-14 items-center gap-2">
-      {#if word}
-        <Button variant="outline" size="xl" class="flex-1" onclick={game.clearSelection}>
-          {$_('game.clear')}
-        </Button>
-        <Button size="xl" class="flex-1" onclick={submit}>{$_('game.submit')}</Button>
-      {:else}
-        <Button variant="ghost" size="xl" class="flex-1" href={start} onclick={endTutorial}>
-          {$_('tutorial.skip')}
-        </Button>
-      {/if}
-    </div>
+    <WordActions {game} {onword}>
+      <Button variant="ghost" class="flex-1" href={start} onclick={endTutorial}>
+        {$_('tutorial.skip')}
+      </Button>
+    </WordActions>
   {/if}
 </div>

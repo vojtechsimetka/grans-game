@@ -8,9 +8,6 @@ const config: KnipConfig = {
   paths: {
     '$app/*': ['node_modules/@sveltejs/kit/src/runtime/app/*'],
   },
-  ignoreIssues: {
-    'src/lib/components/ui/**/index.ts': ['exports', 'types'],
-  },
   ignoreExportsUsedInFile: true,
 }
 
