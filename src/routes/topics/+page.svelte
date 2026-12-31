@@ -10,6 +10,7 @@
   import PageHeader from '$lib/components/page-header.svelte'
   import Stars from '$lib/components/stars.svelte'
   import { Button } from '$lib/components/ui/button'
+  import WordSwitch from '$lib/components/word-switch.svelte'
   import { LEVELS_PER_AREA, getLevel, isUnlocked, levelAt, placeOf } from '$lib/progress'
   import { progressStore } from '$lib/stores/progress.svelte'
 
@@ -26,6 +27,7 @@
 
 <main class="mx-auto flex max-w-xl flex-col gap-5 p-3 pb-10">
   <PageHeader back={resolve('/')} {title} />
+  <WordSwitch />
   {#each areas as { area, levels } (area)}
     <section>
       <h2 class="mb-2 px-1 text-lg font-bold"><AreaName {area} /></h2>

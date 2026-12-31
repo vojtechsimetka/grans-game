@@ -103,5 +103,10 @@
     "time": "Es gibt keine Eile, das Spiel hat keine Uhr.",
     "start": "Losspielen",
     "skip": "Probespiel überspringen"
+  },
+  "words": {
+    "czech": "Tschechisch",
+    "german": "Deutsch",
+    "english": "Englisch"
   }
 }

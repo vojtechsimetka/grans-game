@@ -103,5 +103,10 @@
     "time": "There is no rush, the game has no clock.",
     "start": "Start playing",
     "skip": "Skip the tutorial"
+  },
+  "words": {
+    "czech": "Czech words",
+    "german": "German words",
+    "english": "English words"
   }
 }
