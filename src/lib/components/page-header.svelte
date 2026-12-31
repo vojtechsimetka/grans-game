@@ -13,11 +13,16 @@
   let { back, title }: Props = $props()
 </script>
 
-<header class="flex items-center gap-1">
-  <Button href={back} variant="link" class="-ml-2 px-2" aria-label={$_('common.back')}>
+<header class="flex items-center gap-3 py-1">
+  <Button
+    href={back}
+    variant="outline"
+    class="w-14 px-0 short:min-h-12 short:w-12"
+    aria-label={$_('common.back')}
+  >
     <ArrowLeft class="size-8" />
   </Button>
-  <h1 class="font-display min-w-0 flex-1 text-[1.7rem] leading-tight font-extrabold">
+  <h1 class="font-display min-w-0 flex-1 text-[1.7rem] leading-tight font-extrabold short:text-2xl">
     {@render title()}
   </h1>
 </header>
