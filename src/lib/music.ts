@@ -1,3 +1,4 @@
+import { gainOf } from '#lib/audio.ts'
 import { type SongName, barsOf, songs } from '#lib/songs.ts'
 
 type Bar = ReturnType<typeof barsOf>[number]
@@ -40,8 +41,11 @@ function createEcho(context: BaseAudioContext): ConvolverNode {
   return new ConvolverNode(context, { buffer })
 }
 
-/** Where the notes go: straight out and through the echo, both under one volume */
-export function createStage(context: BaseAudioContext) {
+/**
+ * Where the notes go: straight out and through the echo, both under one volume. `level` is what the
+ * player chose, from 0 to 100.
+ */
+export function createStage(context: BaseAudioContext, level: number) {
   const volume = new GainNode(context, { gain: 0 })
   // Takes the sharp edge off everything
   const input = new BiquadFilterNode(context, { type: 'lowpass', frequency: 3200, Q: 0 })
@@ -51,9 +55,12 @@ export function createStage(context: BaseAudioContext) {
     .connect(new GainNode(context, { gain: 0.7 }))
     .connect(volume)
   volume.connect(context.destination)
-  volume.gain.setValueAtTime(0, context.currentTime)
-  volume.gain.linearRampToValueAtTime(VOLUME, context.currentTime + FADE)
-  return { input, volume }
+  /** Glides there from wherever the volume is now, so that nothing clicks */
+  function glide(next: number, seconds: number) {
+    volume.gain.setTargetAtTime(gainOf(next) * VOLUME, context.currentTime, seconds / 5)
+  }
+  glide(level, FADE)
+  return { input, volume, glide }
 }
 
 interface Envelope {
@@ -187,8 +194,8 @@ export function playBar(output: AudioNode, bar: Bar, start: number) {
   }
 }
 
-/** Plays the song over and over, or all of them in turn; returns what fades it out */
-export function startMusic(context: AudioContext, song: SongName | 'all'): () => void {
+/** Plays the song over and over, or all of them in turn */
+export function startMusic(context: AudioContext, song: SongName | 'all', level: number) {
   const names = Object.keys(songs) as SongName[]
   // Another song first each time, so that short games do not always hear the same one
   let index = song === 'all' ? Math.floor(Math.random() * names.length) : names.indexOf(song)
@@ -203,7 +210,7 @@ export function startMusic(context: AudioContext, song: SongName | 'all'): () =>
   let bars = nextRound()
   let position = 0
   let next = context.currentTime + 0.1
-  const { input, volume } = createStage(context)
+  const { input, volume, glide } = createStage(context, level)
 
   function schedule() {
     while (next < context.currentTime + AHEAD) {
@@ -223,12 +230,15 @@ export function startMusic(context: AudioContext, song: SongName | 'all'): () =>
   schedule()
   const timer = setInterval(schedule, 500)
 
-  return () => {
-    clearInterval(timer)
-    const now = context.currentTime
-    // The volume may still be coming in
-    volume.gain.cancelScheduledValues(now)
-    volume.gain.setTargetAtTime(0, now, FADE / 5)
-    setTimeout(() => volume.disconnect(), FADE * 1000)
+  return {
+    setLevel(next: number) {
+      glide(next, 0.3)
+    },
+    /** Fades the music out */
+    stop() {
+      clearInterval(timer)
+      glide(0, FADE)
+      setTimeout(() => volume.disconnect(), FADE * 1000)
+    },
   }
 }

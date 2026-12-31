@@ -7,6 +7,7 @@ export default {
   THEME: `${PREFIX}theme`,
   SOUND: `${PREFIX}sound`,
   MUSIC: `${PREFIX}music`,
+  MUSIC_VOLUME: `${PREFIX}music-volume`,
   TUTORIAL: `${PREFIX}tutorial`,
   DICTIONARY: `${PREFIX}dictionary`,
   PROGRESS: `${PREFIX}progress`,

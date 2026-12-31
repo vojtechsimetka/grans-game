@@ -1,3 +1,18 @@
+/** At this volume, from 0 to 100, everything is as loud as it was written */
+export const DEFAULT_VOLUME = 75
+
+/** How many times louder that volume is. Squared, because the ear hears low volumes finely. */
+export function gainOf(volume: number): number {
+  return (volume / DEFAULT_VOLUME) ** 2
+}
+
+/** The saved volume; sounds used to be saved only as "on" or "off" */
+export function readVolume(stored: string | null): number {
+  if (stored === 'off') return 0
+  const volume = stored ? Number(stored) : NaN
+  return volume >= 0 && volume <= 100 ? volume : DEFAULT_VOLUME
+}
+
 let context: AudioContext | undefined
 
 /** Browsers allow sound only after a click or tap, so call this from one */

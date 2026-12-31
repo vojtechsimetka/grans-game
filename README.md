@@ -8,7 +8,7 @@ flowers.
 - 100 levels in twenty areas, each with hidden theme words, plus free play
 - Words in Czech, German or English, each with progress of its own; the interface speaks all three
 - An interactive tutorial, offered to new players and from the help page
-- Four calm pieces of music, off until chosen in the settings. They are written as notes in
+- Four calm pieces of music, silent until turned up in the settings. They are written as notes in
   `src/lib/songs.ts` and played by the browser, so there are no audio files
 - Progress is saved in the browser (localStorage), there is no server and no account
 
