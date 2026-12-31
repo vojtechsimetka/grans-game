@@ -1,0 +1,1 @@
+import{C as e,I as p,J as d,R as r,T as c,U as s,Y as o,a,i,k as l,rt as u}from"./BBM9kc4P.js";import{n}from"./vcaRpl3d.js";import{n as f}from"./fHZSw4vr.js";import{t}from"./zG_smtcY.js";function m(m,h){o(h,!0);let[g,_]=i(),v=s(()=>t.find(e=>e===a(n,`$locale`,g))??`cs`);u();var y=l();p(p=>e(y,p),[()=>f(h.level).text[r(v)][h.show]]),c(m,y),d(),_()}export{m as t};
