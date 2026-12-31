@@ -29,20 +29,22 @@
   let props: Props = $props()
 
   // Nothing here counts towards the player's progress, and hints are free
-  const { board, tap, drag, hidden } = untrack(() => props.tutorial)
-  const game = withBoardStore(board, [tap.word, drag.word, hidden.word], { theme: [hidden.word] })
+  const { board, first, second, hidden } = untrack(() => props.tutorial)
+  const game = withBoardStore(board, [first.word, second.word, hidden.word], {
+    theme: [hidden.word],
+  })
   let revealed = $state(0)
 
   const step = $derived.by(() => {
-    if (!game.foundWords.includes(tap.word)) return 'tap'
-    if (!game.foundWords.includes(drag.word)) return 'drag'
+    if (!game.foundWords.includes(first.word)) return 'first'
+    if (!game.foundWords.includes(second.word)) return 'second'
     if (game.foundWords.includes(hidden.word)) return 'stars'
     return revealed === 0 ? 'hint' : 'hidden'
   })
   /** Cells to mark on the board; of the hidden word only those that hints uncovered */
   const guide = $derived.by(() => {
-    if (step === 'tap') return tap.cells
-    if (step === 'drag') return drag.cells
+    if (step === 'first') return first.cells
+    if (step === 'second') return second.cells
     return step === 'hidden' ? hidden.cells.slice(0, revealed) : []
   })
   const word = $derived(game.selectedCells.map((cell) => cell.value).join(''))
@@ -107,10 +109,10 @@
       aria-live="polite"
       data-testid="instruction"
     >
-      {#if step === 'tap'}
-        {$_('tutorial.tap', { values: { word: displayWord(tap.word) } })}
-      {:else if step === 'drag'}
-        {$_('tutorial.drag', { values: { word: displayWord(drag.word) } })}
+      {#if step === 'first'}
+        {$_('tutorial.first', { values: { word: displayWord(first.word) } })}
+      {:else if step === 'second'}
+        {$_('tutorial.second', { values: { word: displayWord(second.word) } })}
       {:else if step === 'hint'}
         {$_('tutorial.hint')}
       {:else}
