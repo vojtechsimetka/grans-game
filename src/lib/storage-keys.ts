@@ -1,4 +1,4 @@
-// Every site under the same github.io address shares one localStorage. The build's own path in the
+// The game and its previews share one localStorage. The build's own path in the
 // key keeps a pull request preview from touching the progress made in the real game.
 const PREFIX = `grans-game${import.meta.env.VITE_BASE_URL ?? ''}:`
 

@@ -1,7 +1,7 @@
 name: Deploy production
 
 # Publishes the game to the root of the gh-pages branch, which GitHub Pages
-# serves at vojtechsimetka.github.io/grans-game. PR previews live next to it in
+# serves at slovolam.simetka.cz. PR previews live next to it in
 # pr-*/ (deploy-dev-preview.yaml) and are left untouched.
 #
 # The build is published by the job that made it: an uploaded artifact would
@@ -48,12 +48,13 @@ jobs:
 
       - name: Build
         run: pnpm build
-        env:
-          VITE_BASE_URL: /grans-game
 
-      # Without .nojekyll Pages would drop the `_app/` directory
+      # Without .nojekyll Pages would drop the `_app/` directory, and without
+      # CNAME it would forget the domain
       - name: Configure GitHub Pages
-        run: touch build/.nojekyll
+        run: |
+          touch build/.nojekyll
+          echo slovolam.simetka.cz > build/CNAME
 
       - name: Deploy to gh-pages root
         uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445 # v4.9.0

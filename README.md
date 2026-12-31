@@ -28,7 +28,7 @@ pnpm dev
 
 ## Deployment
 
-GitHub Pages serves the `gh-pages` branch at <https://vojtechsimetka.github.io/grans-game/>:
+GitHub Pages serves the `gh-pages` branch at <https://slovolam.simetka.cz/>:
 
 - every push to `main` publishes the game to its root (`deploy-prod.yaml`)
 - every pull request gets a preview in `pr-<number>/`, linked in a comment on it, updated with each
