@@ -8,6 +8,7 @@
 
   import { Button } from '$lib/components/ui/button'
   import { withBoardStore } from '$lib/engine/game-board.svelte'
+  import { rotateBoard } from '$lib/engine/grid'
   import { MAX_STARS, STAR_TARGETS, starsFor } from '$lib/engine/scoring'
   import { getLevel, hintReward } from '$lib/progress'
   import { progressStore } from '$lib/stores/progress.svelte'
@@ -38,7 +39,9 @@
     level === undefined ? undefined : getLevel(progressStore.progress, level),
   )
 
-  const game = withBoardStore(board.board, board.words, {
+  // Every visit shows the board turned another way, so a known one looks fresh
+  const letters = rotateBoard(board.board, Math.floor(Math.random() * 6))
+  const game = withBoardStore(letters, board.words, {
     theme: board.theme,
     // Skip words that a newer version of the board no longer has
     foundWords: saved?.found.filter((word) => board.words.includes(word)),
