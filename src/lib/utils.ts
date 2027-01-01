@@ -16,3 +16,12 @@ const TINT_COUNT = 6
 export function tintOf(area: number): string {
   return `tint-${area % TINT_COUNT}`
 }
+
+/**
+ * Opens a dialog with the focus on the dialog itself. By default the browser focuses the first
+ * control inside, which iOS then highlights as if it was chosen.
+ */
+export function openDialog(dialog: HTMLDialogElement | undefined) {
+  dialog?.showModal()
+  dialog?.focus()
+}

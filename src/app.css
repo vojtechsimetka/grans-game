@@ -160,6 +160,11 @@
   body {
     @apply bg-background text-foreground font-sans;
   }
+
+  /* Focused only so that no control inside is, see openDialog */
+  dialog {
+    outline: none;
+  }
 }
 
 /* The flower a finished level grows */

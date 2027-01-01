@@ -9,6 +9,7 @@
   import { bloomedLevels } from '#lib/progress.ts'
   import { progressStore } from '#lib/stores/progress.svelte.ts'
   import type { DictionaryId } from '#lib/types.ts'
+  import { openDialog } from '#lib/utils.ts'
 
   let dialog = $state<HTMLDialogElement>()
 
@@ -36,7 +37,7 @@
   variant="outline"
   class="justify-between wide:min-h-17 wide:text-2xl"
   aria-haspopup="dialog"
-  onclick={() => dialog?.showModal()}
+  onclick={() => openDialog(dialog)}
 >
   {labels[progressStore.dictionary]}
   <span class="flex items-center gap-1.5 font-semibold">{$_('words.change')}<ChevronDown /></span>
@@ -44,6 +45,7 @@
 
 <dialog
   bind:this={dialog}
+  tabindex="-1"
   class="bg-background text-foreground mx-auto mt-auto mb-0 max-h-[90dvh] w-full max-w-xl flex-col gap-3 overflow-y-auto rounded-t-3xl p-5 backdrop:bg-black/60 open:flex wide:my-auto wide:rounded-3xl wide:p-8"
   aria-labelledby="words-title"
 >

@@ -4,7 +4,7 @@
 
   import Button from '#lib/components/button.svelte'
   import type { BoardStats } from '#lib/engine/stats.ts'
-  import { displayWord } from '#lib/utils.ts'
+  import { displayWord, openDialog } from '#lib/utils.ts'
 
   interface Props {
     stats: BoardStats
@@ -14,12 +14,13 @@
   let dialog = $state<HTMLDialogElement>()
 
   export function open() {
-    dialog?.showModal()
+    openDialog(dialog)
   }
 </script>
 
 <dialog
   bind:this={dialog}
+  tabindex="-1"
   class="bg-background text-foreground mx-auto mt-auto mb-0 max-h-[90dvh] w-full max-w-xl flex-col gap-4 overflow-y-auto rounded-t-3xl p-5 text-lg backdrop:bg-black/60 open:flex wide:my-auto wide:rounded-3xl wide:p-8"
   aria-labelledby="stats-title"
 >
