@@ -17,7 +17,7 @@
   import { progressStore } from '#lib/stores/progress.svelte.ts'
   import { soundStore } from '#lib/stores/sound.svelte.ts'
   import type { Board } from '#lib/types.ts'
-  import { displayWord, tintOf } from '#lib/utils.ts'
+  import { displayWord, openDialog, tintOf } from '#lib/utils.ts'
 
   import AreaName from './area-name.svelte'
   import BoardStats from './board-stats.svelte'
@@ -108,7 +108,7 @@
     } else {
       // Only the last star interrupts the game, as it finishes the level
       soundStore.play('bloom')
-      dialog?.showModal()
+      openDialog(dialog)
     }
   }
 
@@ -243,6 +243,7 @@
 <!-- The full bloom takes the whole screen -->
 <dialog
   bind:this={dialog}
+  tabindex="-1"
   class={[
     'bg-tint text-foreground m-0 h-dvh max-h-none w-dvw max-w-none overflow-y-auto p-5 backdrop:bg-transparent',
     tint,
