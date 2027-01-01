@@ -1,1 +1,0 @@
-function e(e){return(e/75)**2}function t(e){if(e===`off`)return 0;let t=e?Number(e):NaN;return t>=0&&t<=100?t:75}var n;function r(){return(n??=new AudioContext).state!==`running`&&n.resume(),n}function i(){return n?.state===`running`?n:void 0}function a(){document.hidden?n?.suspend():n?.resume()}export{r as a,i,e as n,t as r,a as t};
